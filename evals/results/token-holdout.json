@@ -1,0 +1,167 @@
+{
+  "date": "2026-12-01T18:15:54.697Z",
+  "claudeVersion": "2.1.330 (Claude Code)",
+  "costUsd": 0.1469,
+  "rows": [
+    {
+      "model": "haiku",
+      "file": "evals/calibration-holdout/CREDITS.md.sample",
+      "chars": 4152,
+      "nonAsciiChars": 0,
+      "tokens": 1578,
+      "charsPerToken": 2.631
+    },
+    {
+      "model": "haiku",
+      "file": "evals/calibration-holdout/SECURITY.md.sample",
+      "chars": 1655,
+      "nonAsciiChars": 0,
+      "tokens": 578,
+      "charsPerToken": 2.863
+    },
+    {
+      "model": "haiku",
+      "file": "evals/calibration-holdout/CONTRIBUTING.md.sample",
+      "chars": 1576,
+      "nonAsciiChars": 0,
+      "tokens": 595,
+      "charsPerToken": 2.649
+    },
+    {
+      "model": "haiku",
+      "file": "evals/calibration-holdout/NOTICE.sample",
+      "chars": 1319,
+      "nonAsciiChars": 0,
+      "tokens": 507,
+      "charsPerToken": 2.602
+    },
+    {
+      "model": "haiku",
+      "file": "evals/calibration-holdout/skills__context-audit__SKILL.md.sample",
+      "chars": 4474,
+      "nonAsciiChars": 0,
+      "tokens": 1558,
+      "charsPerToken": 2.872
+    },
+    {
+      "model": "haiku",
+      "file": "evals/calibration-holdout/skills__context-audit__scripts__discover.mjs.sample",
+      "chars": 12518,
+      "nonAsciiChars": 0,
+      "tokens": 5428,
+      "charsPerToken": 2.306
+    },
+    {
+      "model": "haiku",
+      "file": "evals/calibration-holdout/skills__context-audit__scripts__analyze.mjs.sample",
+      "chars": 12241,
+      "nonAsciiChars": 0,
+      "tokens": 5421,
+      "charsPerToken": 2.258
+    },
+    {
+      "model": "haiku",
+      "file": "evals/calibration-holdout/tests__context-audit.test.mjs.sample",
+      "chars": 11054,
+      "nonAsciiChars": 6,
+      "tokens": 4884,
+      "charsPerToken": 2.263
+    },
+    {
+      "model": "haiku",
+      "file": "evals/calibration-holdout/evals__cases.json.sample",
+      "chars": 13971,
+      "nonAsciiChars": 0,
+      "tokens": 5018,
+      "charsPerToken": 2.784
+    },
+    {
+      "model": "haiku",
+      "file": "evals/calibration-holdout/snippets__always-on.md.sample",
+      "chars": 283,
+      "nonAsciiChars": 0,
+      "tokens": 85,
+      "charsPerToken": 3.329
+    },
+    {
+      "model": "sonnet",
+      "file": "evals/calibration-holdout/CREDITS.md.sample",
+      "chars": 4152,
+      "nonAsciiChars": 0,
+      "tokens": 1581,
+      "charsPerToken": 2.626
+    },
+    {
+      "model": "sonnet",
+      "file": "evals/calibration-holdout/SECURITY.md.sample",
+      "chars": 1655,
+      "nonAsciiChars": 0,
+      "tokens": 575,
+      "charsPerToken": 2.878
+    },
+    {
+      "model": "sonnet",
+      "file": "evals/calibration-holdout/CONTRIBUTING.md.sample",
+      "chars": 1576,
+      "nonAsciiChars": 0,
+      "tokens": 593,
+      "charsPerToken": 2.658
+    },
+    {
+      "model": "sonnet",
+      "file": "evals/calibration-holdout/NOTICE.sample",
+      "chars": 1319,
+      "nonAsciiChars": 0,
+      "tokens": 506,
+      "charsPerToken": 2.607
+    },
+    {
+      "model": "sonnet",
+      "file": "evals/calibration-holdout/skills__context-audit__SKILL.md.sample",
+      "chars": 4474,
+      "nonAsciiChars": 0,
+      "tokens": 1556,
+      "charsPerToken": 2.875
+    },
+    {
+      "model": "sonnet",
+      "file": "evals/calibration-holdout/skills__context-audit__scripts__discover.mjs.sample",
+      "chars": 12518,
+      "nonAsciiChars": 0,
+      "tokens": 5425,
+      "charsPerToken": 2.307
+    },
+    {
+      "model": "sonnet",
+      "file": "evals/calibration-holdout/skills__context-audit__scripts__analyze.mjs.sample",
+      "chars": 12241,
+      "nonAsciiChars": 0,
+      "tokens": 5420,
+      "charsPerToken": 2.258
+    },
+    {
+      "model": "sonnet",
+      "file": "evals/calibration-holdout/tests__context-audit.test.mjs.sample",
+      "chars": 11054,
+      "nonAsciiChars": 6,
+      "tokens": 4887,
+      "charsPerToken": 2.262
+    },
+    {
+      "model": "sonnet",
+      "file": "evals/calibration-holdout/evals__cases.json.sample",
+      "chars": 13971,
+      "nonAsciiChars": 0,
+      "tokens": 5016,
+      "charsPerToken": 2.785
+    },
+    {
+      "model": "sonnet",
+      "file": "evals/calibration-holdout/snippets__always-on.md.sample",
+      "chars": 283,
+      "nonAsciiChars": 0,
+      "tokens": 88,
+      "charsPerToken": 3.216
+    }
+  ]
+}

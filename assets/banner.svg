@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 320" width="1280" height="320" role="img" aria-labelledby="title desc">
+  <title id="title">token-diet</title>
+  <desc id="desc">The words token-diet over a row of token blocks, most of them outlined and a few filled.</desc>
+  <rect width="1280" height="320" fill="#F3EFE6"/>
+  <g font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" fill="#1C1B19">
+    <text x="96" y="168" font-size="104" font-weight="700" letter-spacing="-3">token-diet</text>
+    <text x="100" y="222" font-size="30" fill="#4A4740">Fewer tokens in, fewer tokens out. Same answers.</text>
+  </g>
+  <g stroke="#1C1B19" stroke-width="3" fill="none">
+    <rect x="100" y="256" width="34" height="20" rx="3"/>
+    <rect x="142" y="256" width="34" height="20" rx="3"/>
+    <rect x="184" y="256" width="34" height="20" rx="3"/>
+    <rect x="226" y="256" width="34" height="20" rx="3"/>
+    <rect x="268" y="256" width="34" height="20" rx="3"/>
+    <rect x="310" y="256" width="34" height="20" rx="3"/>
+    <rect x="352" y="256" width="34" height="20" rx="3"/>
+    <rect x="394" y="256" width="34" height="20" rx="3"/>
+    <rect x="436" y="256" width="34" height="20" rx="3"/>
+    <rect x="478" y="256" width="34" height="20" rx="3"/>
+  </g>
+  <g fill="#C8471B">
+    <rect x="142" y="256" width="34" height="20" rx="3"/>
+    <rect x="268" y="256" width="34" height="20" rx="3"/>
+    <rect x="436" y="256" width="34" height="20" rx="3"/>
+  </g>
+  <g fill="#C8471B">
+    <rect x="1010" y="96" width="34" height="128" rx="4"/>
+    <rect x="1060" y="136" width="34" height="88" rx="4"/>
+    <rect x="1110" y="176" width="34" height="48" rx="4"/>
+  </g>
+  <rect x="1000" y="232" width="154" height="4" fill="#1C1B19"/>
+</svg>

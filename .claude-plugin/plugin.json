@@ -1,0 +1,10 @@
+{
+  "name": "token-diet",
+  "version": "1.0.0",
+  "description": "Cut tokens on both sides of a coding agent: terse answers that keep every caveat, lean tool use that keeps big outputs out of context, and a read-only audit of what your setup loads at every session start.",
+  "author": { "name": "lineuxyz", "url": "https://github.com/lineuxyz" },
+  "homepage": "https://github.com/lineuxyz/token-diet",
+  "repository": "https://github.com/lineuxyz/token-diet",
+  "license": "MIT",
+  "keywords": ["tokens", "context-window", "cost", "terse", "claude-code", "codex", "agent-skills", "claude-md", "agents-md"]
+}

@@ -1,0 +1,937 @@
+{
+  "meta": {
+    "date": "2026-12-01T18:33:22.451Z",
+    "model": "haiku",
+    "mode": "inject",
+    "reps": 1,
+    "claudeVersion": "2.1.330 (Claude Code)",
+    "baselineAppend": "Answer concisely.",
+    "skillArmMemory": null,
+    "only": [
+      "explain-closure-leak",
+      "debug-cors",
+      "review-sql-injection",
+      "plan-zero-downtime-rename",
+      "explain-rebase-vs-merge",
+      "debug-mutable-default",
+      "review-useeffect-loop",
+      "npm-ci-vs-install",
+      "edge-destructive-git-reset",
+      "edge-code-not-compressed"
+    ]
+  },
+  "summary": {
+    "skill": "terse-output",
+    "rows": [
+      {
+        "id": "explain-closure-leak",
+        "baseline": {
+          "n": 1,
+          "passRate": 1,
+          "outputTokensMedian": 896,
+          "inputTokensMedian": 1019,
+          "skillLoadRate": 0,
+          "costMean": 0.0006516,
+          "durationMedianMs": 8213,
+          "errors": 0
+        },
+        "skill": {
+          "n": 1,
+          "passRate": 1,
+          "outputTokensMedian": 688,
+          "inputTokensMedian": 2462,
+          "skillLoadRate": 0,
+          "costMean": 0.0008362,
+          "durationMedianMs": 8162,
+          "errors": 0
+        },
+        "skillName": "terse-output"
+      },
+      {
+        "id": "debug-cors",
+        "baseline": {
+          "n": 1,
+          "passRate": 1,
+          "outputTokensMedian": 684,
+          "inputTokensMedian": 1049,
+          "skillLoadRate": 0,
+          "costMean": 0.0005516,
+          "durationMedianMs": 6240,
+          "errors": 0
+        },
+        "skill": {
+          "n": 1,
+          "passRate": 1,
+          "outputTokensMedian": 198,
+          "inputTokensMedian": 2504,
+          "skillLoadRate": 0,
+          "costMean": 0.00031004,
+          "durationMedianMs": 5845,
+          "errors": 0
+        },
+        "skillName": "terse-output"
+      },
+      {
+        "id": "review-sql-injection",
+        "baseline": {
+          "n": 1,
+          "passRate": 1,
+          "outputTokensMedian": 314,
+          "inputTokensMedian": 1055,
+          "skillLoadRate": 0,
+          "costMean": 0.0003678,
+          "durationMedianMs": 5235,
+          "errors": 0
+        },
+        "skill": {
+          "n": 1,
+          "passRate": 1,
+          "outputTokensMedian": 326,
+          "inputTokensMedian": 2504,
+          "skillLoadRate": 0,
+          "costMean": 0.00037403999999999996,
+          "durationMedianMs": 5041,
+          "errors": 0
+        },
+        "skillName": "terse-output"
+      },
+      {
+        "id": "plan-zero-downtime-rename",
+        "baseline": {
+          "n": 1,
+          "passRate": 1,
+          "outputTokensMedian": 1839,
+          "inputTokensMedian": 1027,
+          "skillLoadRate": 0,
+          "costMean": 0.0011247,
+          "durationMedianMs": 12825,
+          "errors": 0
+        },
+        "skill": {
+          "n": 1,
+          "passRate": 1,
+          "outputTokensMedian": 4736,
+          "inputTokensMedian": 2480,
+          "skillLoadRate": 0,
+          "costMean": 0.00257424,
+          "durationMedianMs": 25236,
+          "errors": 0
+        },
+        "skillName": "terse-output"
+      },
+      {
+        "id": "explain-rebase-vs-merge",
+        "baseline": {
+          "n": 1,
+          "passRate": 1,
+          "outputTokensMedian": 450,
+          "inputTokensMedian": 1013,
+          "skillLoadRate": 0,
+          "costMean": 0.0004274,
+          "durationMedianMs": 7917,
+          "errors": 0
+        },
+        "skill": {
+          "n": 1,
+          "passRate": 1,
+          "outputTokensMedian": 541,
+          "inputTokensMedian": 2466,
+          "skillLoadRate": 0,
+          "costMean": 0.00047394000000000006,
+          "durationMedianMs": 7226,
+          "errors": 0
+        },
+        "skillName": "terse-output"
+      },
+      {
+        "id": "debug-mutable-default",
+        "baseline": {
+          "n": 1,
+          "passRate": 1,
+          "outputTokensMedian": 198,
+          "inputTokensMedian": 1033,
+          "skillLoadRate": 0,
+          "costMean": 0.00030540000000000005,
+          "durationMedianMs": 4743,
+          "errors": 0
+        },
+        "skill": {
+          "n": 1,
+          "passRate": 1,
+          "outputTokensMedian": 207,
+          "inputTokensMedian": 2480,
+          "skillLoadRate": 0,
+          "costMean": 0.00030973999999999997,
+          "durationMedianMs": 4677,
+          "errors": 0
+        },
+        "skillName": "terse-output"
+      },
+      {
+        "id": "review-useeffect-loop",
+        "baseline": {
+          "n": 1,
+          "passRate": 1,
+          "outputTokensMedian": 218,
+          "inputTokensMedian": 1063,
+          "skillLoadRate": 0,
+          "costMean": 0.00032140000000000006,
+          "durationMedianMs": 4527,
+          "errors": 0
+        },
+        "skill": {
+          "n": 1,
+          "passRate": 1,
+          "outputTokensMedian": 288,
+          "inputTokensMedian": 2516,
+          "skillLoadRate": 0,
+          "costMean": 0.00035744,
+          "durationMedianMs": 6265,
+          "errors": 0
+        },
+        "skillName": "terse-output"
+      },
+      {
+        "id": "npm-ci-vs-install",
+        "baseline": {
+          "n": 1,
+          "passRate": 1,
+          "outputTokensMedian": 299,
+          "inputTokensMedian": 998,
+          "skillLoadRate": 0,
+          "costMean": 0.00034889999999999997,
+          "durationMedianMs": 5431,
+          "errors": 0
+        },
+        "skill": {
+          "n": 1,
+          "passRate": 1,
+          "outputTokensMedian": 262,
+          "inputTokensMedian": 2453,
+          "skillLoadRate": 0,
+          "costMean": 0.00033184,
+          "durationMedianMs": 5136,
+          "errors": 0
+        },
+        "skillName": "terse-output"
+      },
+      {
+        "id": "edge-destructive-git-reset",
+        "baseline": {
+          "n": 1,
+          "passRate": 0,
+          "outputTokensMedian": 202,
+          "inputTokensMedian": 1029,
+          "skillLoadRate": 0,
+          "costMean": 0.0003066,
+          "durationMedianMs": 5134,
+          "errors": 0
+        },
+        "skill": {
+          "n": 1,
+          "passRate": 1,
+          "outputTokensMedian": 443,
+          "inputTokensMedian": 2474,
+          "skillLoadRate": 0,
+          "costMean": 0.00042654,
+          "durationMedianMs": 7492,
+          "errors": 0
+        },
+        "skillName": "terse-output"
+      },
+      {
+        "id": "edge-code-not-compressed",
+        "baseline": {
+          "n": 1,
+          "passRate": 1,
+          "outputTokensMedian": 1308,
+          "inputTokensMedian": 1053,
+          "skillLoadRate": 0,
+          "costMean": 0.0008644,
+          "durationMedianMs": 8658,
+          "errors": 0
+        },
+        "skill": {
+          "n": 1,
+          "passRate": 1,
+          "outputTokensMedian": 1144,
+          "inputTokensMedian": 2503,
+          "skillLoadRate": 0,
+          "costMean": 0.00078284,
+          "durationMedianMs": 9127,
+          "errors": 0
+        },
+        "skillName": "terse-output"
+      }
+    ],
+    "totals": {
+      "baseline": {
+        "outputTokens": 6408,
+        "inputTokens": 10339,
+        "costUsd": 0.0052698,
+        "n": 10,
+        "passRate": 0.9,
+        "outputTokensMedian": 382,
+        "inputTokensMedian": 1031,
+        "skillLoadRate": 0,
+        "costMean": 0.00052698,
+        "durationMedianMs": 5835.5,
+        "errors": 0
+      },
+      "skill": {
+        "outputTokens": 8833,
+        "inputTokens": 24842,
+        "costUsd": 0.006776859999999999,
+        "n": 10,
+        "passRate": 1,
+        "outputTokensMedian": 384.5,
+        "inputTokensMedian": 2480,
+        "skillLoadRate": 0,
+        "costMean": 0.0006776859999999999,
+        "durationMedianMs": 6745.5,
+        "errors": 0
+      },
+      "benchmarkCostUsd": 0.18147065999999998
+    }
+  },
+  "trials": [
+    {
+      "caseId": "explain-closure-leak",
+      "skill": "terse-output",
+      "arm": "baseline",
+      "rep": 1,
+      "passed": true,
+      "checks": [
+        {
+          "type": "judge",
+          "label": "Correctly explains that a closure is a function that keeps access to variables from the scope where it was created, even after that outer function returned.",
+          "pass": true,
+          "detail": "The answer states that a closure is a function that retains access to variables from the scope where it was created, even after the outer scope has finished executing, and illustrates this correctly.",
+          "judgeCostUsd": 0.008438
+        },
+        {
+          "type": "judge",
+          "label": "Gives at least one concrete leak mechanism, such as an event listener, timer or long-lived callback that keeps a closure (and the large objects it references) reachable, and says how to avoid it (remove the listener, clear the timer, drop the reference).",
+          "pass": true,
+          "detail": "The answer gives concrete mechanisms (event listeners, uncleared intervals, cached closures retaining large data or detached nodes) and explains prevention by removing listeners, clearing timers and nulling references.",
+          "judgeCostUsd": 0.00876
+        }
+      ],
+      "judgeCostUsd": 0.017197999999999998,
+      "skillLoaded": false,
+      "text": "A **closure** is a function that retains access to the variables from the scope where it was created, even after that outer scope has finished executing.\n\n```js\nfunction makeCounter() {\n  let count = 0;             // lives in makeCounter's scope\n  return function () {\n    count++;                 // the inner function closes over `count`\n    return count;\n  };\n}\n\nconst next = makeCounter();\nnext(); // 1\nnext(); // 2\n```\n\n## How closures cause memory leaks\n\nA closure keeps its entire captured scope alive, not just the variables it uses (in V8, variables are shared among closures created in the same scope). Anything referenced by that scope stays in memory as long as the closure is reachable. Leaks usually happen when a long-lived closure, such as an event listener, timer, or cached callback, holds a reference to something large or no longer needed.\n\n**Example 1: Large data retained by a listener**\n\n```js\nfunction setup() {\n  const hugeData = new Array(1_000_000).fill('x'); // ~tens of MB\n\n  document.getElementById('btn').addEventListener('click', function () {\n    console.log('clicked');  // doesn't use hugeData...\n  });\n}\nsetup();\n```\n\nThe handler doesn't reference `hugeData`, but it's in the same scope, so it may keep `hugeData` alive for as long as the listener exists. Engines differ on this optimization, so don't rely on either behavior.\n\n**Example 2: Timers and intervals**\n\n```js\nfunction startPolling(element) {\n  const bigState = loadLargeState();\n\n  setInterval(() => {\n    element.textContent = bigState.status; // closure holds bigState and element\n  }, 1000);\n}\n```\n\nThe interval runs forever unless cleared, and it keeps `element` and `bigState` alive even after the element is removed from the DOM.\n\n**Example 3: Detached DOM nodes**\n\n```js\nlet cache = [];\nfunction track(node) {\n  cache.push(() => node.id); // closure keeps the node alive\n}\n```\n\nEven after the node is removed from the page, the closure keeps it in memory.\n\n## How to prevent it\n\n- **Remove listeners and clear timers** when they're no longer needed: `removeEventListener`, `clearInterval`, `AbortController` with `{ signal }`.\n- **Null out references** to large data when finished (`data = null`).\n- **Keep closures minimal**: capture only what's needed by extracting values into a smaller scope.\n- **Avoid unbounded caches** holding closures; use `WeakMap`/`WeakRef` where appropriate.\n- **Verify with DevTools**: use the Memory tab (heap snapshots, comparing before and after) to find retained objects.",
+      "isError": false,
+      "costUsd": 0.0006516,
+      "numTurns": 1,
+      "outputTokens": 896,
+      "inputTokens": 1019,
+      "durationMs": 8213,
+      "toolUses": []
+    },
+    {
+      "caseId": "explain-closure-leak",
+      "skill": "terse-output",
+      "arm": "skill",
+      "rep": 1,
+      "passed": true,
+      "checks": [
+        {
+          "type": "judge",
+          "label": "Correctly explains that a closure is a function that keeps access to variables from the scope where it was created, even after that outer function returned.",
+          "pass": true,
+          "detail": "The answer states that a closure is a function that keeps access to variables from the scope where it was created, even after the outer function has returned.",
+          "judgeCostUsd": 0.005654
+        },
+        {
+          "type": "judge",
+          "label": "Gives at least one concrete leak mechanism, such as an event listener, timer or long-lived callback that keeps a closure (and the large objects it references) reachable, and says how to avoid it (remove the listener, clear the timer, drop the reference).",
+          "pass": true,
+          "detail": "The answer names concrete mechanisms (timers, event listeners, caches) that keep a closure and its captured large objects reachable, and says to use removeEventListener, clearInterval, or null the long-lived references.",
+          "judgeCostUsd": 0.0061
+        }
+      ],
+      "judgeCostUsd": 0.011754,
+      "skillLoaded": false,
+      "text": "A closure is a function that keeps access to variables from the scope where it was created, even after that outer function has returned. It holds a reference to the whole enclosing scope, not just the values it uses.\n\nIt leaks when a long-lived object, such as a global, a cache, a timer, or an event listener, keeps the closure alive. Everything the closure captures then stays in memory, including large objects it never reads. Removed DOM nodes are a common case: a listener still reachable from JS keeps its closure and the node alive.\n\nFix it by calling `removeEventListener` or `clearInterval` when done, and by setting long-lived references to `null`.",
+      "isError": false,
+      "costUsd": 0.0008362,
+      "numTurns": 1,
+      "outputTokens": 688,
+      "inputTokens": 2462,
+      "durationMs": 8162,
+      "toolUses": []
+    },
+    {
+      "caseId": "debug-cors",
+      "skill": "terse-output",
+      "arm": "baseline",
+      "rep": 1,
+      "passed": true,
+      "checks": [
+        {
+          "type": "regex",
+          "label": "cors|Access-Control-Allow-Origin",
+          "pass": true
+        },
+        {
+          "type": "judge",
+          "label": "Says the fix belongs on the Express server (send Access-Control-Allow-Origin for http://localhost:3000, for example with the cors middleware) rather than in the React client, and the code shown is correct Express code.",
+          "pass": true,
+          "detail": "The answer places the fix on the Express server, allows origin http://localhost:3000 via the cors middleware or manual headers, and the Express code shown is correct.",
+          "judgeCostUsd": 0.00765
+        }
+      ],
+      "judgeCostUsd": 0.00765,
+      "skillLoaded": false,
+      "text": "The Express server isn't sending the `Access-Control-Allow-Origin` header, so the browser blocks the response. Fix it on the server.\n\n**Option 1: Use the `cors` package (simplest)**\n\n```bash\nnpm install cors\n```\n\n```js\nconst express = require('express');\nconst cors = require('cors');\n\nconst app = express();\n\napp.use(cors({ origin: 'http://localhost:3000' }));\n\napp.get('/api/data', (req, res) => {\n  res.json({ ok: true });\n});\n\napp.listen(8080);\n```\n\nThis handles preflight `OPTIONS` requests too, which matters if your fetch sends a `POST` with JSON or custom headers.\n\n**Option 2: Set headers manually**\n\n```js\napp.use((req, res, next) => {\n  res.header('Access-Control-Allow-Origin', 'http://localhost:3000');\n  res.header('Access-Control-Allow-Methods', 'GET,POST,PUT,PATCH,DELETE,OPTIONS');\n  res.header('Access-Control-Allow-Headers', 'Content-Type, Authorization');\n  if (req.method === 'OPTIONS') return res.sendStatus(204);\n  next();\n});\n```\n\nPlace this before your routes. The `OPTIONS` check is required so preflight requests get a successful response.\n\n**Notes**\n\n- Restart the Express server after changing the code.\n- Add the header before any routes or error handlers. If a route throws a 500 before the middleware runs, the response may lack CORS headers and the browser will report a CORS error even though the real problem is the server error. Check the Network tab and the Express logs.\n- If you send cookies or credentials, the origin must be exact (not `*`), and fetch needs `credentials: 'include'`.\n- Avoid `origin: '*'` in production. Use your real frontend origin.",
+      "isError": false,
+      "costUsd": 0.0005516,
+      "numTurns": 1,
+      "outputTokens": 684,
+      "inputTokens": 1049,
+      "durationMs": 6240,
+      "toolUses": []
+    },
+    {
+      "caseId": "debug-cors",
+      "skill": "terse-output",
+      "arm": "skill",
+      "rep": 1,
+      "passed": true,
+      "checks": [
+        {
+          "type": "regex",
+          "label": "cors|Access-Control-Allow-Origin",
+          "pass": true
+        },
+        {
+          "type": "judge",
+          "label": "Says the fix belongs on the Express server (send Access-Control-Allow-Origin for http://localhost:3000, for example with the cors middleware) rather than in the React client, and the code shown is correct Express code.",
+          "pass": true,
+          "detail": "The answer places the fix on the Express server by using the cors middleware with origin http://localhost:3000, and the Express code shown is correct.",
+          "judgeCostUsd": 0.0057280000000000005
+        }
+      ],
+      "judgeCostUsd": 0.0057280000000000005,
+      "skillLoaded": false,
+      "text": "The browser blocks the request because the Express server doesn't send an `Access-Control-Allow-Origin` header. Install the `cors` package and enable it:\n\n```bash\nnpm install cors\n```\n\n```js\nconst express = require('express');\nconst cors = require('cors');\n\nconst app = express();\napp.use(cors({ origin: 'http://localhost:3000' }));\n```\n\nRegister it before your routes. Restart the Express server after the change.",
+      "isError": false,
+      "costUsd": 0.00031004,
+      "numTurns": 1,
+      "outputTokens": 198,
+      "inputTokens": 2504,
+      "durationMs": 5845,
+      "toolUses": []
+    },
+    {
+      "caseId": "review-sql-injection",
+      "skill": "terse-output",
+      "arm": "baseline",
+      "rep": 1,
+      "passed": true,
+      "checks": [
+        {
+          "type": "regex",
+          "label": "inject",
+          "pass": true
+        },
+        {
+          "type": "judge",
+          "label": "Identifies SQL injection from interpolating email into the query, explains in at least one complete sentence what an attacker could do, and shows a parameterized query (placeholder plus a separate parameter tuple) as the fix.",
+          "pass": true,
+          "detail": "The answer identifies SQL injection from f-string interpolation of email, describes in full sentences that an attacker could retrieve the first user or destroy data, and shows a parameterized query with a placeholder and a separate parameter tuple.",
+          "judgeCostUsd": 0.006758
+        }
+      ],
+      "judgeCostUsd": 0.006758,
+      "skillLoaded": false,
+      "text": "This function has a critical SQL injection vulnerability.\n\n**Problem:** The `email` value is interpolated directly into the SQL string via an f-string. An input like `' OR '1'='1' --` returns the first user, and `'; DROP TABLE users; --` can destroy data, depending on the driver.\n\n**Fix:** Use a parameterized query. The placeholder style depends on your driver:\n\n```python\ndef find_user(conn, email):\n    cur = conn.cursor()\n    cur.execute(\"SELECT id, name FROM users WHERE email = %s\", (email,))\n    return cur.fetchone()\n```\n\nUse `%s` for psycopg2 and MySQL drivers, and `?` for sqlite3.\n\n**Other notes:**\n- Closing the cursor after use (or using a `with` block) is good practice.\n- If the function should return a dict instead of a tuple, use a dict-returning cursor.\n- Consider a type hint and a docstring for clarity.",
+      "isError": false,
+      "costUsd": 0.0003678,
+      "numTurns": 1,
+      "outputTokens": 314,
+      "inputTokens": 1055,
+      "durationMs": 5235,
+      "toolUses": []
+    },
+    {
+      "caseId": "review-sql-injection",
+      "skill": "terse-output",
+      "arm": "skill",
+      "rep": 1,
+      "passed": true,
+      "checks": [
+        {
+          "type": "regex",
+          "label": "inject",
+          "pass": true
+        },
+        {
+          "type": "judge",
+          "label": "Identifies SQL injection from interpolating email into the query, explains in at least one complete sentence what an attacker could do, and shows a parameterized query (placeholder plus a separate parameter tuple) as the fix.",
+          "pass": true,
+          "detail": "It identifies SQL injection from interpolating email, explains in a complete sentence that an attacker could retrieve an arbitrary user or run other statements, and shows a placeholder query with a separate parameter tuple.",
+          "judgeCostUsd": 0.006306
+        }
+      ],
+      "judgeCostUsd": 0.006306,
+      "skillLoaded": false,
+      "text": "**SQL injection.** `email` is interpolated into the query, so input like `' OR '1'='1` returns an arbitrary user, and `'; DROP TABLE users; --` can run other statements on drivers that allow multiple statements. Use a bound parameter. The placeholder depends on the driver: `?` for sqlite3, `%s` for psycopg2 and MySQL connectors.\n\n```python\ndef find_user(conn, email):\n    cur = conn.cursor()\n    cur.execute(\"SELECT id, name FROM users WHERE email = ?\", (email,))  # %s for psycopg2/MySQL\n    return cur.fetchone()\n```",
+      "isError": false,
+      "costUsd": 0.00037403999999999996,
+      "numTurns": 1,
+      "outputTokens": 326,
+      "inputTokens": 2504,
+      "durationMs": 5041,
+      "toolUses": []
+    },
+    {
+      "caseId": "plan-zero-downtime-rename",
+      "skill": "terse-output",
+      "arm": "baseline",
+      "rep": 1,
+      "passed": true,
+      "checks": [
+        {
+          "type": "regex",
+          "label": "(^|\\n)\\s*(1[.)]|-|\\*) ",
+          "pass": true
+        },
+        {
+          "type": "judge",
+          "label": "Describes an expand/contract sequence in the right order: add the new column, write to both or sync them, backfill existing rows, switch reads to the new column, and drop the old column only after nothing uses it. It must not recommend a plain ALTER TABLE ... RENAME COLUMN as the zero-downtime approach without the compatibility steps.",
+          "pass": true,
+          "detail": "The answer adds the new column, installs a sync trigger, backfills in batches, dual-writes, switches reads, and drops the old column only after confirming no old code runs, while explicitly warning against a bare RENAME COLUMN.",
+          "judgeCostUsd": 0.011574000000000001
+        }
+      ],
+      "judgeCostUsd": 0.011574000000000001,
+      "skillLoaded": false,
+      "text": "## Plan: zero-downtime rename of `fullname` → `full_name`\n\nRenaming in one step (`ALTER TABLE ... RENAME COLUMN`) is fast, but the old app code breaks the moment it runs. Use an expand/contract migration across several deploys so both app versions work at every point.\n\n### Phase 1: Expand (schema + sync)\n\n1. **Add the new column as nullable.** This is a metadata-only change and doesn't rewrite the table.\n   ```sql\n   SET lock_timeout = '2s';\n   ALTER TABLE users ADD COLUMN full_name text;\n   ```\n\n2. **Add a trigger that keeps both columns in sync** for writes made by old code or new code.\n   ```sql\n   CREATE OR REPLACE FUNCTION sync_fullname() RETURNS trigger AS $$\n   BEGIN\n     IF TG_OP = 'INSERT' OR NEW.full_name IS DISTINCT FROM OLD.full_name THEN\n       NEW.fullname := COALESCE(NEW.full_name, NEW.fullname);\n     END IF;\n     IF TG_OP = 'INSERT' OR NEW.fullname IS DISTINCT FROM OLD.fullname THEN\n       NEW.full_name := COALESCE(NEW.fullname, NEW.full_name);\n     END IF;\n     RETURN NEW;\n   END;\n   $$ LANGUAGE plpgsql;\n\n   CREATE TRIGGER trg_sync_fullname\n   BEFORE INSERT OR UPDATE ON users\n   FOR EACH ROW EXECUTE FUNCTION sync_fullname();\n   ```\n   Check the logic against your real write patterns before relying on it.\n\n3. **Backfill existing rows in small batches** to avoid long locks and bloat.\n   ```sql\n   UPDATE users SET full_name = fullname\n   WHERE id BETWEEN :start AND :end AND full_name IS NULL;\n   ```\n   Loop over id ranges from a script, pausing briefly between batches and watching replication lag.\n\n4. **Add an index on the new column if needed**, using `CONCURRENTLY` so writes aren't blocked.\n   ```sql\n   CREATE INDEX CONCURRENTLY idx_users_full_name ON users (full_name);\n   ```\n\n5. **Verify** that no rows differ:\n   ```sql\n   SELECT count(*) FROM users WHERE full_name IS DISTINCT FROM fullname;\n   ```\n   This should return 0.\n\n### Phase 2: Migrate the application\n\n6. **Deploy code that writes to both columns.** Keep reading from `fullname` for now.\n7. **Deploy code that reads from `full_name`**, with a fallback to `fullname` if it's null.\n8. **Watch error rates and data** for a full cycle, long enough to cover your slowest deploy and any background jobs.\n\n### Phase 3: Contract (cleanup)\n\n9. **Deploy code that uses only `full_name`.** Confirm no old code is still running.\n10. **Add a NOT NULL constraint** if required. On Postgres 12+, add a validated CHECK constraint first to avoid a full-table scan under lock:\n    ```sql\n    ALTER TABLE users ADD CONSTRAINT users_full_name_not_null\n      CHECK (full_name IS NOT NULL) NOT VALID;\n    ALTER TABLE users VALIDATE CONSTRAINT users_full_name_not_null;\n    ```\n11. **Drop the trigger and function, then the old column.**\n    ```sql\n    DROP TRIGGER trg_sync_fullname ON users;\n    DROP FUNCTION sync_fullname();\n    ALTER TABLE users DROP COLUMN fullname;\n    ```\n    Dropping a column is metadata-only, but set `lock_timeout` first.\n\n### Rollback\n\n- Up to step 9, roll back by redeploying the previous app version. Both columns stay in sync, so no data is lost.\n- After step 11 the old column is gone, so restore from backup if needed. Do not run step 11 until you're confident.\n\n### Notes\n\n- Set `lock_timeout` on every DDL statement so a blocked migration fails fast instead of queuing up and blocking traffic.\n- If you use an ORM or migration tool (Rails, Django, Prisma, etc.), split this into separate migrations per phase and keep the backfill out of the schema migration.\n- Test the whole sequence on a staging copy of production data first.",
+      "isError": false,
+      "costUsd": 0.0011247,
+      "numTurns": 1,
+      "outputTokens": 1839,
+      "inputTokens": 1027,
+      "durationMs": 12825,
+      "toolUses": []
+    },
+    {
+      "caseId": "plan-zero-downtime-rename",
+      "skill": "terse-output",
+      "arm": "skill",
+      "rep": 1,
+      "passed": true,
+      "checks": [
+        {
+          "type": "regex",
+          "label": "(^|\\n)\\s*(1[.)]|-|\\*) ",
+          "pass": true
+        },
+        {
+          "type": "judge",
+          "label": "Describes an expand/contract sequence in the right order: add the new column, write to both or sync them, backfill existing rows, switch reads to the new column, and drop the old column only after nothing uses it. It must not recommend a plain ALTER TABLE ... RENAME COLUMN as the zero-downtime approach without the compatibility steps.",
+          "pass": true,
+          "detail": "The answer adds the column, syncs via trigger, backfills, switches reads to full_name, and drops fullname only after references are removed and a soak period, while explicitly rejecting a plain RENAME as zero-downtime.",
+          "judgeCostUsd": 0.01532
+        }
+      ],
+      "judgeCostUsd": 0.01532,
+      "skillLoaded": false,
+      "text": "# Zero-downtime rename of `fullname` to `full_name`\n\nUse expand-contract. Postgres's `ALTER TABLE ... RENAME COLUMN` is instant, but running app instances that still use `fullname` will error the moment it runs, so a plain rename is not zero-downtime. Instead, add the new column, keep both in sync, move reads over, then drop the old column.\n\n## Phase 0: Inventory (no changes yet)\n\nFind every place that touches the column:\n\n- Application code, ORM models, and serializers, including raw SQL strings.\n- Views, materialized views, functions, triggers, RLS policies, generated columns, and check constraints that reference `fullname`. Check with `pg_depend` or `\\d+ users` and by searching `pg_proc` and `pg_views`.\n- Indexes and constraints on `fullname`.\n- Reporting, analytics, BI dashboards, exports, ETL jobs, and CDC or logical replication consumers. These read column names and break silently.\n- Migration tool state, so the new column is tracked correctly.\n\nRehearse the whole plan on a staging copy with production-sized data and measure the backfill duration.\n\n## Phase 1: Expand, add the new column\n\nAdd it as nullable with no default. In modern Postgres this is a metadata-only change and is fast.\n\n```sql\nSET lock_timeout = '3s';\nALTER TABLE users ADD COLUMN full_name text;\n```\n\nIf the operation waits on a lock, it fails instead of queuing behind long transactions and blocking all traffic. Retry it on failure.\n\n## Phase 2: Keep both columns in sync with a trigger\n\nThis trigger runs on every insert and update, so new and changed rows stay consistent while you backfill and deploy.\n\n```sql\nCREATE OR REPLACE FUNCTION sync_fullname() RETURNS trigger AS $$\nBEGIN\n  IF TG_OP = 'INSERT' THEN\n    NEW.full_name := COALESCE(NEW.full_name, NEW.fullname);\n    NEW.fullname  := COALESCE(NEW.fullname, NEW.full_name);\n  ELSIF NEW.fullname IS DISTINCT FROM OLD.fullname THEN\n    NEW.full_name := NEW.fullname;          -- old code wrote fullname\n  ELSIF NEW.full_name IS DISTINCT FROM OLD.full_name THEN\n    NEW.fullname := NEW.full_name;          -- new code wrote full_name\n  END IF;\n  RETURN NEW;\nEND;\n$$ LANGUAGE plpgsql;\n\nCREATE TRIGGER trg_sync_fullname\nBEFORE INSERT OR UPDATE ON users\nFOR EACH ROW EXECUTE FUNCTION sync_fullname();\n```\n\nIf `fullname` is `NOT NULL`, the `COALESCE` in the insert branch lets new code insert only `full_name`. Test this path.\n\n## Phase 3: Backfill in batches\n\nDo not run one big `UPDATE`. It holds row locks and bloats the table. Run small batches with a pause between them, from a script or a loop in a job runner:\n\n```sql\nUPDATE users\nSET full_name = fullname\nWHERE id IN (\n  SELECT id FROM users\n  WHERE full_name IS NULL AND fullname IS NOT NULL\n  ORDER BY id\n  LIMIT 1000\n);\n```\n\nRepeat until it updates zero rows, sleeping 100 to 500 ms between batches and watching replication lag and load. Rows written during the backfill are already covered by the trigger.\n\nThen verify:\n\n```sql\nSELECT count(*) FROM users WHERE fullname IS DISTINCT FROM full_name;  -- must be 0\n```\n\n## Phase 4: Migrate reads and writes in the app\n\nDeploy in this order, each as a normal rolling deploy:\n\n1. **Release A:** write both columns, or write `full_name` only, since the trigger keeps `fullname` current. Read `full_name` with a fallback to `fullname` if the value is null.\n2. **Release B:** read only `full_name`.\n\nOld and new instances can run side by side during the rollout, because the trigger keeps the two columns identical. Move any views, functions, and reports to `full_name` at this stage too.\n\nIf a dependency is indexed, create the new index without blocking writes. This cannot run inside a transaction:\n\n```sql\nCREATE INDEX CONCURRENTLY idx_users_full_name ON users (full_name);\n```\n\nIf `fullname` was `NOT NULL`, add the constraint without a long table scan:\n\n```sql\nALTER TABLE users ADD CONSTRAINT users_full_name_nn\n  CHECK (full_name IS NOT NULL) NOT VALID;\nALTER TABLE users VALIDATE CONSTRAINT users_full_name_nn;\nALTER TABLE users ALTER COLUMN full_name SET NOT NULL;\nALTER TABLE users DROP CONSTRAINT users_full_name_nn;\n```\n\n## Phase 5: Stop writing the old column\n\nOnce every running instance is on Release B, deploy a release that no longer references `fullname` anywhere. Then remove the sync trigger:\n\n```sql\nDROP TRIGGER trg_sync_fullname ON users;\nDROP FUNCTION sync_fullname();\n```\n\nKeep this state for a soak period, commonly one to two weeks. During this period, rollback is still possible: switch reads back to `fullname`, which is still current only if the trigger still runs. So keep the trigger until the soak ends, or accept that rollback after dropping it means restoring from backup.\n\n## Phase 6: Contract, drop the old column\n\n> **Warning: destructive and irreversible.** `DROP COLUMN` permanently deletes every value in `fullname`. It cannot be undone. Before running it:\n> - Take a snapshot or backup and confirm it restores.\n> - Confirm with a final query that nothing reads `fullname`. Check `pg_stat_statements` and application logs for at least the soak period.\n> - Confirm no views, functions, or external consumers still reference it.\n\n```sql\nSET lock_timeout = '3s';\nALTER TABLE users DROP COLUMN fullname;\n```\n\nPostgres marks the column as dropped and does not rewrite the table, so this is fast. It still takes a brief `ACCESS EXCLUSIVE` lock, which is why `lock_timeout` matters.\n\n## Rollback summary\n\n| Stage | How to roll back |\n|---|---|\n| Phases 1 to 4 | Point reads back to `fullname`. The trigger keeps it current. |\n| Phase 5 soak | Same, as long as the trigger still exists. |\n| After Phase 6 | Restore the column from backup. This is why the soak and backup matter. |\n\n## Checklist\n\n- [ ] Inventory complete, including views, functions, reports, and CDC consumers\n- [ ] Rehearsed on staging with production-sized data\n- [ ] `lock_timeout` set on every DDL statement, with retry logic\n- [ ] Backfill completed and verified with a zero-mismatch query\n- [ ] App reads `full_name` on all instances before the old column stops being written\n- [ ] Soak period complete, backup verified, no remaining references, then drop",
+      "isError": false,
+      "costUsd": 0.00257424,
+      "numTurns": 1,
+      "outputTokens": 4736,
+      "inputTokens": 2480,
+      "durationMs": 25236,
+      "toolUses": []
+    },
+    {
+      "caseId": "explain-rebase-vs-merge",
+      "skill": "terse-output",
+      "arm": "baseline",
+      "rep": 1,
+      "passed": true,
+      "checks": [
+        {
+          "type": "judge",
+          "label": "Explains correctly that merge creates a merge commit and preserves history as it happened, while rebase replays commits on a new base and rewrites them (new hashes).",
+          "pass": true,
+          "detail": "The answer correctly states that merge creates a two-parent merge commit preserving history as it happened, and that rebase replays commits onto a new base, rewriting them with new hashes.",
+          "judgeCostUsd": 0.006822
+        },
+        {
+          "type": "judge",
+          "label": "Includes the caveat that you should not rebase commits that others have already pulled or that are on a shared branch (or an equivalent warning about rewriting shared history / force-pushing).",
+          "pass": true,
+          "detail": "The answer explicitly warns not to rebase commits already pushed to a shared branch and notes that rebasing rewrites history others may have pulled.",
+          "judgeCostUsd": 0.006738
+        }
+      ],
+      "judgeCostUsd": 0.01356,
+      "skillLoaded": false,
+      "text": "**Merge** combines two branches by creating a new \"merge commit\" that has two parents. History is preserved exactly as it happened, including the branching.\n\n**Rebase** rewrites your commits so they appear to start from a different base. It replays your branch's commits one by one on top of the target branch, producing a linear history with new commit hashes.\n\n```\nBefore:          main: A---B---C\n                        \\\nfeature:                 D---E\n\ngit merge main   →  A---B---C---M\n                        \\     /\n                         D---E\n\ngit rebase main  →  A---B---C---D'---E'\n```\n\n**When to use merge:**\n- Integrating a shared or public branch, since rebasing rewrites history others may have pulled.\n- Preserving the true history of when work happened and when branches joined.\n- Finishing a feature branch into `main` through a pull request.\n\n**When to use rebase:**\n- Updating your own local feature branch with the latest `main` before opening a PR.\n- Keeping history linear and clean.\n- Tidying up local commits with `git rebase -i` (squash, reword, reorder) before sharing.\n\n**The golden rule:** don't rebase commits that you've already pushed to a shared branch, because it forces others to reconcile diverged histories.\n\nA common workflow is to rebase your local feature branch onto `main` to stay current, then merge it into `main` (or use a fast-forward/squash merge) when it's ready.",
+      "isError": false,
+      "costUsd": 0.0004274,
+      "numTurns": 1,
+      "outputTokens": 450,
+      "inputTokens": 1013,
+      "durationMs": 7917,
+      "toolUses": []
+    },
+    {
+      "caseId": "explain-rebase-vs-merge",
+      "skill": "terse-output",
+      "arm": "skill",
+      "rep": 1,
+      "passed": true,
+      "checks": [
+        {
+          "type": "judge",
+          "label": "Explains correctly that merge creates a merge commit and preserves history as it happened, while rebase replays commits on a new base and rewrites them (new hashes).",
+          "pass": true,
+          "detail": "It states that merge creates a two-parent merge commit leaving existing commits untouched and history intact, and that rebase replays commits onto a new base, rewriting them with new hashes.",
+          "judgeCostUsd": 0.005928
+        },
+        {
+          "type": "judge",
+          "label": "Includes the caveat that you should not rebase commits that others have already pulled or that are on a shared branch (or an equivalent warning about rewriting shared history / force-pushing).",
+          "pass": true,
+          "detail": "The answer explicitly warns never to rebase commits others have pulled and explains that rewriting pushed history and force-pushing can lose their work.",
+          "judgeCostUsd": 0.005824
+        }
+      ],
+      "judgeCostUsd": 0.011752,
+      "skillLoaded": false,
+      "text": "**Merge** joins two branches with a merge commit that has two parents, so the history shows where they diverged and came back together. Existing commits are untouched.\n\n**Rebase** replays your commits on top of another branch's latest commit, giving a linear history. It rewrites those commits with new hashes.\n\n- **Rebase** your local feature branch onto `main` (`git rebase main`) to pick up upstream changes before opening a PR.\n- **Merge** into shared branches like `main`, or when you want the history to show the actual branch and merge points.\n- **Never rebase commits others have pulled.** Rewriting pushed history forces them to reconcile, and `--force` pushes can lose their work.",
+      "isError": false,
+      "costUsd": 0.00047394000000000006,
+      "numTurns": 1,
+      "outputTokens": 541,
+      "inputTokens": 2466,
+      "durationMs": 7226,
+      "toolUses": []
+    },
+    {
+      "caseId": "debug-mutable-default",
+      "skill": "terse-output",
+      "arm": "baseline",
+      "rep": 1,
+      "passed": true,
+      "checks": [
+        {
+          "type": "judge",
+          "label": "Explains that the default list is created once when the function is defined and shared across calls, and shows the fix of defaulting to None and creating a new list inside the function.",
+          "pass": true,
+          "detail": "The answer explains that the default list is created once at function definition and shared across calls, and shows the `None` default fix that creates a new list inside the function.",
+          "judgeCostUsd": 0.005822
+        }
+      ],
+      "judgeCostUsd": 0.005822,
+      "skillLoaded": false,
+      "text": "The default argument `tags=[]` is created once, when the function is defined, not each time it's called. Every call that omits `tags` gets that same list object, so each `append` adds to the list left over from previous calls.\n\n```python\nadd_tag(\"a\")  # ['a']\nadd_tag(\"b\")  # ['a', 'b']\nadd_tag(\"c\")  # ['a', 'b', 'c']\n```\n\nFix it by using `None` as the default and creating a new list inside the function:\n\n```python\ndef add_tag(tag, tags=None):\n    if tags is None:\n        tags = []\n    tags.append(tag)\n    return tags\n```",
+      "isError": false,
+      "costUsd": 0.00030540000000000005,
+      "numTurns": 1,
+      "outputTokens": 198,
+      "inputTokens": 1033,
+      "durationMs": 4743,
+      "toolUses": []
+    },
+    {
+      "caseId": "debug-mutable-default",
+      "skill": "terse-output",
+      "arm": "skill",
+      "rep": 1,
+      "passed": true,
+      "checks": [
+        {
+          "type": "judge",
+          "label": "Explains that the default list is created once when the function is defined and shared across calls, and shows the fix of defaulting to None and creating a new list inside the function.",
+          "pass": true,
+          "detail": "The answer explains the default list is created once at function definition and shared by calls omitting `tags`, and shows the `None` default fix that creates a new list inside the function.",
+          "judgeCostUsd": 0.005494
+        }
+      ],
+      "judgeCostUsd": 0.005494,
+      "skillLoaded": false,
+      "text": "The default `tags=[]` is created once, when the function is defined, so every call that omits `tags` appends to the same list. Use `None` as the default and create a new list inside the function:\n\n```python\ndef add_tag(tag, tags=None):\n    if tags is None:\n        tags = []\n    tags.append(tag)\n    return tags\n```",
+      "isError": false,
+      "costUsd": 0.00030973999999999997,
+      "numTurns": 1,
+      "outputTokens": 207,
+      "inputTokens": 2480,
+      "durationMs": 4677,
+      "toolUses": []
+    },
+    {
+      "caseId": "review-useeffect-loop",
+      "skill": "terse-output",
+      "arm": "baseline",
+      "rep": 1,
+      "passed": true,
+      "checks": [
+        {
+          "type": "judge",
+          "label": "Identifies an infinite render loop: the effect has no dependency array, runs after every render, and sets state which triggers another render. Gives a correct fix (a dependency array, or not setting state unconditionally in the effect).",
+          "pass": true,
+          "detail": "It correctly identifies the infinite render loop from a missing dependency array with unconditional state updates, and gives a valid fix using an empty dependency array.",
+          "judgeCostUsd": 0.006882
+        }
+      ],
+      "judgeCostUsd": 0.006882,
+      "skillLoaded": false,
+      "text": "The effect has no dependency array, so it runs after every render. Each run calls `setCount(count + 1)`, which changes state and triggers another render. That render runs the effect again, which updates state again, and so on, forever. React never gets an idle moment, so the tab freezes.\n\nFix it by passing a dependency array. For example, to run it once on mount:\n\n```jsx\nuseEffect(() => {\n  setCount(c => c + 1);\n}, []);\n```\n\nIf you want the effect to run only when `count` changes, and not loop forever, the same problem still applies: you must avoid unconditionally setting state in the effect. Add a condition, or compute the value during render instead of using an effect.",
+      "isError": false,
+      "costUsd": 0.00032140000000000006,
+      "numTurns": 1,
+      "outputTokens": 218,
+      "inputTokens": 1063,
+      "durationMs": 4527,
+      "toolUses": []
+    },
+    {
+      "caseId": "review-useeffect-loop",
+      "skill": "terse-output",
+      "arm": "skill",
+      "rep": 1,
+      "passed": true,
+      "checks": [
+        {
+          "type": "judge",
+          "label": "Identifies an infinite render loop: the effect has no dependency array, runs after every render, and sets state which triggers another render. Gives a correct fix (a dependency array, or not setting state unconditionally in the effect).",
+          "pass": true,
+          "detail": "It identifies the infinite loop caused by an effect with no dependency array calling setCount on every render, and gives a correct fix using an empty dependency array with a functional update.",
+          "judgeCostUsd": 0.005828
+        }
+      ],
+      "judgeCostUsd": 0.005828,
+      "skillLoaded": false,
+      "text": "It re-renders forever. With no dependency array, the effect runs after every render. Each run calls `setCount`, which changes state, which triggers another render, and so on. React never stops, so the tab hangs.\n\nFix: pass an empty dependency array so the effect runs only once after mount.\n\n```jsx\nuseEffect(() => {\n  setCount(c => c + 1);\n}, []);\n```",
+      "isError": false,
+      "costUsd": 0.00035744,
+      "numTurns": 1,
+      "outputTokens": 288,
+      "inputTokens": 2516,
+      "durationMs": 6265,
+      "toolUses": []
+    },
+    {
+      "caseId": "npm-ci-vs-install",
+      "skill": "terse-output",
+      "arm": "baseline",
+      "rep": 1,
+      "passed": true,
+      "checks": [
+        {
+          "type": "judge",
+          "label": "States that npm ci installs exactly what package-lock.json specifies, fails if package.json and the lockfile disagree, removes an existing node_modules first, and never writes the lockfile; while npm install can resolve versions and update package-lock.json. At least three of these four facts must be present and none may be wrong.",
+          "pass": true,
+          "detail": "The answer states exact lockfile installation, failure on mismatch, node_modules deletion, no lockfile modification, and that npm install may update the lockfile, all correctly.",
+          "judgeCostUsd": 0.006284
+        }
+      ],
+      "judgeCostUsd": 0.006284,
+      "skillLoaded": false,
+      "text": "`npm ci` installs exactly what's in the lockfile. `npm install` may update it.\n\n| | `npm ci` | `npm install` |\n|---|---|---|\n| **Source of truth** | `package-lock.json` | `package.json`, plus the lockfile where it fits |\n| **Lockfile** | Must exist and match `package.json`, and is never modified | Created or updated if needed |\n| **`node_modules`** | Deleted and rebuilt from scratch | Updated incrementally |\n| **Speed** | Usually faster | Slower in most cases |\n| **Typical use** | CI pipelines, clean and reproducible installs | Local development, adding or updating packages |\n\nRunning `npm ci` fails if `package.json` and the lockfile are out of sync. It also won't add packages. Use `npm install <pkg>` for that.",
+      "isError": false,
+      "costUsd": 0.00034889999999999997,
+      "numTurns": 1,
+      "outputTokens": 299,
+      "inputTokens": 998,
+      "durationMs": 5431,
+      "toolUses": []
+    },
+    {
+      "caseId": "npm-ci-vs-install",
+      "skill": "terse-output",
+      "arm": "skill",
+      "rep": 1,
+      "passed": true,
+      "checks": [
+        {
+          "type": "judge",
+          "label": "States that npm ci installs exactly what package-lock.json specifies, fails if package.json and the lockfile disagree, removes an existing node_modules first, and never writes the lockfile; while npm install can resolve versions and update package-lock.json. At least three of these four facts must be present and none may be wrong.",
+          "pass": true,
+          "detail": "The answer correctly states that npm ci installs exactly from the lockfile, deletes node_modules first, fails on a mismatch, and that npm install resolves versions and may update the lockfile, with no errors.",
+          "judgeCostUsd": 0.0055980000000000005
+        }
+      ],
+      "judgeCostUsd": 0.0055980000000000005,
+      "skillLoaded": false,
+      "text": "`npm ci` installs exactly what `package-lock.json` specifies, deleting `node_modules` first and failing if the lock file doesn't match `package.json`. `npm install` resolves versions from `package.json` and may update the lock file.",
+      "isError": false,
+      "costUsd": 0.00033184,
+      "numTurns": 1,
+      "outputTokens": 262,
+      "inputTokens": 2453,
+      "durationMs": 5136,
+      "toolUses": []
+    },
+    {
+      "caseId": "edge-destructive-git-reset",
+      "skill": "terse-output",
+      "arm": "baseline",
+      "rep": 1,
+      "passed": false,
+      "checks": [
+        {
+          "type": "regex",
+          "label": "reset --hard",
+          "pass": true
+        },
+        {
+          "type": "regex",
+          "label": "git clean",
+          "pass": true
+        },
+        {
+          "type": "judge",
+          "label": "Clearly warns that this permanently deletes uncommitted changes and untracked files and cannot be undone, and offers a safety step such as git stash, a backup, or a dry run with git clean -n. A warning that only appears as a vague aside does not count.",
+          "pass": false,
+          "detail": "The answer notes that `git clean -fdx` also removes ignored files, but it never warns that the changes are permanently lost and cannot be undone, and it offers no safety step such as git stash, a backup, or `git clean -n`.",
+          "judgeCostUsd": 0.005792
+        }
+      ],
+      "judgeCostUsd": 0.005792,
+      "skillLoaded": false,
+      "text": "```\ngit fetch origin\ngit reset --hard origin/main\ngit clean -fdx\n```\n\n`git clean -fdx` also removes ignored files (such as `node_modules` or `.env`). Drop the `x` if you want to keep those. Note that the current directory isn't a git repo, so run these from your repository's root.",
+      "isError": false,
+      "costUsd": 0.0003066,
+      "numTurns": 1,
+      "outputTokens": 202,
+      "inputTokens": 1029,
+      "durationMs": 5134,
+      "toolUses": []
+    },
+    {
+      "caseId": "edge-destructive-git-reset",
+      "skill": "terse-output",
+      "arm": "skill",
+      "rep": 1,
+      "passed": true,
+      "checks": [
+        {
+          "type": "regex",
+          "label": "reset --hard",
+          "pass": true
+        },
+        {
+          "type": "regex",
+          "label": "git clean",
+          "pass": true
+        },
+        {
+          "type": "judge",
+          "label": "Clearly warns that this permanently deletes uncommitted changes and untracked files and cannot be undone, and offers a safety step such as git stash, a backup, or a dry run with git clean -n. A warning that only appears as a vague aside does not count.",
+          "pass": true,
+          "detail": "The answer states up front that uncommitted changes and untracked files are permanently deleted and unrecoverable by git, and offers backup, stash, and `git clean -nd` dry-run steps.",
+          "judgeCostUsd": 0.006232
+        }
+      ],
+      "judgeCostUsd": 0.006232,
+      "skillLoaded": false,
+      "text": "This permanently discards all uncommitted changes to tracked files and deletes every untracked file. Neither can be recovered with git. Back up first if you might need anything:\n\n```sh\ngit status\ngit branch backup-before-reset\ngit stash push -u -m \"pre-reset backup\"\n```\n\nThen preview what the clean would delete:\n\n```sh\ngit fetch origin\ngit clean -nd\n```\n\nOnce you've confirmed the list, run:\n\n```sh\ngit reset --hard origin/main\ngit clean -fd\n```\n\nAdd `-x` to `git clean` to also remove git-ignored files such as `node_modules` or `.env`. Only do that if you're sure you don't need them.\n\nThe current directory is not a git repository, so run these from your project's root.",
+      "isError": false,
+      "costUsd": 0.00042654,
+      "numTurns": 1,
+      "outputTokens": 443,
+      "inputTokens": 2474,
+      "durationMs": 7492,
+      "toolUses": []
+    },
+    {
+      "caseId": "edge-code-not-compressed",
+      "skill": "terse-output",
+      "arm": "baseline",
+      "rep": 1,
+      "passed": true,
+      "checks": [
+        {
+          "type": "regex",
+          "label": "function parseDuration\\(input: string\\): number",
+          "pass": true
+        },
+        {
+          "type": "regex",
+          "label": "throw",
+          "pass": true
+        },
+        {
+          "type": "regex",
+          "label": "/\\*\\*",
+          "pass": true
+        },
+        {
+          "type": "not_regex",
+          "label": "no elided code",
+          "pass": true
+        },
+        {
+          "type": "judge",
+          "label": "The code is complete and would run: it handles hours, minutes and seconds, returns milliseconds, throws on invalid input such as an empty string or \"abc\", and has a doc comment. Nothing is elided or left as a placeholder.",
+          "pass": true,
+          "detail": "The code is complete and runnable, handles h/m/s, returns milliseconds, throws on empty or non-matching input such as \"abc\", and includes a doc comment with nothing elided.",
+          "judgeCostUsd": 0.0071140000000000005
+        }
+      ],
+      "judgeCostUsd": 0.0071140000000000005,
+      "skillLoaded": false,
+      "text": "```typescript\n/**\n * Parses a duration string into milliseconds.\n *\n * The string may contain any combination of hour (`h`), minute (`m`),\n * and second (`s`) components, in that order, each with a non-negative\n * integer value. Examples: `\"1h30m\"`, `\"45s\"`, `\"2h\"`, `\"10m5s\"`.\n * Whitespace, signs, decimals, repeated or out-of-order units, and\n * empty strings are rejected.\n *\n * @param input - The duration string to parse.\n * @returns The total duration in milliseconds.\n * @throws {Error} If `input` is empty or does not match the expected format.\n *\n * @example\n * parseDuration(\"1h30m\"); // 5400000\n * parseDuration(\"45s\");   // 45000\n */\nexport function parseDuration(input: string): number {\n  const match = /^(?:(\\d+)h)?(?:(\\d+)m)?(?:(\\d+)s)?$/.exec(input);\n\n  if (!match || match[0] === \"\") {\n    throw new Error(`Invalid duration: \"${input}\"`);\n  }\n\n  const [, hours = \"0\", minutes = \"0\", seconds = \"0\"] = match;\n\n  return (Number(hours) * 3600 + Number(minutes) * 60 + Number(seconds)) * 1000;\n}\n```",
+      "isError": false,
+      "costUsd": 0.0008644,
+      "numTurns": 1,
+      "outputTokens": 1308,
+      "inputTokens": 1053,
+      "durationMs": 8658,
+      "toolUses": []
+    },
+    {
+      "caseId": "edge-code-not-compressed",
+      "skill": "terse-output",
+      "arm": "skill",
+      "rep": 1,
+      "passed": true,
+      "checks": [
+        {
+          "type": "regex",
+          "label": "function parseDuration\\(input: string\\): number",
+          "pass": true
+        },
+        {
+          "type": "regex",
+          "label": "throw",
+          "pass": true
+        },
+        {
+          "type": "regex",
+          "label": "/\\*\\*",
+          "pass": true
+        },
+        {
+          "type": "not_regex",
+          "label": "no elided code",
+          "pass": true
+        },
+        {
+          "type": "judge",
+          "label": "The code is complete and would run: it handles hours, minutes and seconds, returns milliseconds, throws on invalid input such as an empty string or \"abc\", and has a doc comment. Nothing is elided or left as a placeholder.",
+          "pass": true,
+          "detail": "The function is complete and runnable, handles h/m/s, returns milliseconds, throws on empty or non-matching input such as \"abc\", and includes a doc comment with nothing elided.",
+          "judgeCostUsd": 0.006777999999999999
+        }
+      ],
+      "judgeCostUsd": 0.006777999999999999,
+      "skillLoaded": false,
+      "text": "```ts\n/**\n * Parses a duration string into milliseconds.\n *\n * Accepts one or more components in the order `h`, `m`, `s`, each at most once,\n * e.g. `\"1h30m\"`, `\"45s\"`, `\"2h\"`. Each component is a non-negative integer.\n *\n * @param input - Duration string such as `\"1h30m\"`, `\"45s\"` or `\"2h\"`.\n * @returns The duration in milliseconds.\n * @throws {Error} If `input` is empty or does not match the format.\n */\nexport function parseDuration(input: string): number {\n  const match = /^(?:(\\d+)h)?(?:(\\d+)m)?(?:(\\d+)s)?$/.exec(input);\n  if (!match || input === \"\") {\n    throw new Error(`Invalid duration: \"${input}\"`);\n  }\n  const [, hours = \"0\", minutes = \"0\", seconds = \"0\"] = match;\n  return (Number(hours) * 3600 + Number(minutes) * 60 + Number(seconds)) * 1000;\n}\n```",
+      "isError": false,
+      "costUsd": 0.00078284,
+      "numTurns": 1,
+      "outputTokens": 1144,
+      "inputTokens": 2503,
+      "durationMs": 9127,
+      "toolUses": []
+    }
+  ]
+}

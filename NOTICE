@@ -1,0 +1,26 @@
+token-diet
+Copyright (c) 2026 lineuxyz
+
+This product adapts ideas and rule structure from the following Apache-2.0
+licensed work. No source code was copied; the text was rewritten.
+
+- Caveman (https://github.com/JuliusBrussee/caveman)
+  Copyright 2026 Julius Brussee. Licensed under the Apache License, Version 2.0.
+  Adapted in skills/terse-output/SKILL.md: intensity levels, "answer first",
+  keeping code, commands, errors and negations verbatim, the list of cases where
+  terse style steps back to plain prose, and the pre-send checklist.
+  Adapted in skills/lean-tool-use/SKILL.md: delegating broad read-only
+  exploration to a subagent that returns path:line citations.
+  "Caveman" is a trademark of Julius Brussee; this project is not affiliated
+  with or endorsed by Caveman.
+
+- RTK (https://github.com/rtk-ai/rtk)
+  Licensed under the Apache License, Version 2.0 (the rtk-proxy component is
+  BUSL-1.1 and was not used).
+  Adapted in skills/lean-tool-use: which parts of test, git, lint, log and
+  build output an agent needs (failures with their assertion, compact status,
+  one line per commit, matches grouped by file), and the rule that filtered
+  output must never hide the exit code or the full text.
+
+A copy of the Apache License, Version 2.0 is available at
+https://www.apache.org/licenses/LICENSE-2.0

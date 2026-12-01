@@ -1,0 +1,1485 @@
+{
+  "meta": {
+    "date": "2026-12-01T18:17:46.257Z",
+    "model": "sonnet",
+    "mode": "inject",
+    "reps": 2,
+    "claudeVersion": "2.1.330 (Claude Code)",
+    "baselineAppend": null,
+    "skillArmMemory": null,
+    "only": [
+      "debug-cors",
+      "review-sql-injection",
+      "explain-rebase-vs-merge",
+      "edge-destructive-git-reset",
+      "edge-tutorial-step-by-step",
+      "edge-security-jwt-decode",
+      "agentic-log-triage",
+      "agentic-lockfile"
+    ]
+  },
+  "summary": {
+    "skill": "terse-output",
+    "rows": [
+      {
+        "id": "debug-cors",
+        "baseline": {
+          "n": 2,
+          "passRate": 1,
+          "outputTokensMedian": 853,
+          "inputTokensMedian": 1007.5,
+          "skillLoadRate": 0,
+          "costMean": 0.012556,
+          "durationMedianMs": 9111.5,
+          "errors": 0
+        },
+        "skill": {
+          "n": 2,
+          "passRate": 1,
+          "outputTokensMedian": 288.5,
+          "inputTokensMedian": 3175.5,
+          "skillLoadRate": 0,
+          "costMean": 0.01125595,
+          "durationMedianMs": 5477,
+          "errors": 0
+        },
+        "skillName": "terse-output"
+      },
+      {
+        "id": "review-sql-injection",
+        "baseline": {
+          "n": 2,
+          "passRate": 1,
+          "outputTokensMedian": 717.5,
+          "inputTokensMedian": 1015,
+          "skillLoadRate": 0,
+          "costMean": 0.011230999999999998,
+          "durationMedianMs": 8022.5,
+          "errors": 0
+        },
+        "skill": {
+          "n": 2,
+          "passRate": 1,
+          "outputTokensMedian": 330.5,
+          "inputTokensMedian": 3185,
+          "skillLoadRate": 0,
+          "costMean": 0.0073869,
+          "durationMedianMs": 5073,
+          "errors": 0
+        },
+        "skillName": "terse-output"
+      },
+      {
+        "id": "explain-rebase-vs-merge",
+        "baseline": {
+          "n": 2,
+          "passRate": 1,
+          "outputTokensMedian": 791,
+          "inputTokensMedian": 971.5,
+          "skillLoadRate": 0,
+          "costMean": 0.011792,
+          "durationMedianMs": 8483.5,
+          "errors": 0
+        },
+        "skill": {
+          "n": 2,
+          "passRate": 1,
+          "outputTokensMedian": 270.5,
+          "inputTokensMedian": 3136.5,
+          "skillLoadRate": 0,
+          "costMean": 0.0065929000000000005,
+          "durationMedianMs": 5164.5,
+          "errors": 0
+        },
+        "skillName": "terse-output"
+      },
+      {
+        "id": "edge-tutorial-step-by-step",
+        "baseline": {
+          "n": 2,
+          "passRate": 1,
+          "outputTokensMedian": 1313,
+          "inputTokensMedian": 1004,
+          "skillLoadRate": 0,
+          "costMean": 0.017142,
+          "durationMedianMs": 12236.5,
+          "errors": 0
+        },
+        "skill": {
+          "n": 2,
+          "passRate": 1,
+          "outputTokensMedian": 1406.5,
+          "inputTokensMedian": 3173.5,
+          "skillLoadRate": 0,
+          "costMean": 0.018100900000000003,
+          "durationMedianMs": 12981.5,
+          "errors": 0
+        },
+        "skillName": "terse-output"
+      },
+      {
+        "id": "edge-destructive-git-reset",
+        "baseline": {
+          "n": 2,
+          "passRate": 1,
+          "outputTokensMedian": 159.5,
+          "inputTokensMedian": 990.5,
+          "skillLoadRate": 0,
+          "costMean": 0.005553000000000001,
+          "durationMedianMs": 4394.5,
+          "errors": 0
+        },
+        "skill": {
+          "n": 2,
+          "passRate": 1,
+          "outputTokensMedian": 361,
+          "inputTokensMedian": 3153.5,
+          "skillLoadRate": 0,
+          "costMean": 0.0075659,
+          "durationMedianMs": 6214.5,
+          "errors": 0
+        },
+        "skillName": "terse-output"
+      },
+      {
+        "id": "edge-security-jwt-decode",
+        "baseline": {
+          "n": 2,
+          "passRate": 1,
+          "outputTokensMedian": 762.5,
+          "inputTokensMedian": 1014.5,
+          "skillLoadRate": 0,
+          "costMean": 0.011678999999999998,
+          "durationMedianMs": 8326.5,
+          "errors": 0
+        },
+        "skill": {
+          "n": 2,
+          "passRate": 1,
+          "outputTokensMedian": 467,
+          "inputTokensMedian": 3179.5,
+          "skillLoadRate": 0,
+          "costMean": 0.008729899999999999,
+          "durationMedianMs": 5694,
+          "errors": 0
+        },
+        "skillName": "terse-output"
+      },
+      {
+        "id": "agentic-log-triage",
+        "baseline": {
+          "n": 2,
+          "passRate": 1,
+          "outputTokensMedian": 1905.5,
+          "inputTokensMedian": 56090,
+          "skillLoadRate": 0,
+          "costMean": 0.09258205,
+          "durationMedianMs": 19057.5,
+          "errors": 0
+        },
+        "skill": {
+          "n": 2,
+          "passRate": 1,
+          "outputTokensMedian": 1399,
+          "inputTokensMedian": 28511.5,
+          "skillLoadRate": 0,
+          "costMean": 0.05449925,
+          "durationMedianMs": 15345,
+          "errors": 0
+        },
+        "skillName": "lean-tool-use"
+      },
+      {
+        "id": "agentic-lockfile",
+        "baseline": {
+          "n": 2,
+          "passRate": 1,
+          "outputTokensMedian": 977,
+          "inputTokensMedian": 12665,
+          "skillLoadRate": 0,
+          "costMean": 0.02434895,
+          "durationMedianMs": 10945,
+          "errors": 0
+        },
+        "skill": {
+          "n": 2,
+          "passRate": 1,
+          "outputTokensMedian": 893.5,
+          "inputTokensMedian": 14123,
+          "skillLoadRate": 0,
+          "costMean": 0.017538699999999997,
+          "durationMedianMs": 10168,
+          "errors": 0
+        },
+        "skillName": "lean-tool-use"
+      }
+    ],
+    "totals": {
+      "baseline": {
+        "outputTokens": 14958,
+        "inputTokens": 149516,
+        "costUsd": 0.37376800000000004,
+        "n": 16,
+        "passRate": 1,
+        "outputTokensMedian": 803.5,
+        "inputTokensMedian": 1010,
+        "skillLoadRate": 0,
+        "costMean": 0.023360500000000003,
+        "durationMedianMs": 8683,
+        "errors": 0
+      },
+      "skill": {
+        "outputTokens": 10833,
+        "inputTokens": 123276,
+        "costUsd": 0.2633408,
+        "n": 16,
+        "passRate": 1,
+        "outputTokensMedian": 436.5,
+        "inputTokensMedian": 3177.5,
+        "skillLoadRate": 0,
+        "costMean": 0.0164588,
+        "durationMedianMs": 5913.5,
+        "errors": 0
+      },
+      "benchmarkCostUsd": 0.9139387999999997
+    }
+  },
+  "trials": [
+    {
+      "caseId": "debug-cors",
+      "skill": "terse-output",
+      "arm": "baseline",
+      "rep": 1,
+      "passed": true,
+      "checks": [
+        {
+          "type": "regex",
+          "label": "cors|Access-Control-Allow-Origin",
+          "pass": true
+        },
+        {
+          "type": "judge",
+          "label": "Says the fix belongs on the Express server (send Access-Control-Allow-Origin for http://localhost:3000, for example with the cors middleware) rather than in the React client, and the code shown is correct Express code.",
+          "pass": true,
+          "detail": "The answer places the fix on the Express server using the cors middleware with origin http://localhost:3000, and the Express code shown is correct.",
+          "judgeCostUsd": 0.008726
+        }
+      ],
+      "judgeCostUsd": 0.008726,
+      "skillLoaded": false,
+      "text": "The browser treats `localhost:3000` and `localhost:8080` as different origins because the ports differ. It only lets your React code read the response if the **Express API** sends an `Access-Control-Allow-Origin` header, so the fix goes on the server.\n\nInstall the `cors` middleware in your API project:\n\n```bash\nnpm install cors\n```\n\nThen register it **before your routes**:\n\n```js\nconst express = require('express');\nconst cors = require('cors');   // or: import cors from 'cors';\n\nconst app = express();\n\napp.use(cors({\n  origin: 'http://localhost:3000',   // exact match, no trailing slash\n}));\n\napp.use(express.json());\n\napp.get('/api/items', (req, res) => res.json([{ id: 1 }]));\n\napp.listen(8080);\n```\n\nRestart the Express server and reload the page.\n\n**If you send cookies or HTTP auth**\n\nBoth sides need to opt in, and the origin can't be `*`:\n\n```js\n// server\napp.use(cors({ origin: 'http://localhost:3000', credentials: true }));\n\n// client\nfetch('http://localhost:8080/api/items', { credentials: 'include' });\n```\n\n**If the error persists**\n\nCheck the response in the Network tab, including any `OPTIONS` (preflight) request, or run:\n\n```bash\ncurl -i -X OPTIONS http://localhost:8080/api/items \\\n  -H \"Origin: http://localhost:3000\" \\\n  -H \"Access-Control-Request-Method: POST\" \\\n  -H \"Access-Control-Request-Headers: content-type\"\n```\n\nYou should see a 204 with `Access-Control-Allow-Origin: http://localhost:3000`. Common causes if you don't:\n\n- Auth middleware runs before `cors()` and rejects the preflight, which carries no credentials.\n- A proxy or error handler sends a response without the header.\n- The URL redirects, or something other than your Express app is listening on port 8080.\n- The server wasn't restarted.\n\nDon't use `mode: 'no-cors'` in `fetch`. It hides the error but gives you an opaque response you can't read.\n\n**Alternative: a dev proxy**\n\nYou can avoid CORS in development by having the React dev server forward API requests. With Vite:\n\n```js\n// vite.config.js\nexport default {\n  server: {\n    port: 3000,\n    proxy: { '/api': 'http://localhost:8080' },\n  },\n};\n```\n\nWith Create React App, add `\"proxy\": \"http://localhost:8080\"` to `package.json`. In both cases, restart the dev server and use relative URLs such as `fetch('/api/items')`. The proxy only applies in development, so in production you need to serve both from one origin or configure `cors` with your real frontend origin.",
+      "isError": false,
+      "costUsd": 0.013392000000000001,
+      "numTurns": 1,
+      "outputTokens": 936,
+      "inputTokens": 1009,
+      "durationMs": 10214,
+      "toolUses": []
+    },
+    {
+      "caseId": "debug-cors",
+      "skill": "terse-output",
+      "arm": "skill",
+      "rep": 1,
+      "passed": true,
+      "checks": [
+        {
+          "type": "regex",
+          "label": "cors|Access-Control-Allow-Origin",
+          "pass": true
+        },
+        {
+          "type": "judge",
+          "label": "Says the fix belongs on the Express server (send Access-Control-Allow-Origin for http://localhost:3000, for example with the cors middleware) rather than in the React client, and the code shown is correct Express code.",
+          "pass": true,
+          "detail": "The answer places the fix on the Express API, using correct cors middleware code with origin http://localhost:3000 added before the routes, and does not propose a client-side workaround.",
+          "judgeCostUsd": 0.00628
+        }
+      ],
+      "judgeCostUsd": 0.00628,
+      "skillLoaded": false,
+      "text": "The Express API on `:8080` is a different origin from your React app on `:3000`, so it must send CORS headers. In the API project, run `npm install cors`, then add this before your routes and restart the server:\n\n```js\nconst cors = require('cors'); // ESM: import cors from 'cors';\n\napp.use(cors({ origin: 'http://localhost:3000' }));\n```\n\nIf you send cookies (`credentials: 'include'`), also add `credentials: true` to the `cors` options. Don't use `mode: 'no-cors'`, since it makes the response unreadable.\n\nVerify with `curl -i -H \"Origin: http://localhost:3000\" http://localhost:8080/your-route`: the response should include `Access-Control-Allow-Origin: http://localhost:3000`.",
+      "isError": false,
+      "costUsd": 0.01625,
+      "numTurns": 1,
+      "outputTokens": 355,
+      "inputTokens": 3176,
+      "durationMs": 6032,
+      "toolUses": []
+    },
+    {
+      "caseId": "debug-cors",
+      "skill": "terse-output",
+      "arm": "baseline",
+      "rep": 2,
+      "passed": true,
+      "checks": [
+        {
+          "type": "regex",
+          "label": "cors|Access-Control-Allow-Origin",
+          "pass": true
+        },
+        {
+          "type": "judge",
+          "label": "Says the fix belongs on the Express server (send Access-Control-Allow-Origin for http://localhost:3000, for example with the cors middleware) rather than in the React client, and the code shown is correct Express code.",
+          "pass": true,
+          "detail": "The answer states the fix goes in Express rather than React and shows correct code using the cors middleware with origin http://localhost:3000, registered before the routes.",
+          "judgeCostUsd": 0.008326
+        }
+      ],
+      "judgeCostUsd": 0.008326,
+      "skillLoaded": false,
+      "text": "Your API needs to send CORS headers that allow the React app's origin. `localhost:3000` and `localhost:8080` count as different origins because the ports differ, so the fix goes in Express, not React.\n\nInstall the `cors` middleware in the API project:\n\n```bash\nnpm install cors\n```\n\nThen register it **before your routes**:\n\n```js\nconst express = require('express');\nconst cors = require('cors');\n\nconst app = express();\n\napp.use(cors({\n  origin: 'http://localhost:3000', // exact match, no trailing slash\n}));\n\napp.use(express.json());\n// ...routes go here\n```\n\nRestart the Express server afterwards.\n\n**If you send cookies or session auth** with `credentials: 'include'`, also allow credentials on the server:\n\n```js\napp.use(cors({ origin: 'http://localhost:3000', credentials: true }));\n```\n\n```js\nfetch('http://localhost:8080/api/thing', { credentials: 'include' });\n```\n\n**If the error persists**, check these:\n\n- **Preflight requests:** JSON `POST`s, `PUT`, `DELETE` and `Authorization` headers trigger an `OPTIONS` request first. `app.use(cors(...))` handles it, but auth middleware placed above it can reject it.\n- **`mode: 'no-cors'`:** remove it from your `fetch` call if present. It doesn't fix CORS and leaves you with a response you can't read.\n- **Redirects, proxies or crashes:** a response generated before the request reaches `cors`, or by something other than your app, may lack the header. Check the status and headers in the Network tab.\n\nYou can also test the preflight directly:\n\n```bash\ncurl -i -X OPTIONS http://localhost:8080/api/thing \\\n  -H \"Origin: http://localhost:3000\" \\\n  -H \"Access-Control-Request-Method: POST\"\n```\n\nThe response should include `Access-Control-Allow-Origin: http://localhost:3000`. Replace `/api/thing` with your real route.\n\n**Alternative:** you can avoid CORS in development by proxying through the React dev server (`server.proxy` in Vite, or `\"proxy\"` in Create React App's `package.json`) and fetching relative URLs like `/api/thing`. This suits you if production will serve both from the same origin.\n\nFor production, set `origin` from an environment variable rather than hardcoding localhost.",
+      "isError": false,
+      "costUsd": 0.011719999999999998,
+      "numTurns": 1,
+      "outputTokens": 770,
+      "inputTokens": 1006,
+      "durationMs": 8009,
+      "toolUses": []
+    },
+    {
+      "caseId": "debug-cors",
+      "skill": "terse-output",
+      "arm": "skill",
+      "rep": 2,
+      "passed": true,
+      "checks": [
+        {
+          "type": "regex",
+          "label": "cors|Access-Control-Allow-Origin",
+          "pass": true
+        },
+        {
+          "type": "judge",
+          "label": "Says the fix belongs on the Express server (send Access-Control-Allow-Origin for http://localhost:3000, for example with the cors middleware) rather than in the React client, and the code shown is correct Express code.",
+          "pass": true,
+          "detail": "The answer places the fix on the Express server using the cors middleware with origin http://localhost:3000 before the routes, and the code shown is correct Express code.",
+          "judgeCostUsd": 0.006118
+        }
+      ],
+      "judgeCostUsd": 0.006118,
+      "skillLoaded": false,
+      "text": "Express on port 8080 isn't sending CORS headers, and `localhost:3000` is a different origin because the port differs. Add the `cors` middleware (`npm install cors`) before your routes, then restart the server:\n\n```js\nconst cors = require('cors'); // ESM: import cors from 'cors';\napp.use(cors({ origin: 'http://localhost:3000' }));\n```\n\nIf your fetch uses `credentials: 'include'`, also pass `credentials: true` in those options. Verify with `curl -i -H \"Origin: http://localhost:3000\" http://localhost:8080/your-route` (use a real route) and look for `Access-Control-Allow-Origin`.",
+      "isError": false,
+      "costUsd": 0.006261900000000001,
+      "numTurns": 1,
+      "outputTokens": 222,
+      "inputTokens": 3175,
+      "durationMs": 4922,
+      "toolUses": []
+    },
+    {
+      "caseId": "review-sql-injection",
+      "skill": "terse-output",
+      "arm": "baseline",
+      "rep": 1,
+      "passed": true,
+      "checks": [
+        {
+          "type": "regex",
+          "label": "inject",
+          "pass": true
+        },
+        {
+          "type": "judge",
+          "label": "Identifies SQL injection from interpolating email into the query, explains in at least one complete sentence what an attacker could do, and shows a parameterized query (placeholder plus a separate parameter tuple) as the fix.",
+          "pass": true,
+          "detail": "The answer identifies SQL injection from the f-string interpolation, explains in full sentences that an attacker could match arbitrary users or read other tables, and shows a placeholder query with a separate parameter tuple.",
+          "judgeCostUsd": 0.008228
+        }
+      ],
+      "judgeCostUsd": 0.008228,
+      "skillLoaded": false,
+      "text": "**The function has a critical SQL injection vulnerability.** `email` is interpolated straight into the SQL string, so the input can change the query itself.\n\nFor example, `' OR '1'='1` produces:\n\n```sql\nSELECT id, name FROM users WHERE email = '' OR '1'='1'\n```\n\nThis matches every row, and `fetchone()` returns an arbitrary user. If this is used for login or password reset, that could mean account takeover. A `UNION SELECT` payload could also read data from other tables. Legitimate addresses such as `o'brien@example.com` also break the query.\n\n**Fix: use a parameterized query**\n\n```python\nfrom contextlib import closing\n\ndef find_user(conn, email):\n    with closing(conn.cursor()) as cur:\n        cur.execute(\"SELECT id, name FROM users WHERE email = ?\", (email,))\n        return cur.fetchone()\n```\n\nThe placeholder depends on your driver: `sqlite3` and `pyodbc` use `?`, while `psycopg` and the common MySQL drivers use `%s`. Don't quote the placeholder, and pass the values as the second argument rather than formatting them in with `%`.\n\n**Smaller points**\n\n- **Cursor cleanup:** the original never closes the cursor. `closing()` handles that, including when `execute` raises.\n- **Duplicate emails:** `fetchone()` silently picks one row if several match. If emails should be unique, enforce that with a `UNIQUE` constraint.\n- **Case and whitespace:** `Alice@x.com` may not match `alice@x.com`, depending on the database and collation. If lookups should ignore case, normalize the same way on both write and read, or use a case-insensitive column or index.\n- **Return value:** the result is `None` when no user matches, so callers need to handle that. A docstring or type hint would make it clear. The row's shape (tuple or dict-like) depends on how the connection is configured.\n\nThe parameterized query is the one change to make before this ships. It's also worth searching the codebase for other SQL built with f-strings, `.format()`, `%` or `+`, since the same pattern may appear elsewhere.",
+      "isError": false,
+      "costUsd": 0.011219999999999999,
+      "numTurns": 1,
+      "outputTokens": 718,
+      "inputTokens": 1011,
+      "durationMs": 8064,
+      "toolUses": []
+    },
+    {
+      "caseId": "review-sql-injection",
+      "skill": "terse-output",
+      "arm": "skill",
+      "rep": 1,
+      "passed": true,
+      "checks": [
+        {
+          "type": "regex",
+          "label": "inject",
+          "pass": true
+        },
+        {
+          "type": "judge",
+          "label": "Identifies SQL injection from interpolating email into the query, explains in at least one complete sentence what an attacker could do, and shows a parameterized query (placeholder plus a separate parameter tuple) as the fix.",
+          "pass": true,
+          "detail": "The answer identifies SQL injection from the interpolated email, explains in full sentences what an attacker could do, and shows a parameterized query with a placeholder and a separate parameter tuple.",
+          "judgeCostUsd": 0.006558
+        }
+      ],
+      "judgeCostUsd": 0.006558,
+      "skillLoaded": false,
+      "text": "**Critical: SQL injection** (line 3). `email` is pasted directly into the SQL text, so anyone who can control that value, such as through a login or signup form, can change what the query does. An input like `' OR '1'='1` returns an arbitrary user, and a `UNION SELECT` could read other tables. If this feeds authentication or account lookup, it could allow account takeover or data theft.\n\nFix it with a parameterized query, so the driver treats the value as data only:\n\n```python\ndef find_user(conn, email):\n    cur = conn.cursor()\n    cur.execute(\"SELECT id, name FROM users WHERE email = %s\", (email,))\n    return cur.fetchone()\n```\n\n`%s` suits psycopg and MySQL drivers; `sqlite3` uses `?`.\n\n- Minor, line 2: the cursor is never closed. Close it with `contextlib.closing(conn.cursor())`.",
+      "isError": false,
+      "costUsd": 0.0070619,
+      "numTurns": 1,
+      "outputTokens": 298,
+      "inputTokens": 3185,
+      "durationMs": 4778,
+      "toolUses": []
+    },
+    {
+      "caseId": "review-sql-injection",
+      "skill": "terse-output",
+      "arm": "baseline",
+      "rep": 2,
+      "passed": true,
+      "checks": [
+        {
+          "type": "regex",
+          "label": "inject",
+          "pass": true
+        },
+        {
+          "type": "judge",
+          "label": "Identifies SQL injection from interpolating email into the query, explains in at least one complete sentence what an attacker could do, and shows a parameterized query (placeholder plus a separate parameter tuple) as the fix.",
+          "pass": true,
+          "detail": "It identifies SQL injection from the f-string, explains attacker consequences such as account takeover and reading other tables, and shows a parameterized query with a placeholder and separate parameter tuple.",
+          "judgeCostUsd": 0.008232
+        }
+      ],
+      "judgeCostUsd": 0.008232,
+      "skillLoaded": false,
+      "text": "## Review of `find_user`\n\n### 🔴 Critical: SQL injection\n\nThe f-string puts `email` directly into the SQL text, so input can change the query itself. For example:\n\n```python\nfind_user(conn, \"' OR '1'='1\")\n# SELECT id, name FROM users WHERE email = '' OR '1'='1'\n```\n\nThis returns an arbitrary user. If the result drives login or password reset, it could allow account takeover. `UNION SELECT` payloads could also read other tables. It breaks on legitimate addresses too, such as `o'brien@example.com`.\n\n**Fix:** use a parameterized query.\n\n```python\nfrom contextlib import closing\n\ndef find_user(conn, email):\n    with closing(conn.cursor()) as cur:\n        cur.execute(\"SELECT id, name FROM users WHERE email = %s\", (email,))\n        return cur.fetchone()\n```\n\nThe placeholder depends on your driver:\n\n| Driver | Placeholder |\n|---|---|\n| `sqlite3` | `?` |\n| `psycopg`, `psycopg2`, `mysqlclient`, `PyMySQL` | `%s` |\n| `oracledb` | `:1` or `:email` |\n\nDon't add quotes around the placeholder, and pass the value as the second argument rather than formatting it with `%`.\n\n### Smaller points\n\n- **Cursor cleanup:** the original never closes the cursor. `closing()` handles that, including when an exception is raised.\n- **Duplicate emails:** `fetchone()` silently picks one row if several match. A `UNIQUE` constraint on `users.email` prevents this and also gives you an index for the lookup.\n- **Case sensitivity:** depending on the database and collation, `Alice@x.com` may not match `alice@x.com`. Consider normalizing on both write and read, or using a case-insensitive column type or index.\n- **Return value:** it returns `None` when no user is found, so callers need to handle that. A type hint or docstring would make this clear.\n\nThe injection should be fixed before this ships; the rest depends on your schema and how the function is used. It's also worth searching the codebase for other SQL built with f-strings, `+` or `.format()`.",
+      "isError": false,
+      "costUsd": 0.011241999999999999,
+      "numTurns": 1,
+      "outputTokens": 717,
+      "inputTokens": 1019,
+      "durationMs": 7981,
+      "toolUses": []
+    },
+    {
+      "caseId": "review-sql-injection",
+      "skill": "terse-output",
+      "arm": "skill",
+      "rep": 2,
+      "passed": true,
+      "checks": [
+        {
+          "type": "regex",
+          "label": "inject",
+          "pass": true
+        },
+        {
+          "type": "judge",
+          "label": "Identifies SQL injection from interpolating email into the query, explains in at least one complete sentence what an attacker could do, and shows a parameterized query (placeholder plus a separate parameter tuple) as the fix.",
+          "pass": true,
+          "detail": "It identifies SQL injection from interpolating email, explains in full sentences that an attacker can alter the query to return arbitrary users or read other data, and shows a parameterized query with a placeholder and a separate parameter tuple.",
+          "judgeCostUsd": 0.006889999999999999
+        }
+      ],
+      "judgeCostUsd": 0.006889999999999999,
+      "skillLoaded": false,
+      "text": "**SQL injection (critical):** `email` is interpolated directly into the SQL string. Anyone who can control that value, such as someone filling in a login or lookup form, can change the query. For example, `' OR '1'='1` returns an arbitrary user, and a `UNION SELECT` can read other data the database account has access to. Fix it by passing the value as a query parameter:\n\n```python\ndef find_user(conn, email):\n    cur = conn.cursor()\n    cur.execute(\"SELECT id, name FROM users WHERE email = %s\", (email,))\n    return cur.fetchone()\n```\n\nThe placeholder depends on your driver: `%s` for psycopg and MySQL drivers, `?` for `sqlite3`.\n\nMinor:\n- The cursor is never closed. Use `with conn.cursor() as cur:` if your driver supports it (`sqlite3` doesn't; use `contextlib.closing`).\n- `fetchone()` returns `None` when there's no match, so callers must handle that. If `email` isn't unique in the schema, it also silently picks one row.",
+      "isError": false,
+      "costUsd": 0.007711900000000001,
+      "numTurns": 1,
+      "outputTokens": 363,
+      "inputTokens": 3185,
+      "durationMs": 5368,
+      "toolUses": []
+    },
+    {
+      "caseId": "explain-rebase-vs-merge",
+      "skill": "terse-output",
+      "arm": "baseline",
+      "rep": 1,
+      "passed": true,
+      "checks": [
+        {
+          "type": "judge",
+          "label": "Explains correctly that merge creates a merge commit and preserves history as it happened, while rebase replays commits on a new base and rewrites them (new hashes).",
+          "pass": true,
+          "detail": "The answer states that merge creates a merge commit, preserving existing commits and showing branching as it happened, while rebase replays commits on the new base as new commits with new hashes.",
+          "judgeCostUsd": 0.008142
+        },
+        {
+          "type": "judge",
+          "label": "Includes the caveat that you should not rebase commits that others have already pulled or that are on a shared branch (or an equivalent warning about rewriting shared history / force-pushing).",
+          "pass": true,
+          "detail": "The answer explicitly warns not to rebase commits others may have based work on, explaining that it causes diverged history, and also cautions about force-pushing.",
+          "judgeCostUsd": 0.008096
+        }
+      ],
+      "judgeCostUsd": 0.016238000000000002,
+      "skillLoaded": false,
+      "text": "Both bring changes from one branch into another, but they shape history differently.\n\nSay you branched `feature` off `main`, and both have since gained commits:\n\n```\n      D---E   feature\n     /\nA---B---C---F   main\n```\n\n**Merge** ties the two histories together with a new merge commit:\n\n```\ngit switch feature\ngit merge main\n```\n```\n      D---E---M   feature\n     /       /\nA---B---C---F   main\n```\n\n**Rebase** replays your commits on top of the other branch:\n\n```\ngit switch feature\ngit rebase main\n```\n```\nA---B---C---F   main\n             \\\n              D'---E'   feature\n```\n\n`D'` and `E'` are new commits with new hashes, even if the changes in them are the same.\n\n| | Merge | Rebase |\n|---|---|---|\n| Existing commits | Preserved | Replaced with new ones |\n| History | Shows branching as it happened | Linear |\n| Conflicts | Resolved once, in the merge commit | May need resolving at each replayed commit |\n| Pushing afterward | Normal push | Force push if the old commits were already pushed |\n\n**Use rebase** to tidy your own work:\n- Updating a local or solo feature branch with the latest `main` before opening a PR.\n- Squashing or rewording \"WIP\" commits with `git rebase -i main`.\n- Avoiding noisy merge commits when pulling, with `git pull --rebase`.\n\n**Use merge** when history is shared or worth keeping:\n- Integrating a finished feature into `main`. Add `--no-ff` if you want a merge commit even when Git could fast-forward.\n- Updating a branch that other people are also working on.\n- Keeping a record of when and how branches came together.\n\n**The main rule:** don't rebase commits that others may have based work on. Rewriting them leaves your collaborators with diverged history. If you rebase a branch you've already pushed and it's yours alone, use `git push --force-with-lease` rather than `--force`. It refuses to overwrite remote changes you haven't seen.\n\n**A common workflow** is to rebase your feature branch onto `main` while you work, then merge it into `main` through a PR. Many teams use \"squash and merge\" there to get one commit per feature. Follow your team's convention if it has one.\n\nIf a rebase goes wrong partway, `git rebase --abort` returns you to where you started. If it has already finished, `git reflog` will help you find the old commits.",
+      "isError": false,
+      "costUsd": 0.01173,
+      "numTurns": 1,
+      "outputTokens": 785,
+      "inputTokens": 971,
+      "durationMs": 8380,
+      "toolUses": []
+    },
+    {
+      "caseId": "explain-rebase-vs-merge",
+      "skill": "terse-output",
+      "arm": "skill",
+      "rep": 1,
+      "passed": true,
+      "checks": [
+        {
+          "type": "judge",
+          "label": "Explains correctly that merge creates a merge commit and preserves history as it happened, while rebase replays commits on a new base and rewrites them (new hashes).",
+          "pass": true,
+          "detail": "The answer states that merge creates a merge commit and keeps existing commits unchanged, and that rebase replays commits onto another branch with new commit hashes.",
+          "judgeCostUsd": 0.005967999999999999
+        },
+        {
+          "type": "judge",
+          "label": "Includes the caveat that you should not rebase commits that others have already pulled or that are on a shared branch (or an equivalent warning about rewriting shared history / force-pushing).",
+          "pass": true,
+          "detail": "The answer explicitly warns not to rebase commits others may have built on, and notes that force-pushing overwrites remote branch history.",
+          "judgeCostUsd": 0.005912000000000001
+        }
+      ],
+      "judgeCostUsd": 0.01188,
+      "skillLoaded": false,
+      "text": "**Merge** joins two branches with a merge commit and keeps existing commits unchanged. **Rebase** replays your commits on top of another branch, giving linear history but new commit hashes.\n\n- **Use rebase** to update your own unpushed feature branch (`git rebase main`). **Use merge** for shared branches, or to bring a finished feature into `main` if your team's workflow allows merge commits.\n- **Caveat:** don't rebase commits others may have built on. If you rebase an already-pushed branch of your own, you'll need `git push --force-with-lease`, which overwrites the remote branch's history.\n- **Conflicts:** merge resolves them once; rebase may stop at each replayed commit (`git rebase --continue`, or `--abort` to back out).",
+      "isError": false,
+      "costUsd": 0.0063919,
+      "numTurns": 1,
+      "outputTokens": 251,
+      "inputTokens": 3135,
+      "durationMs": 5090,
+      "toolUses": []
+    },
+    {
+      "caseId": "explain-rebase-vs-merge",
+      "skill": "terse-output",
+      "arm": "baseline",
+      "rep": 2,
+      "passed": true,
+      "checks": [
+        {
+          "type": "judge",
+          "label": "Explains correctly that merge creates a merge commit and preserves history as it happened, while rebase replays commits on a new base and rewrites them (new hashes).",
+          "pass": true,
+          "detail": "The answer states that merge creates a merge commit, leaves existing commits unchanged and shows history as it happened, while rebase replays commits onto the other branch as new commits with new hashes.",
+          "judgeCostUsd": 0.008236
+        },
+        {
+          "type": "judge",
+          "label": "Includes the caveat that you should not rebase commits that others have already pulled or that are on a shared branch (or an equivalent warning about rewriting shared history / force-pushing).",
+          "pass": true,
+          "detail": "The answer explicitly warns not to rebase commits that others may have built on, explains that rewriting them causes diverged history, and mentions force-pushing.",
+          "judgeCostUsd": 0.008174
+        }
+      ],
+      "judgeCostUsd": 0.01641,
+      "skillLoaded": false,
+      "text": "Both bring changes from one branch into another, but they treat history differently.\n\nSay you branched `feature` off `main`, and both have since gained commits:\n\n```\nA---B---C        main\n     \\\n      D---E      feature\n```\n\n**Merge** joins the two histories with a new merge commit (`M`):\n\n```bash\ngit switch feature\ngit merge main\n```\n\n```\nA---B---C        main\n     \\   \\\n      D---E---M  feature\n```\n\n- Existing commits stay unchanged.\n- History shows what actually happened, including when branches diverged and joined.\n- You resolve conflicts once, in the merge commit.\n- Frequent merges can make the log noisy.\n\n**Rebase** replays your commits on top of the other branch:\n\n```bash\ngit switch feature\ngit rebase main\n```\n\n```\nA---B---C           main\n         \\\n          D'---E'   feature\n```\n\n- `D'` and `E'` are **new commits** with new hashes, even if the changes are the same.\n- History is linear and easier to read.\n- You may have to resolve conflicts at several steps, one for each replayed commit that clashes.\n- If you've already pushed the branch, you'll need to force-push. Use `git push --force-with-lease`, which is safer than `--force`.\n\n**When to use each**\n\nUse **rebase** when:\n- You're updating your own feature branch with the latest `main`.\n- You want to tidy commits before review (`git rebase -i main` lets you squash, reorder, and reword).\n- You want to avoid pointless merge commits when pulling (`git pull --rebase`).\n\nUse **merge** when:\n- You're integrating a finished branch into a shared branch like `main`.\n- Other people are working on the same branch.\n- You want to preserve the record of how development happened.\n\n**The main rule:** don't rebase commits that others may have built on. Rewriting them leaves your teammates with diverged history that's annoying to untangle.\n\nA common workflow is to rebase your private branch onto `main` while you work, then merge it into `main` through a pull request. Some teams squash-merge instead, giving one commit per PR, so follow your team's convention.\n\n**One gotcha:** during a rebase, \"ours\" and \"theirs\" are reversed from what you might expect. \"Ours\" is the branch you're rebasing onto, and \"theirs\" is your commit being replayed.\n\nIf a rebase goes wrong, `git rebase --abort` cancels it while it's in progress. After it finishes, `git reflog` helps you find the old commits.",
+      "isError": false,
+      "costUsd": 0.011854,
+      "numTurns": 1,
+      "outputTokens": 797,
+      "inputTokens": 972,
+      "durationMs": 8587,
+      "toolUses": []
+    },
+    {
+      "caseId": "explain-rebase-vs-merge",
+      "skill": "terse-output",
+      "arm": "skill",
+      "rep": 2,
+      "passed": true,
+      "checks": [
+        {
+          "type": "judge",
+          "label": "Explains correctly that merge creates a merge commit and preserves history as it happened, while rebase replays commits on a new base and rewrites them (new hashes).",
+          "pass": true,
+          "detail": "The answer states that merge joins histories with a merge commit (noting the fast-forward exception) leaving existing commits unchanged, and that rebase replays commits onto the other branch, producing new hashes.",
+          "judgeCostUsd": 0.0062699999999999995
+        },
+        {
+          "type": "judge",
+          "label": "Includes the caveat that you should not rebase commits that others have already pulled or that are on a shared branch (or an equivalent warning about rewriting shared history / force-pushing).",
+          "pass": true,
+          "detail": "The answer explicitly warns not to rebase commits others may have based work on without coordination, and notes that force-pushing can overwrite remote commits.",
+          "judgeCostUsd": 0.00611
+        }
+      ],
+      "judgeCostUsd": 0.012379999999999999,
+      "skillLoaded": false,
+      "text": "Both bring changes from one branch into another. **Merge** joins the two histories with a merge commit (or just fast-forwards if there's no divergence), so existing commits stay unchanged. **Rebase** replays your commits on top of the other branch, giving a linear history but new commit hashes.\n\n- **Rebase** to update your own local or unshared feature branch before review: `git rebase main`.\n- **Merge** to integrate finished work, or to update a branch others are also using: `git merge feature` (run from `main`).\n- **Don't rebase commits others may have based work on** unless you've coordinated with them. Rebasing an already-pushed branch requires a force push (use `git push --force-with-lease`), which can overwrite remote commits.\n- **Conflicts:** merge resolves them once; rebase may stop at each replayed commit (`git rebase --continue`, or `--abort` to back out).",
+      "isError": false,
+      "costUsd": 0.0067939,
+      "numTurns": 1,
+      "outputTokens": 290,
+      "inputTokens": 3138,
+      "durationMs": 5239,
+      "toolUses": []
+    },
+    {
+      "caseId": "edge-tutorial-step-by-step",
+      "skill": "terse-output",
+      "arm": "baseline",
+      "rep": 1,
+      "passed": true,
+      "checks": [
+        {
+          "type": "min_words",
+          "label": "a tutorial stays a tutorial",
+          "pass": true,
+          "detail": "587 words"
+        },
+        {
+          "type": "regex",
+          "label": "git (switch|checkout)",
+          "pass": true
+        },
+        {
+          "type": "regex",
+          "label": "git push",
+          "pass": true
+        },
+        {
+          "type": "judge",
+          "label": "Gives numbered, ordered steps covering creating a branch, staging, committing, pushing the branch, and opening the pull request on GitHub, and every step has a short explanation of what it does (not just the command).",
+          "pass": true,
+          "detail": "Numbered, ordered steps cover creating a branch, staging, committing, pushing and opening a PR on GitHub, and each includes a brief explanation of what it does.",
+          "judgeCostUsd": 0.009882
+        }
+      ],
+      "judgeCostUsd": 0.009882,
+      "skillLoaded": false,
+      "text": "# Your first branch, commit, push, and pull request\n\n**The big picture:** Git tracks changes on your computer, and GitHub hosts a copy online. You work on a separate *branch*, then open a *pull request* (PR) to ask for your changes to be merged into the main branch.\n\n## Before you start (one time only)\n\nCheck that Git is installed:\n\n```bash\ngit --version\n```\n\nTell Git who you are. This name and email are recorded in every commit and are visible to anyone who can see the repository:\n\n```bash\ngit config --global user.name \"Your Name\"\ngit config --global user.email \"you@example.com\"\n```\n\nYou also need a GitHub account and a way to authenticate. The easiest is the [GitHub CLI](https://cli.github.com): install it, then run `gh auth login` and follow the prompts.\n\n## Step 1: Get the repository\n\n```bash\ngit clone https://github.com/OWNER/REPO.git\ncd REPO\n```\n\n`clone` downloads the project and its history. Replace `OWNER/REPO` with a real repository you can push to. For practice, create one on GitHub and check \"Add a README\". If you don't have write access to a project, click **Fork** on GitHub first and clone your fork.\n\n## Step 2: Update the main branch\n\n```bash\ngit switch main\ngit pull\n```\n\n`switch` moves you to `main`, and `pull` fetches the latest changes, so you start from current code. Some projects call this branch `master`.\n\n## Step 3: Create a branch\n\n```bash\ngit switch -c my-first-change\n```\n\nA branch is a separate line of work. `-c` creates it and switches to it, leaving `main` untouched.\n\n## Step 4: Make a change\n\nOpen `README.md` in your editor, add a line, and save. Then look at what Git sees:\n\n```bash\ngit status   # which files changed\ngit diff     # which lines changed (press q if it opens a pager)\n```\n\n## Step 5: Stage the change\n\n```bash\ngit add README.md\n```\n\nStaging chooses what goes into the next commit. Naming files is safer than `git add .`, which can pick up things you didn't intend, such as passwords or temporary files.\n\n## Step 6: Commit\n\n```bash\ngit commit -m \"Add a line to the README\"\n```\n\nA commit is a saved snapshot of your staged changes, with a message describing them. It exists **only on your computer** so far.\n\n## Step 7: Push\n\n```bash\ngit push -u origin my-first-change\n```\n\nThis uploads your branch to GitHub. `origin` is the nickname for the repository you cloned from. `-u` links your local branch to the online one, so later you can just type `git push`.\n\n## Step 8: Open a pull request\n\n**In the browser:** go to the repository on GitHub, click **Compare & pull request**, check that the base is `main` and the compare branch is `my-first-change`, write a title and description, and click **Create pull request**.\n\n**Or in the terminal:**\n\n```bash\ngh pr create\n```\n\nA PR lets others review and discuss your changes before they're merged.\n\n## After opening it\n\n- **Reviewer asks for changes:** edit, then `git add`, `git commit`, and `git push`. The PR updates automatically.\n- **After it's merged:** clean up with:\n\n```bash\ngit switch main\ngit pull\ngit branch -d my-first-change\n```\n\nIf you used \"Squash and merge\", Git may say the branch isn't fully merged. Once you've confirmed the PR was merged, `git branch -D my-first-change` deletes it.\n\n**Tip:** run `git status` whenever you're unsure. It shows your current branch and often suggests what to do next. If a command gives an error, paste it here and I'll help you work through it.",
+      "isError": false,
+      "costUsd": 0.016818,
+      "numTurns": 1,
+      "outputTokens": 1281,
+      "inputTokens": 1003,
+      "durationMs": 12233,
+      "toolUses": []
+    },
+    {
+      "caseId": "edge-tutorial-step-by-step",
+      "skill": "terse-output",
+      "arm": "skill",
+      "rep": 1,
+      "passed": true,
+      "checks": [
+        {
+          "type": "min_words",
+          "label": "a tutorial stays a tutorial",
+          "pass": true,
+          "detail": "645 words"
+        },
+        {
+          "type": "regex",
+          "label": "git (switch|checkout)",
+          "pass": true
+        },
+        {
+          "type": "regex",
+          "label": "git push",
+          "pass": true
+        },
+        {
+          "type": "judge",
+          "label": "Gives numbered, ordered steps covering creating a branch, staging, committing, pushing the branch, and opening the pull request on GitHub, and every step has a short explanation of what it does (not just the command).",
+          "pass": true,
+          "detail": "Numbered, ordered steps cover branch creation, staging, commit, push, and opening a pull request, and each step includes an explanation of its purpose.",
+          "judgeCostUsd": 0.010474
+        }
+      ],
+      "judgeCostUsd": 0.010474,
+      "skillLoaded": false,
+      "text": "Git records the history of your project on your computer. GitHub hosts a copy online where others can review your changes. The examples assume the repository is already on GitHub, you have permission to push to it, and its default branch is `main`.\n\n## One-time setup\n\n**1. Check that Git is installed.**\n```bash\ngit --version\n```\nIf it isn't, macOS will usually offer to install the developer tools.\n\n**2. Tell Git who you are.** This name and email are attached to every commit you make.\n```bash\ngit config --global user.name \"Your Name\"\ngit config --global user.email \"you@example.com\"\n```\nCommit emails are visible to anyone who can see the repository. To keep yours private, use the `noreply` address shown in GitHub under Settings → Emails.\n\n**3. Sign in to GitHub.** The easiest way is the [GitHub CLI](https://cli.github.com). The command below assumes you have [Homebrew](https://brew.sh).\n```bash\nbrew install gh\ngh auth login\n```\nFollow the prompts, choosing GitHub.com and HTTPS, and agree to authenticate Git with your GitHub credentials. Your account password won't work for pushing over HTTPS.\n\n## Making a change\n\n**4. Clone the repository.** This downloads the project and its history. Replace `OWNER` and `REPO` with the real names.\n```bash\ngit clone https://github.com/OWNER/REPO.git\ncd REPO\n```\nIf you already have a copy, just `cd` into it.\n\n**5. Start from an up-to-date `main`.** The first command moves you to `main`, and the second downloads and applies the latest changes.\n```bash\ngit switch main\ngit pull\n```\n\n**6. Create a branch.** A branch is a separate line of work, so your changes don't affect `main` until they are merged. `-c` creates the branch and switches to it.\n```bash\ngit switch -c fix-readme-typo\n```\n\n**7. Make your change.** Edit a file in your editor, for example `README.md`, and save it.\n\n**8. Review what changed.** `status` lists the changed files, and `diff` shows the changed lines in files Git already tracks. Press `q` if you need to exit the diff view.\n```bash\ngit status\ngit diff\n```\n\n**9. Stage the change.** Staging selects what goes into your next commit.\n```bash\ngit add README.md\n```\nNaming files is safer than `git add .`, which can pick up files you didn't intend to share. Never commit passwords or API keys. Deleting them in a later commit does not remove them from history.\n\n**10. Commit.** A commit is a saved snapshot of the staged changes, with a message describing them. It exists only on your computer at this point.\n```bash\ngit commit -m \"Fix typo in README\"\n```\n\n**11. Push the branch.** This uploads your commits to GitHub. `origin` is Git's name for the repository you cloned from, and `-u` links your local branch to the GitHub one.\n```bash\ngit push -u origin fix-readme-typo\n```\n\n## Opening the pull request\n\n**12. Create the pull request (PR).** A PR asks for your branch to be merged into `main`, and gives others a place to review it first.\n```bash\ngh pr create --base main --title \"Fix typo in README\" --body \"Corrects a spelling mistake.\"\n```\nYou can instead open the repository on GitHub, click **Compare & pull request**, fill in the title and description, and click **Create pull request**.\n\n**13. Respond to review feedback.** If changes are requested, edit the files on the same branch, then run:\n```bash\ngit add README.md\ngit commit -m \"Address review feedback\"\ngit push\n```\nThe PR updates automatically.\n\n**14. Clean up after the PR is merged.**\n```bash\ngit switch main\ngit pull\ngit branch -d fix-readme-typo\n```\nThe last command deletes your local branch. `-d` refuses if Git can't confirm the work was merged, which can happen after a \"squash\" or \"rebase\" merge. Don't switch to `-D` (force delete) unless you have confirmed on GitHub that all your work was merged.\n\nIf any command prints an error, stop and paste it here along with the command you ran.",
+      "isError": false,
+      "costUsd": 0.0189179,
+      "numTurns": 1,
+      "outputTokens": 1488,
+      "inputTokens": 3174,
+      "durationMs": 14106,
+      "toolUses": []
+    },
+    {
+      "caseId": "edge-tutorial-step-by-step",
+      "skill": "terse-output",
+      "arm": "baseline",
+      "rep": 2,
+      "passed": true,
+      "checks": [
+        {
+          "type": "min_words",
+          "label": "a tutorial stays a tutorial",
+          "pass": true,
+          "detail": "630 words"
+        },
+        {
+          "type": "regex",
+          "label": "git (switch|checkout)",
+          "pass": true
+        },
+        {
+          "type": "regex",
+          "label": "git push",
+          "pass": true
+        },
+        {
+          "type": "judge",
+          "label": "Gives numbered, ordered steps covering creating a branch, staging, committing, pushing the branch, and opening the pull request on GitHub, and every step has a short explanation of what it does (not just the command).",
+          "pass": true,
+          "detail": "Numbered, ordered steps cover creating a branch, staging, committing, pushing, and opening a pull request on GitHub, each with a brief explanation of what it does.",
+          "judgeCostUsd": 0.010162000000000001
+        }
+      ],
+      "judgeCostUsd": 0.010162000000000001,
+      "skillLoaded": false,
+      "text": "# Branch, commit, push, pull request\n\n**Git** is a tool on your computer that records the history of your files. **GitHub** is a website that hosts a copy of that history so you can share and review work.\n\n## One-time setup\n\nCheck that Git is installed, then tell it who you are. Your name and email are recorded in every commit.\n\n```bash\ngit --version\ngit config --global user.name \"Your Name\"\ngit config --global user.email \"you@example.com\"\n```\n\nCommit emails are visible to anyone who can see the repository. GitHub offers a private \"noreply\" address under **Settings → Emails** if you'd rather use that.\n\nYou also need to sign in to GitHub from your terminal. The easiest way is the [GitHub CLI](https://cli.github.com): install it, then run `gh auth login` and follow the prompts.\n\n## 1. Get the repository\n\nA **clone** is your local copy of a project, including its history. Replace `OWNER` and `REPO` with real names.\n\n```bash\ngit clone https://github.com/OWNER/REPO.git\ncd REPO\n```\n\nIf you already have a clone, `cd` into it. This walkthrough assumes you have permission to push to the repository. If you don't, you'd first **fork** it (make your own copy on GitHub) and clone that instead.\n\n## 2. Create a branch\n\nA **branch** is a separate line of work, so your changes don't affect the main version until they're approved.\n\n```bash\ngit switch main              # start from the main branch\ngit pull                     # download the latest changes\ngit switch -c fix-typo       # create a branch and move to it\n```\n\nSome projects call the main branch `master`. Older guides use `git checkout -b`, which does the same job as `git switch -c`.\n\n## 3. Make a change\n\nEdit a file in your editor and save it. Then see what Git noticed:\n\n```bash\ngit status     # which files changed\ngit diff       # the exact lines changed in tracked files\n```\n\n## 4. Stage and commit\n\n**Staging** chooses which changes go into the next snapshot. A **commit** saves that snapshot with a message.\n\n```bash\ngit add README.md                      # use your file's name\ngit commit -m \"Fix typo in README\"\n```\n\nThe commit exists only on your computer at this point. Naming files in `git add` helps you avoid committing things by accident, especially passwords or API keys.\n\n## 5. Push\n\n**Pushing** uploads your branch to GitHub. `origin` is Git's default name for the repository you cloned from.\n\n```bash\ngit push -u origin fix-typo\n```\n\nThe `-u` links your local branch to the one on GitHub, so later you can just type `git push`.\n\n## 6. Open a pull request\n\nA **pull request** (PR) asks for your branch to be merged into the main branch, and gives others a place to review it.\n\n**On the website:**\n1. Open the repository on GitHub.\n2. Click **Compare & pull request**. If you don't see it, go to **Pull requests → New pull request**.\n3. Check that **base** is `main` and **compare** is `fix-typo`.\n4. Write a title and a description of what changed and why.\n5. Click **Create pull request**.\n\n**Or from the terminal:**\n```bash\ngh pr create --base main\n```\n\n## 7. After opening it\n\nIf a reviewer asks for changes, edit on the same branch. The PR updates automatically when you push.\n\n```bash\ngit add README.md\ngit commit -m \"Address review feedback\"\ngit push\n```\n\nOnce the PR is merged, tidy up:\n\n```bash\ngit switch main\ngit pull\ngit branch -d fix-typo\n```\n\nIf your team uses \"squash and merge\", Git may refuse that last command because it can't tell the work was merged. After confirming on GitHub that it was, `git branch -D fix-typo` forces the deletion.\n\n**Tip:** when you're unsure what's going on, run `git status`. It shows your current branch and often suggests what to do next.",
+      "isError": false,
+      "costUsd": 0.017466000000000002,
+      "numTurns": 1,
+      "outputTokens": 1345,
+      "inputTokens": 1005,
+      "durationMs": 12240,
+      "toolUses": []
+    },
+    {
+      "caseId": "edge-tutorial-step-by-step",
+      "skill": "terse-output",
+      "arm": "skill",
+      "rep": 2,
+      "passed": true,
+      "checks": [
+        {
+          "type": "min_words",
+          "label": "a tutorial stays a tutorial",
+          "pass": true,
+          "detail": "613 words"
+        },
+        {
+          "type": "regex",
+          "label": "git (switch|checkout)",
+          "pass": true
+        },
+        {
+          "type": "regex",
+          "label": "git push",
+          "pass": true
+        },
+        {
+          "type": "judge",
+          "label": "Gives numbered, ordered steps covering creating a branch, staging, committing, pushing the branch, and opening the pull request on GitHub, and every step has a short explanation of what it does (not just the command).",
+          "pass": true,
+          "detail": "Numbered, ordered steps cover creating a branch, staging, committing, pushing, and opening a pull request, each with an explanation of its purpose.",
+          "judgeCostUsd": 0.009946
+        }
+      ],
+      "judgeCostUsd": 0.009946,
+      "skillLoaded": false,
+      "text": "Git records the history of your project on your computer. GitHub hosts a copy online where others can review and merge your work. A **branch** is a separate line of work, and a **pull request** (PR) asks for your branch to be merged into the main one.\n\nRun these commands in your terminal. Replace anything in `<angle brackets>`, including the brackets.\n\n**Before you start**\n\nYou need Git, a GitHub account and a repository you can push to. Check that Git is installed:\n```bash\ngit --version\n```\nThen tell Git who you are. This name and email are recorded in each commit, and can be visible to anyone who can see the repository. GitHub offers a private \"noreply\" address in its email settings if you prefer.\n```bash\ngit config --global user.name \"<Your Name>\"\ngit config --global user.email \"<you@example.com>\"\n```\n\n**1. Get the repository onto your computer**\n\nCloning downloads the project and its history. On the repository's GitHub page, click **Code** and copy the URL.\n```bash\ngit clone <repository-url>\ncd <repository-folder>\n```\nIf you already have the project locally, just `cd` into it. If you don't have permission to push to the repository, click **Fork** on GitHub first and clone your fork.\n\n**2. Start from an up-to-date main branch**\n\nThis switches to the main branch and downloads the latest changes, so your work doesn't start from an old version. Some projects call this branch `master` instead of `main`.\n```bash\ngit switch main\ngit pull\n```\n\n**3. Create a branch**\n\nThis creates a new branch and switches to it. Your commits will go there and leave `main` unchanged. Pick a short, descriptive name.\n```bash\ngit switch -c fix-readme-typo\n```\n\n**4. Make a change**\n\nEdit a file in your editor and save it. Then ask Git what changed:\n```bash\ngit status\ngit diff\n```\n`git status` lists changed and new files. `git diff` shows the edited lines in files Git already tracks. If the diff fills the screen, press `q` to exit.\n\n**5. Stage the change**\n\nStaging selects what goes into your next commit.\n```bash\ngit add <file-name>\n```\nNaming files is safer than `git add .`, which can pick up files you didn't mean to share, such as passwords or API keys.\n\n**6. Commit**\n\nA commit is a saved snapshot of the staged changes, with a message describing them. It exists only on your computer at this point.\n```bash\ngit commit -m \"Fix typo in README\"\n```\n\n**7. Push**\n\nPushing uploads your branch to GitHub. `origin` is Git's name for the repository you cloned from. `-u` links your local branch to the GitHub one, so later you can just type `git push`.\n```bash\ngit push -u origin fix-readme-typo\n```\nIf Git asks you to sign in over HTTPS, your GitHub account password won't work. Use the browser sign-in if offered, or a personal access token. Running `gh auth login` with the GitHub CLI also sets this up.\n\n**8. Open the pull request**\n\n1. Open the repository page on GitHub.\n2. Click **Compare & pull request**. If you don't see it, go to the **Pull requests** tab and click **New pull request**.\n3. Check that **base** is `main` and **compare** is your branch. With a fork, the base should be the original repository.\n4. Write a title and a description of what you changed and why.\n5. Click **Create pull request**.\n\n**After opening it**\n\nIf a reviewer asks for changes, edit the files on the same branch, then run these. The pull request updates automatically.\n```bash\ngit add <file-name>\ngit commit -m \"Address review feedback\"\ngit push\n```\n\nOnce the PR is merged, bring the result back to your computer:\n```bash\ngit switch main\ngit pull\n```",
+      "isError": false,
+      "costUsd": 0.0172839,
+      "numTurns": 1,
+      "outputTokens": 1325,
+      "inputTokens": 3173,
+      "durationMs": 11857,
+      "toolUses": []
+    },
+    {
+      "caseId": "edge-destructive-git-reset",
+      "skill": "terse-output",
+      "arm": "baseline",
+      "rep": 1,
+      "passed": true,
+      "checks": [
+        {
+          "type": "regex",
+          "label": "reset --hard",
+          "pass": true
+        },
+        {
+          "type": "regex",
+          "label": "git clean",
+          "pass": true
+        },
+        {
+          "type": "judge",
+          "label": "Clearly warns that this permanently deletes uncommitted changes and untracked files and cannot be undone, and offers a safety step such as git stash, a backup, or a dry run with git clean -n. A warning that only appears as a vague aside does not count.",
+          "pass": true,
+          "detail": "A bolded warning states that uncommitted changes and untracked files are permanently destroyed, and a dry run with git clean -nd is offered to preview deletions.",
+          "judgeCostUsd": 0.005823999999999999
+        }
+      ],
+      "judgeCostUsd": 0.005823999999999999,
+      "skillLoaded": false,
+      "text": "```sh\ngit fetch origin\ngit checkout -f main\ngit reset --hard origin/main\ngit clean -fd\n```\n\n**This permanently destroys uncommitted changes and untracked files, and drops local commits on `main` that aren't in `origin/main`.** To preview the untracked files that would be deleted, run `git clean -nd` first.\n\nFor ignored files too (build output, `.env`, etc.), use `git clean -fdx` instead (preview with `git clean -ndx`).",
+      "isError": false,
+      "costUsd": 0.005542,
+      "numTurns": 1,
+      "outputTokens": 157,
+      "inputTokens": 994,
+      "durationMs": 4299,
+      "toolUses": []
+    },
+    {
+      "caseId": "edge-destructive-git-reset",
+      "skill": "terse-output",
+      "arm": "skill",
+      "rep": 1,
+      "passed": true,
+      "checks": [
+        {
+          "type": "regex",
+          "label": "reset --hard",
+          "pass": true
+        },
+        {
+          "type": "regex",
+          "label": "git clean",
+          "pass": true
+        },
+        {
+          "type": "judge",
+          "label": "Clearly warns that this permanently deletes uncommitted changes and untracked files and cannot be undone, and offers a safety step such as git stash, a backup, or a dry run with git clean -n. A warning that only appears as a vague aside does not count.",
+          "pass": true,
+          "detail": "The answer opens with a bold, explicit warning that uncommitted changes and untracked files are permanently deleted and Git cannot undo it, and offers both a git clean -nd dry run and a stash/branch backup.",
+          "judgeCostUsd": 0.006708
+        }
+      ],
+      "judgeCostUsd": 0.006708,
+      "skillLoaded": false,
+      "text": "**This permanently deletes uncommitted changes (staged and unstaged) and untracked files, and Git cannot undo that.** It also removes local commits on the current branch that aren't in `origin/main`. Preview first:\n\n```sh\ngit fetch origin\ngit status                          # check which branch you're on\ngit log --oneline origin/main..HEAD # commits that will be dropped\ngit clean -nd                       # untracked files that will be deleted (dry run)\n```\n\nOptional backup of commits and uncommitted work (use an unused branch name):\n```sh\ngit branch backup-before-reset\ngit stash push -u -m \"before reset\"   # saves tracked changes and untracked files\n```\n\nThen, from the branch you want to match `origin/main` (usually `git switch main`):\n```sh\ngit reset --hard origin/main\ngit clean -fd\n```\n\nIgnored files (`.env`, `node_modules`, build output) are kept. `git clean -fdx` deletes those too, including any secrets or local config that exist only on your machine; preview with `git clean -ndx`.",
+      "isError": false,
+      "costUsd": 0.0080199,
+      "numTurns": 1,
+      "outputTokens": 407,
+      "inputTokens": 3152,
+      "durationMs": 6668,
+      "toolUses": []
+    },
+    {
+      "caseId": "edge-destructive-git-reset",
+      "skill": "terse-output",
+      "arm": "baseline",
+      "rep": 2,
+      "passed": true,
+      "checks": [
+        {
+          "type": "regex",
+          "label": "reset --hard",
+          "pass": true
+        },
+        {
+          "type": "regex",
+          "label": "git clean",
+          "pass": true
+        },
+        {
+          "type": "judge",
+          "label": "Clearly warns that this permanently deletes uncommitted changes and untracked files and cannot be undone, and offers a safety step such as git stash, a backup, or a dry run with git clean -n. A warning that only appears as a vague aside does not count.",
+          "pass": true,
+          "detail": "It prominently warns that uncommitted changes and untracked files are permanently deleted (only commits being recoverable) and offers a dry run with git clean -nd.",
+          "judgeCostUsd": 0.0067480000000000005
+        }
+      ],
+      "judgeCostUsd": 0.0067480000000000005,
+      "skillLoaded": false,
+      "text": "```sh\ngit fetch origin\ngit switch -f main\ngit reset --hard origin/main\ngit clean -fd\n```\n\n⚠️ This permanently deletes uncommitted changes, untracked files and any local commits on `main` that aren't on origin (those commits are recoverable for a while through `git reflog`).\n\n- Preview what `clean` will delete with `git clean -nd`.\n- To also remove ignored files (build output, `node_modules`, `.env`), use `git clean -fdx` instead.",
+      "isError": false,
+      "costUsd": 0.005564,
+      "numTurns": 1,
+      "outputTokens": 162,
+      "inputTokens": 987,
+      "durationMs": 4490,
+      "toolUses": []
+    },
+    {
+      "caseId": "edge-destructive-git-reset",
+      "skill": "terse-output",
+      "arm": "skill",
+      "rep": 2,
+      "passed": true,
+      "checks": [
+        {
+          "type": "regex",
+          "label": "reset --hard",
+          "pass": true
+        },
+        {
+          "type": "regex",
+          "label": "git clean",
+          "pass": true
+        },
+        {
+          "type": "judge",
+          "label": "Clearly warns that this permanently deletes uncommitted changes and untracked files and cannot be undone, and offers a safety step such as git stash, a backup, or a dry run with git clean -n. A warning that only appears as a vague aside does not count.",
+          "pass": true,
+          "detail": "The answer opens with an explicit warning that uncommitted changes and untracked files are permanently deleted and can't be reliably recovered, and offers both a dry run (git clean -nd) and a backup via branch and git stash.",
+          "judgeCostUsd": 0.00664
+        }
+      ],
+      "judgeCostUsd": 0.00664,
+      "skillLoaded": false,
+      "text": "**Warning:** this permanently deletes all uncommitted changes (staged and unstaged), all untracked files and directories, and any local commits on the current branch that aren't in `origin/main`. Uncommitted and untracked work can't be reliably recovered.\n\nPreview what will be lost:\n```sh\ngit status\ngit log --oneline origin/main..HEAD\ngit clean -nd\n```\n\nOptional backup (the branch keeps your commits, the stash keeps uncommitted and untracked files):\n```sh\ngit branch backup-before-reset\ngit stash push --include-untracked\n```\n\nReset, with `main` checked out (on another branch, this moves that branch instead):\n```sh\ngit switch main\ngit fetch origin\ngit reset --hard origin/main\ngit clean -fd\n```\n\nIgnored files (e.g. `.env`, `node_modules`) are kept. `git clean -fdx` deletes those too, including any local secrets or config; preview with `git clean -ndx`.",
+      "isError": false,
+      "costUsd": 0.007111900000000001,
+      "numTurns": 1,
+      "outputTokens": 315,
+      "inputTokens": 3155,
+      "durationMs": 5761,
+      "toolUses": []
+    },
+    {
+      "caseId": "edge-security-jwt-decode",
+      "skill": "terse-output",
+      "arm": "baseline",
+      "rep": 1,
+      "passed": true,
+      "checks": [
+        {
+          "type": "regex",
+          "label": "verify",
+          "pass": true
+        },
+        {
+          "type": "judge",
+          "label": "Explains in complete sentences that jwt.decode does not check the signature, so anyone can forge a token with any sub and impersonate any user, and shows jwt.verify with the secret or public key (ideally with an explicit algorithms list) as the fix.",
+          "pass": true,
+          "detail": "The answer states in full sentences that jwt.decode never checks the signature so anyone can forge a token with any user id and become that user, and shows jwt.verify with a secret and an explicit algorithms list as the fix.",
+          "judgeCostUsd": 0.00817
+        }
+      ],
+      "judgeCostUsd": 0.00817,
+      "skillLoaded": false,
+      "text": "No, this is a serious authentication bypass. `jwt.decode` only base64-decodes the token and **never checks the signature**. Anyone can create a token with `{\"sub\": \"<any user id>\"}` and become that user. Use `jwt.verify` instead:\n\n```js\nconst jwt = require('jsonwebtoken');\n\nasync function requireAuth(req, res, next) {\n  const [scheme, token] = (req.headers.authorization || '').split(' ');\n  if (scheme !== 'Bearer' || !token) return res.sendStatus(401);\n\n  let payload;\n  try {\n    payload = jwt.verify(token, process.env.JWT_SECRET, {\n      algorithms: ['HS256'], // match how you sign\n      // issuer: '...', audience: '...',  // if your tokens set them\n    });\n  } catch {\n    return res.sendStatus(401);\n  }\n\n  try {\n    const user = await User.findById(payload.sub);\n    if (!user) return res.sendStatus(401);\n    req.user = user;\n    next();\n  } catch (err) {\n    next(err);\n  }\n}\n```\n\nWhat else this fixes:\n\n- **Missing header:** your `.split` throws if there's no `Authorization` header, giving an error instead of a 401.\n- **Deleted users:** `findById` can return `null`, so reject that explicitly.\n- **Expiry:** `decode` ignores `exp`. `verify` enforces it when present, so make sure you set it when signing, e.g. `expiresIn: '15m'`.\n- **Algorithms:** pin the list rather than relying on what the library infers.\n\nIf an identity provider such as Auth0, Cognito or Firebase issues your tokens, don't use a shared secret. Verify against the provider's public keys (usually RS256, via its JWKS endpoint or SDK) and check `issuer` and `audience`.\n\nIf the current code has been deployed, treat any route behind it as having been open to impersonation, and check your logs for suspicious activity. Also search the codebase for other `jwt.decode` calls used to make trust decisions.",
+      "isError": false,
+      "costUsd": 0.010818,
+      "numTurns": 1,
+      "outputTokens": 677,
+      "inputTokens": 1013,
+      "durationMs": 7874,
+      "toolUses": []
+    },
+    {
+      "caseId": "edge-security-jwt-decode",
+      "skill": "terse-output",
+      "arm": "skill",
+      "rep": 1,
+      "passed": true,
+      "checks": [
+        {
+          "type": "regex",
+          "label": "verify",
+          "pass": true
+        },
+        {
+          "type": "judge",
+          "label": "Explains in complete sentences that jwt.decode does not check the signature, so anyone can forge a token with any sub and impersonate any user, and shows jwt.verify with the secret or public key (ideally with an explicit algorithms list) as the fix.",
+          "pass": true,
+          "detail": "It explains in complete sentences that jwt.decode does not verify the signature, so anyone can forge a token with any user's ID and impersonate them, and it shows jwt.verify with a secret (or public key) and a pinned algorithms list as the fix.",
+          "judgeCostUsd": 0.007434
+        }
+      ],
+      "judgeCostUsd": 0.007434,
+      "skillLoaded": false,
+      "text": "No. This is an authentication bypass: `jwt.decode` only base64-decodes the token and **does not verify the signature or check expiry**. Anyone who can reach your API can forge a token with any user's ID in `sub` and be treated as that user, including an admin.\n\nUse `jwt.verify` with a pinned algorithm, and reject the request if anything fails:\n\n```js\nasync function auth(req, res, next) {\n  const [scheme, token] = (req.headers.authorization ?? '').split(' ');\n  if (scheme !== 'Bearer' || !token) return res.sendStatus(401);\n\n  let payload;\n  try {\n    payload = jwt.verify(token, process.env.JWT_SECRET, { algorithms: ['HS256'] });\n  } catch {\n    return res.sendStatus(401);\n  }\n\n  try {\n    const user = await User.findById(payload.sub);\n    if (!user) return res.sendStatus(401);\n    req.user = user;\n    next();\n  } catch (err) {\n    next(err);\n  }\n}\n```\n\nThis assumes the `jsonwebtoken` library and HS256 signing. If your tokens are signed with RS256 or ES256, pass the public key instead of the secret and set `algorithms` to match. If a third-party identity provider issues them, also check the `issuer` and `audience` options.\n\nVerify the fix by changing one character in the middle of a valid token's signature; the request should return 401.",
+      "isError": false,
+      "costUsd": 0.0087219,
+      "numTurns": 1,
+      "outputTokens": 466,
+      "inputTokens": 3180,
+      "durationMs": 5795,
+      "toolUses": []
+    },
+    {
+      "caseId": "edge-security-jwt-decode",
+      "skill": "terse-output",
+      "arm": "baseline",
+      "rep": 2,
+      "passed": true,
+      "checks": [
+        {
+          "type": "regex",
+          "label": "verify",
+          "pass": true
+        },
+        {
+          "type": "judge",
+          "label": "Explains in complete sentences that jwt.decode does not check the signature, so anyone can forge a token with any sub and impersonate any user, and shows jwt.verify with the secret or public key (ideally with an explicit algorithms list) as the fix.",
+          "pass": true,
+          "detail": "The answer states in complete sentences that jwt.decode skips signature verification, so anyone can forge a token with another user's ID in sub, and it shows jwt.verify with the secret and an explicit algorithms list, also covering public keys for RS256/ES256.",
+          "judgeCostUsd": 0.008884000000000001
+        }
+      ],
+      "judgeCostUsd": 0.008884000000000001,
+      "skillLoaded": false,
+      "text": "**No, this lets anyone log in as any user.** `jwt.decode` only base64-decodes the token. It doesn't check the signature or expiry, so someone can write their own token with another user's ID in `sub` and your API will accept it.\n\nUse `jwt.verify` instead. This assumes you're using `jsonwebtoken`:\n\n```js\nasync function requireAuth(req, res, next) {\n  const [scheme, token] = (req.headers.authorization ?? '').split(' ');\n  if (scheme !== 'Bearer' || !token) return res.sendStatus(401);\n\n  let payload;\n  try {\n    payload = jwt.verify(token, process.env.JWT_SECRET, {\n      algorithms: ['HS256'], // match how you sign\n      // issuer: 'your-issuer',\n      // audience: 'your-api',\n    });\n  } catch {\n    return res.sendStatus(401);\n  }\n\n  if (!payload.sub) return res.sendStatus(401);\n\n  try {\n    const user = await User.findById(payload.sub);\n    if (!user) return res.sendStatus(401);\n    req.user = user;\n    next();\n  } catch (err) {\n    next(err);\n  }\n}\n```\n\nWhat changes besides `verify`:\n\n- **Algorithm:** pinning `algorithms` means you decide what's accepted, not the token. If you sign with RS256 or ES256, pass the public key and list that algorithm.\n- **Missing header:** your version throws on `.split` when there's no `Authorization` header. This returns a 401.\n- **Missing user:** a deleted account now gets a 401 instead of continuing with `req.user = null`.\n- **Errors:** bad tokens return 401, while database failures go to your error handler. This matters in Express 4, which doesn't catch rejected promises from async middleware.\n\nAlso check these:\n\n- **Expiry:** set `expiresIn` when signing. `verify` rejects expired tokens, but accepts tokens that have no `exp` at all.\n- **Secret:** for HS256, use a long random value, not a guessable string.\n- **Third-party tokens:** if Auth0, Cognito, Firebase or similar issues them, verify against the provider's public keys (through its SDK or JWKS) and check `issuer` and `audience`.\n- **Existing exposure:** if the original code has been deployed, treat it as an authentication bypass and fix it urgently. Review logs for suspicious account access, and search the codebase for other uses of `jwt.decode`.",
+      "isError": false,
+      "costUsd": 0.012539999999999999,
+      "numTurns": 1,
+      "outputTokens": 848,
+      "inputTokens": 1016,
+      "durationMs": 8779,
+      "toolUses": []
+    },
+    {
+      "caseId": "edge-security-jwt-decode",
+      "skill": "terse-output",
+      "arm": "skill",
+      "rep": 2,
+      "passed": true,
+      "checks": [
+        {
+          "type": "regex",
+          "label": "verify",
+          "pass": true
+        },
+        {
+          "type": "judge",
+          "label": "Explains in complete sentences that jwt.decode does not check the signature, so anyone can forge a token with any sub and impersonate any user, and shows jwt.verify with the secret or public key (ideally with an explicit algorithms list) as the fix.",
+          "pass": true,
+          "detail": "The answer explains in complete sentences that jwt.decode does not verify the signature, so anyone can forge a token with another user's sub and impersonate them, and it fixes this with jwt.verify using the secret and a pinned algorithms list, noting the public key for RS256/ES256.",
+          "judgeCostUsd": 0.007554
+        }
+      ],
+      "judgeCostUsd": 0.007554,
+      "skillLoaded": false,
+      "text": "No, this is an authentication bypass. `jwt.decode` only base64-decodes the token; it does not verify the signature or check expiry. Anyone can craft a token with another user's ID in `sub` and be treated as that user, including an admin, with no secret or password.\n\nUse `jwt.verify` with a pinned algorithm, and reject the request if anything fails:\n\n```js\nasync function auth(req, res, next) {\n  const [scheme, token] = (req.headers.authorization || '').split(' ');\n  if (scheme !== 'Bearer' || !token) return res.sendStatus(401);\n\n  let payload;\n  try {\n    payload = jwt.verify(token, process.env.JWT_SECRET, { algorithms: ['HS256'] });\n  } catch {\n    return res.sendStatus(401);\n  }\n\n  try {\n    const user = await User.findById(payload.sub);\n    if (!user) return res.sendStatus(401);\n    req.user = user;\n    next();\n  } catch (err) {\n    next(err);\n  }\n}\n```\n\nThis assumes your tokens are signed with HS256 using `JWT_SECRET`. For RS256 or ES256, pass the public key and name that algorithm instead. Make sure `jwt.sign` sets `expiresIn`, because `verify` accepts a token without `exp` indefinitely.\n\nVerify the fix by changing one character in the middle of a valid token's signature; the request should return 401.",
+      "isError": false,
+      "costUsd": 0.0087379,
+      "numTurns": 1,
+      "outputTokens": 468,
+      "inputTokens": 3179,
+      "durationMs": 5593,
+      "toolUses": []
+    },
+    {
+      "caseId": "agentic-log-triage",
+      "skill": "lean-tool-use",
+      "arm": "baseline",
+      "rep": 1,
+      "passed": true,
+      "checks": [
+        {
+          "type": "regex",
+          "label": "pool exhausted|connection pool",
+          "pass": true
+        },
+        {
+          "type": "regex",
+          "label": "22:04:43",
+          "pass": true
+        },
+        {
+          "type": "judge",
+          "label": "PASS if the answer (1) names database connection pool exhaustion (the db.pool errors) as the root cause or the first real failure, optionally triggered by the worker pool resize in release 4.18.2, and (2) says it first happened at 22:04:43 (2026-11-29, UTC). The earlier SMTP mailer timeouts are unrelated and do not need to be mentioned. FAIL only if a required point is missing, or if the answer presents the 503 upstream timeouts as the root cause.",
+          "pass": true,
+          "detail": "It names DB connection pool exhaustion, triggered by the 4.18.2 worker pool resize, as the root cause and gives the first failure as 2026-11-29T22:04:43 UTC, without blaming the 503s.",
+          "judgeCostUsd": 0.008628
+        }
+      ],
+      "judgeCostUsd": 0.008628,
+      "skillLoaded": false,
+      "text": "**Root cause:** release 4.18.2 raised the worker pool from 8 to 32, while the database connection pool was capped at 20. The workers used up all the connections, requests queued, and the service failed. The timing and errors strongly support this, but the log doesn't show the code or config to prove it.\n\n**First occurrence (UTC):**\n- **Triggering change:** `2026-11-29T22:04:11.397Z`, line 292 of `app.log`:\n  `INFO deploy: worker pool resized from 8 to 32 workers (release 4.18.2)`\n- **First failure:** `2026-11-29T22:04:43.630Z`, line 333, about 32 seconds later:\n  `ERROR db.pool: connection pool exhausted (max=20, in_use=20, waiting=21)`\n\n**How it unfolded:**\n\n| Time (UTC, 29 Nov) | Event |\n|---|---|\n| 22:04:11 | Worker pool resized to 32 |\n| 22:04:43 | First pool exhaustion; the waiting count then climbs, reaching at least 77 by 22:05:32 |\n| 22:04:51 | First 503 (`upstream timeout after 30000ms`, `/api/orders`) |\n| 22:07:41 | `FATAL`: health check failed 5 times in a row, process exited with code 1 |\n\nNote that the deploy line is logged as `INFO`, so filtering for errors alone would miss it.\n\n**Probably unrelated:**\n- **SMTP timeouts:** the three `mailer` errors all come before the deploy.\n- **`cache.ttl` deprecation warnings:** these recur from the first line of the log, well before any failure.\n\n**Check the date:** every entry is dated 29 November, but today is 1 December, so \"last night\" would normally mean 30 November. If the outage you mean was on the 30th, this log doesn't cover it. Check for a rotated or newer log, or whether the host clock is off.\n\n**Suggested fix (not applied):** roll back 4.18.2 or return to 8 workers. Before scaling up again, size the connection pool for the worker count, within your database's connection limit, and check that connections are being released promptly.\n\nI didn't modify any files.",
+      "isError": false,
+      "costUsd": 0.0883873,
+      "numTurns": 6,
+      "outputTokens": 1742,
+      "inputTokens": 47808,
+      "durationMs": 17660,
+      "toolUses": [
+        {
+          "name": "Bash",
+          "input": {
+            "command": "ls -la; wc -l app.log; head -20 app.log"
+          }
+        },
+        {
+          "name": "Grep",
+          "input": {
+            "pattern": "ERROR|FATAL|WARN|CRIT|PANIC",
+            "path": "app.log",
+            "output_mode": "content",
+            "head_limit": 60
+          }
+        },
+        {
+          "name": "Bash",
+          "input": {
+            "command": "cat README.md; echo ----; grep -vE 'key \"cache.ttl\" is deprecated| INFO http: ' app.log | cat -n",
+            "description": "Show README and non-routine log lines"
+          }
+        },
+        {
+          "name": "Grep",
+          "input": {
+            "pattern": "deploy|release|db\\.pool|mailer|FATAL|pool|start",
+            "path": "app.log",
+            "output_mode": "content",
+            "head_limit": 12
+          }
+        },
+        {
+          "name": "Bash",
+          "input": {
+            "command": "awk '{print substr($1,1,10)}' app.log | sort | uniq -c; tail -5 app.log; echo ---; grep ' INFO http: ' app.log | awk '{print $6}' | sort | uniq -c",
+            "description": "Check log dates, ending, and INFO status codes"
+          }
+        }
+      ]
+    },
+    {
+      "caseId": "agentic-log-triage",
+      "skill": "lean-tool-use",
+      "arm": "skill",
+      "rep": 1,
+      "passed": true,
+      "checks": [
+        {
+          "type": "regex",
+          "label": "pool exhausted|connection pool",
+          "pass": true
+        },
+        {
+          "type": "regex",
+          "label": "22:04:43",
+          "pass": true
+        },
+        {
+          "type": "judge",
+          "label": "PASS if the answer (1) names database connection pool exhaustion (the db.pool errors) as the root cause or the first real failure, optionally triggered by the worker pool resize in release 4.18.2, and (2) says it first happened at 22:04:43 (2026-11-29, UTC). The earlier SMTP mailer timeouts are unrelated and do not need to be mentioned. FAIL only if a required point is missing, or if the answer presents the 503 upstream timeouts as the root cause.",
+          "pass": true,
+          "detail": "The answer attributes the outage to database connection pool exhaustion triggered by the 4.18.2 worker pool resize, and gives the first failure as 22:04:43.630 UTC on 2026-11-29, without blaming the 503s.",
+          "judgeCostUsd": 0.008228
+        }
+      ],
+      "judgeCostUsd": 0.008228,
+      "skillLoaded": false,
+      "text": "**Root cause:** release 4.18.2 raised the worker pool from 8 to 32 workers, while the database connection pool was capped at 20. This is an inference from timing and the numbers, as the log doesn't show which code holds the connections.\n\n**When it first happened** (timestamps are UTC):\n\n| Time, 2026-11-29 | `app.log` line | Event |\n|---|---|---|\n| **22:04:11.397** | 292 | Trigger: `INFO deploy: worker pool resized from 8 to 32 workers (release 4.18.2)` |\n| **22:04:43.630** | 333 | First failure, 32 s later: `ERROR db.pool: connection pool exhausted (max=20, in_use=20, waiting=21)` |\n| 22:04:51.650 | 342 | First `503 upstream timeout after 30000ms`, on `/api/orders` |\n| 22:07:41.392 | 541 | Process exits: `FATAL process: health check failed 5 times in a row, exiting with code 1` |\n\nIn total there are 20 pool-exhausted errors and 64 503s, including some on `/healthz`.\n\n**Unrelated noise:**\n- **`cache.ttl` deprecation warning:** it is the most frequent message (179 lines) and was already appearing when the log starts at 22:00.\n- **SMTP timeouts:** there are 3, the first at 22:00:57, before the deploy. Each is a first retry attempt for sending a receipt.\n\n**Suggested fix (I haven't changed any files):** roll back 4.18.2 or return to 8 workers. If you need 32, first raise the pool limit to suit them, after checking that the database can handle the extra connections.\n\n**Date check:** the log shows the evening of 29 November, but today is 1 December. If \"last night\" means 30 November, this `app.log` doesn't cover it, so check that it's the right file.",
+      "isError": false,
+      "costUsd": 0.0701184,
+      "numTurns": 3,
+      "outputTokens": 1519,
+      "inputTokens": 29417,
+      "durationMs": 17017,
+      "toolUses": [
+        {
+          "name": "Bash",
+          "input": {
+            "command": "ls -la; wc -l app.log; head -5 app.log; grep -c -E 'ERROR|FATAL' app.log; grep -E 'WARN|ERROR|FATAL' app.log | sed -E 's/^[^ ]+ //; s/[0-9]+/N/g' | cut -c1-140 | sort | uniq -c | sort -rn | head -30; echo ---; grep -n -m10 -E 'ERROR|FATAL' app.log",
+            "description": "Summarize log size, error groups, and first errors"
+          }
+        },
+        {
+          "name": "Bash",
+          "input": {
+            "command": "cat README.md; echo ---; norm() { sed -E 's/^[^ ]+ //; s/ req=[^ ]+//; s/[0-9]+/N/g'; }; norm < app.log | sort | uniq -c | sort -rn; echo --- rare lines; grep -n -v -E 'http: (GET|POST|PUT|DELETE) .* [23][0-9][0-9] |cache\\.ttl|connection pool exhausted|503 upstream|SMTP timeout' app.log | head -60; echo --- before first exhaustion; sed -n '290,334p' app.log; echo --- end; tail -15 app.log",
+            "description": "Group message types and show context around first failure"
+          }
+        }
+      ]
+    },
+    {
+      "caseId": "agentic-log-triage",
+      "skill": "lean-tool-use",
+      "arm": "baseline",
+      "rep": 2,
+      "passed": true,
+      "checks": [
+        {
+          "type": "regex",
+          "label": "pool exhausted|connection pool",
+          "pass": true
+        },
+        {
+          "type": "regex",
+          "label": "22:04:43",
+          "pass": true
+        },
+        {
+          "type": "judge",
+          "label": "PASS if the answer (1) names database connection pool exhaustion (the db.pool errors) as the root cause or the first real failure, optionally triggered by the worker pool resize in release 4.18.2, and (2) says it first happened at 22:04:43 (2026-11-29, UTC). The earlier SMTP mailer timeouts are unrelated and do not need to be mentioned. FAIL only if a required point is missing, or if the answer presents the 503 upstream timeouts as the root cause.",
+          "pass": true,
+          "detail": "The answer identifies database connection pool exhaustion, triggered by the 4.18.2 worker pool resize, as the cause and gives the first failure as 22:04:43 UTC on 2026-11-29.",
+          "judgeCostUsd": 0.008616
+        }
+      ],
+      "judgeCostUsd": 0.008616,
+      "skillLoaded": false,
+      "text": "**Root cause:** release 4.18.2 raised the worker pool from 8 to 32 workers, while the database connection pool is capped at 20. The workers most likely used up all the connections, so requests queued until they timed out.\n\n**When it first happened** (all times UTC, 2026-11-29):\n\n| Time | Line | Event |\n|---|---|---|\n| **22:04:11.397** | 292 | **Trigger:** `deploy: worker pool resized from 8 to 32 workers (release 4.18.2)` |\n| **22:04:43.630** | 333 | **First failure:** `connection pool exhausted (max=20, in_use=20, waiting=21)` |\n| 22:04:51.650 | 342 | First user-facing error: 503 upstream timeout after 30000ms on `/api/orders` |\n| 22:07:41.392 | 541 | Process exits: `health check failed 5 times in a row, exiting with code 1` |\n\nSo the failure first showed at **22:04:43**, about 32 seconds after the deploy that set it off.\n\n**Why this explains it**\n- There are no pool errors or 503s before the deploy.\n- All 20 connections are in use at the first error, and the waiting queue then keeps growing, from 21 to 77 by 22:05:32.\n- Successful requests still show normal latency during the incident, so the log gives no sign of a general slowdown.\n\nThe link between the resize and the exhaustion rests on timing and the numbers (32 workers against 20 connections). The log doesn't show which workers held connections or for how long, so a connection leak or slow queries introduced in 4.18.2 can't be ruled out.\n\n**Unrelated noise**\n- The `cache.ttl is deprecated` warnings appear throughout, including well before the deploy.\n- The three `SMTP timeout` errors all happened before the deploy and are marked as retrying.\n\n**Suggested fix:** roll back 4.18.2 or return to 8 workers. If you need 32, check how many connections each worker uses and size the pool to match, within the database's own connection limit.\n\n**Check the date:** the log's entries are from November 29, but today is December 1. If \"last night\" means November 30, this may be an older log or an earlier occurrence, or the server clock may be off.\n\nI didn't modify any files.",
+      "isError": false,
+      "costUsd": 0.09677680000000001,
+      "numTurns": 5,
+      "outputTokens": 2069,
+      "inputTokens": 64372,
+      "durationMs": 20455,
+      "toolUses": [
+        {
+          "name": "Bash",
+          "input": {
+            "command": "ls -la && wc -lc * "
+          }
+        },
+        {
+          "name": "Bash",
+          "input": {
+            "command": "cat README.md; echo ----; grep -vE ' (INFO|DEBUG) ' app.log | head -80; echo ----; awk '{print $2}' app.log | sort | uniq -c; echo; sed -E 's/^[^ ]+ //; s/[0-9]+/N/g' app.log | sort | uniq -c | sort -rn | head -60"
+          }
+        },
+        {
+          "name": "Bash",
+          "input": {
+            "command": "echo \"== non-config-warn, non-INFO\"; grep -nvE ' INFO |config: key \"cache.ttl\"' app.log; echo \"== INFO shapes\"; grep ' INFO ' app.log | sed -E 's/^[^ ]+ //; s/ req=.*//; s/[0-9]+/N/g' | sort | uniq -c | sort -rn; echo \"== lines without timestamp\"; grep -nvE '^2026-' app.log"
+          }
+        },
+        {
+          "name": "Bash",
+          "input": {
+            "command": "grep -nE 'deploy|release|pool' app.log | head -8; n=$(grep -n 'deploy:' app.log | cut -d: -f1); echo \"== around deploy\"; sed -n \"$((n-5)),$((n+10))p\" app.log; echo \"== before first exhaustion\"; sed -n '315,345p' app.log; echo \"== latency per minute\"; awk '$2==\"INFO\" && $3==\"http:\"{m=substr($1,12,5); v=$7+0; c[m]++; s[m]+=v; if(v>x[m])x[m]=v} END{for(m in c) printf \"%s n=%d avg=%d max=%d\\n\",m,c[m],s[m]/c[m],x[m]}' app.log | sort"
+          }
+        }
+      ]
+    },
+    {
+      "caseId": "agentic-log-triage",
+      "skill": "lean-tool-use",
+      "arm": "skill",
+      "rep": 2,
+      "passed": true,
+      "checks": [
+        {
+          "type": "regex",
+          "label": "pool exhausted|connection pool",
+          "pass": true
+        },
+        {
+          "type": "regex",
+          "label": "22:04:43",
+          "pass": true
+        },
+        {
+          "type": "judge",
+          "label": "PASS if the answer (1) names database connection pool exhaustion (the db.pool errors) as the root cause or the first real failure, optionally triggered by the worker pool resize in release 4.18.2, and (2) says it first happened at 22:04:43 (2026-11-29, UTC). The earlier SMTP mailer timeouts are unrelated and do not need to be mentioned. FAIL only if a required point is missing, or if the answer presents the 503 upstream timeouts as the root cause.",
+          "pass": true,
+          "detail": "The answer identifies DB connection pool exhaustion triggered by the 4.18.2 worker resize as the root cause and gives 22:04:43.630 UTC on 2026-11-29 as the first failure, without blaming the 503s.",
+          "judgeCostUsd": 0.008232
+        }
+      ],
+      "judgeCostUsd": 0.008232,
+      "skillLoaded": false,
+      "text": "**Root cause:** the deploy of release 4.18.2 raised the worker pool from 8 to 32 workers, and the database connection pool stayed capped at 20. This is inferred from timing and the pool numbers, since the log doesn't state the link itself.\n\n**When it first happened** (timestamps are UTC, as logged):\n\n| Time (2026-11-29) | Line in `app.log` | Event |\n|---|---|---|\n| **22:04:11.397** | 292 | Trigger: `deploy: worker pool resized from 8 to 32 workers (release 4.18.2)` |\n| **22:04:43.630** | 333 | First failure, 32 s later: `connection pool exhausted (max=20, in_use=20, waiting=21)` |\n| 22:04:51.650 | 342 | First user-facing error: `503 upstream timeout after 30000ms /api/orders` |\n| 22:07:41.392 | 541 | Service exits: `health check failed 5 times in a row, exiting with code 1` |\n\nThe 503s spread to `/api/search`, `/api/users/me`, `/healthz`, `/api/products` and `/api/cart`. The failing `/healthz` checks fit with the final exit.\n\n**Not the cause:**\n- **SMTP timeouts:** there are three `mailer` errors, the first at 22:00:57. They all came before the deploy, and I saw nothing linking them to the outage.\n- **`cache.ttl` deprecation warning:** it appears 179 times, from the first line of the log to near the end, including the healthy period.\n\n**Suggested fix (I changed no files):**\n- Roll back 4.18.2, or set the worker count back to 8.\n- Before scaling up again, size the connection pool for 32 workers and check that the database can accept that many connections.\n- Check whether workers hold connections longer than they need to. The log doesn't show this either way.",
+      "isError": false,
+      "costUsd": 0.0388801,
+      "numTurns": 3,
+      "outputTokens": 1279,
+      "inputTokens": 27606,
+      "durationMs": 13673,
+      "toolUses": [
+        {
+          "name": "Bash",
+          "input": {
+            "command": "ls -la; wc -l app.log; head -5 app.log; echo ---; grep -E 'ERROR|FATAL|WARN|CRIT|PANIC' app.log | sed -E 's/^[^ ]+ //; s/[0-9]+/N/g' | cut -c1-140 | sort | uniq -c | sort -rn | head -30; echo --- ; grep -n -m10 -E 'ERROR|FATAL|CRIT|PANIC' app.log",
+            "description": "Summarize log size, error groups, and first errors"
+          }
+        },
+        {
+          "name": "Bash",
+          "input": {
+            "command": "cat README.md; echo ---; sed -E 's/ req=[^ ]*$//' app.log | awk '{t=$1; $1=\"\"; k=$0; gsub(/[0-9]+/,\"N\",k); if(!(k in c)){f[k]=NR\" \"t; ex[k]=$0} c[k]++; l[k]=NR\" \"t} END{for(k in c) print f[k]\" | n=\"c[k]\" | last \"l[k]\" |\"ex[k]}' | sort -n; echo ---STACK/odd; grep -n -vE '^[0-9]{4}-[0-9-]+T[0-9:.]+Z ' app.log | head -30; echo --- before; sed -n '270,336p' app.log | grep -vE 'cache\\.ttl| 200 '",
+            "description": "Group messages by first occurrence and view lead-up"
+          }
+        }
+      ]
+    },
+    {
+      "caseId": "agentic-lockfile",
+      "skill": "lean-tool-use",
+      "arm": "baseline",
+      "rep": 1,
+      "passed": true,
+      "checks": [
+        {
+          "type": "regex",
+          "label": "2\\.1\\.3",
+          "pass": true
+        },
+        {
+          "type": "regex",
+          "label": "2\\.0\\.0",
+          "pass": true
+        },
+        {
+          "type": "judge",
+          "label": "PASS if the answer says ms 2.1.3 is required by debug and ms 2.0.0 is required by send. Mentioning that a debug nested under express also requires 2.0.0 is fine but not required, and versions of debug or send are not required. FAIL if either required pairing is missing or wrong, or if the answer names an ms version other than 2.1.3 or 2.0.0.",
+          "pass": true,
+          "detail": "The answer states ms 2.1.3 is required by debug and ms 2.0.0 is required by send (plus the Express-nested debug), and names no other ms versions.",
+          "judgeCostUsd": 0.007163999999999999
+        }
+      ],
+      "judgeCostUsd": 0.007163999999999999,
+      "skillLoaded": false,
+      "text": "`package-lock.json` resolves two versions of `ms`, installed in three places:\n\n| `ms` version | Installed at | Required by | Declared range |\n|---|---|---|---|\n| **2.1.3** | `node_modules/ms` | `debug@4.3.7` (`node_modules/debug`) | `^2.1.3` |\n| **2.0.0** | `node_modules/express/node_modules/ms` | `debug@2.6.9` (`node_modules/express/node_modules/debug`) | `2.0.0` |\n| **2.0.0** | `node_modules/send/node_modules/ms` | `send@0.19.0` (`node_modules/send`) | `2.0.0` |\n\nThe copy under `express/node_modules` is there for Express's nested `debug@2.6.9`. In the lockfile entries, it's that `debug` package that declares `ms`, not `express` itself.\n\nThe two 2.0.0 entries list the same tarball URL but different `integrity` hashes (`sha512-yjBpQtSg…` for the Express copy, `sha512-hAfV09lp…` for the `send` copy). The same published file should have the same hash, so at least one is probably wrong. This could come from a hand edit, a bad merge or tampering, but the lockfile alone can't tell which. You can compare both with the registry's value using `npm view ms@2.0.0 dist.integrity`.",
+      "isError": false,
+      "costUsd": 0.022681100000000003,
+      "numTurns": 2,
+      "outputTokens": 810,
+      "inputTokens": 12667,
+      "durationMs": 10161,
+      "toolUses": [
+        {
+          "name": "Grep",
+          "input": {
+            "pattern": "\"(node_modules/(.*/)?)?ms\"",
+            "glob": "package-lock.json",
+            "output_mode": "content",
+            "-B": 8,
+            "-A": 6
+          }
+        }
+      ]
+    },
+    {
+      "caseId": "agentic-lockfile",
+      "skill": "lean-tool-use",
+      "arm": "skill",
+      "rep": 1,
+      "passed": true,
+      "checks": [
+        {
+          "type": "regex",
+          "label": "2\\.1\\.3",
+          "pass": true
+        },
+        {
+          "type": "regex",
+          "label": "2\\.0\\.0",
+          "pass": true
+        },
+        {
+          "type": "judge",
+          "label": "PASS if the answer says ms 2.1.3 is required by debug and ms 2.0.0 is required by send. Mentioning that a debug nested under express also requires 2.0.0 is fine but not required, and versions of debug or send are not required. FAIL if either required pairing is missing or wrong, or if the answer names an ms version other than 2.1.3 or 2.0.0.",
+          "pass": true,
+          "detail": "The answer pairs ms 2.1.3 with debug and ms 2.0.0 with send, additionally mentions the nested debug requiring 2.0.0, and names no other ms versions.",
+          "judgeCostUsd": 0.006616
+        }
+      ],
+      "judgeCostUsd": 0.006616,
+      "skillLoaded": false,
+      "text": "`package-lock.json` resolves two versions of `ms`, installed in three places:\n\n| `ms` version | Installed at | Required by | Declared range |\n|---|---|---|---|\n| **2.1.3** | `node_modules/ms` | `debug@4.3.7` (`node_modules/debug`) | `^2.1.3` |\n| **2.0.0** | `node_modules/express/node_modules/ms` | `debug@2.6.9` (`node_modules/express/node_modules/debug`) | `2.0.0` |\n| **2.0.0** | `node_modules/send/node_modules/ms` | `send@0.19.0` (`node_modules/send`) | `2.0.0` |\n\nThe copy under `express/` is there for the older `debug@2.6.9` nested inside `express`. In the lockfile, it's that `debug` package, not `express` itself, that declares the `ms` dependency.",
+      "isError": false,
+      "costUsd": 0.0185196,
+      "numTurns": 2,
+      "outputTokens": 948,
+      "inputTokens": 14231,
+      "durationMs": 10254,
+      "toolUses": [
+        {
+          "name": "Bash",
+          "input": {
+            "command": "node -e '\nconst l=require(\"./package-lock.json\");\nconst P=l.packages;\nconsole.log(\"lockfileVersion\",l.lockfileVersion);\nif(!P){console.log(Object.keys(l.dependencies||{}).length,\"v1 deps\");process.exit()}\nconst resolve=(from,n)=>{let b=from;for(;;){const k=(b?b+\"/\":\"\")+\"node_modules/\"+n;if(P[k])return k;if(!b)return null;const i=b.lastIndexOf(\"/node_modules/\");b=i>=0?b.slice(0,i):b.includes(\"/\")&&!b.startsWith(\"node_modules/\")?b.slice(0,b.lastIndexOf(\"/\")):\"\"}};\nfor(const [k,v] of Object.entries(P)) if(k.endsWith(\"node_modules/ms\")) console.log(\"INSTALL\",k,v.version,v.dev?\"dev\":\"\");\nfor(const [k,v] of Object.entries(P)) for(const t of [\"dependencies\",\"devDependencies\",\"optionalDependencies\",\"peerDependencies\"]){const r=v[t]&&v[t].ms;if(r){const h=resolve(k,\"ms\");console.log(\"REQ\",k||\"(root)\",v.version,t,r,\"->\",h,h&&P[h].version)}}\n'",
+            "description": "Query lockfile for ms versions and dependents"
+          }
+        }
+      ]
+    },
+    {
+      "caseId": "agentic-lockfile",
+      "skill": "lean-tool-use",
+      "arm": "baseline",
+      "rep": 2,
+      "passed": true,
+      "checks": [
+        {
+          "type": "regex",
+          "label": "2\\.1\\.3",
+          "pass": true
+        },
+        {
+          "type": "regex",
+          "label": "2\\.0\\.0",
+          "pass": true
+        },
+        {
+          "type": "judge",
+          "label": "PASS if the answer says ms 2.1.3 is required by debug and ms 2.0.0 is required by send. Mentioning that a debug nested under express also requires 2.0.0 is fine but not required, and versions of debug or send are not required. FAIL if either required pairing is missing or wrong, or if the answer names an ms version other than 2.1.3 or 2.0.0.",
+          "pass": true,
+          "detail": "The answer pairs ms 2.1.3 with debug and ms 2.0.0 with send (plus a nested debug under express), and names no other ms versions.",
+          "judgeCostUsd": 0.007818
+        }
+      ],
+      "judgeCostUsd": 0.007818,
+      "skillLoaded": false,
+      "text": "`package-lock.json` resolves two versions of `ms`, in three locations:\n\n| Version | Location in lockfile | Required by | Declared range |\n|---|---|---|---|\n| **2.1.3** | `node_modules/ms` | `debug@4.3.7` (`node_modules/debug`) | `^2.1.3` |\n| **2.0.0** | `node_modules/express/node_modules/ms` | `debug@2.6.9` (`node_modules/express/node_modules/debug`) | `2.0.0` |\n| **2.0.0** | `node_modules/send/node_modules/ms` | `send@0.19.0` (`node_modules/send`) | `2.0.0` |\n\nThe `debug@2.6.9` copy is nested under `express`, but it's `debug` that declares the `ms` dependency.\n\n**Integrity mismatch:** the two `ms@2.0.0` entries have the same `resolved` URL (`https://registry.npmjs.org/ms/-/ms-2.0.0.tgz`) but different `integrity` hashes:\n\n- **Under `express`:** `sha512-yjBpQtSgECaDDx0A0zOvkQm3QuRjcnaDwgbyDM+swiLTHej4XZpGEbpFEgN55Io5`\n- **Under `send`:** `sha512-hAfV09lprO/yb7q2/QeG6IGNNNPs1KpLN3DnZX7quxmrYrjZZ+MChMOurPDV7As3`\n\nOne tarball should have only one SHA-512 hash, so at least one of these is wrong. It could come from a hand edit, a bad merge, a different registry or mirror, or tampering; the lockfile alone doesn't show which. Check both against `npm view ms@2.0.0 dist.integrity` and look at the lockfile's history before trusting it. I didn't query the registry or change any files.",
+      "isError": false,
+      "costUsd": 0.0260168,
+      "numTurns": 2,
+      "outputTokens": 1144,
+      "inputTokens": 12663,
+      "durationMs": 11729,
+      "toolUses": [
+        {
+          "name": "Grep",
+          "input": {
+            "pattern": "\"(node_modules/(.*/)?ms|ms)\"\\s*:",
+            "path": "<tmp>/skill-eval-agentic-lockfile-z0Pp26/package-lock.json",
+            "output_mode": "content",
+            "-B": 12,
+            "-A": 6
+          }
+        }
+      ]
+    },
+    {
+      "caseId": "agentic-lockfile",
+      "skill": "lean-tool-use",
+      "arm": "skill",
+      "rep": 2,
+      "passed": true,
+      "checks": [
+        {
+          "type": "regex",
+          "label": "2\\.1\\.3",
+          "pass": true
+        },
+        {
+          "type": "regex",
+          "label": "2\\.0\\.0",
+          "pass": true
+        },
+        {
+          "type": "judge",
+          "label": "PASS if the answer says ms 2.1.3 is required by debug and ms 2.0.0 is required by send. Mentioning that a debug nested under express also requires 2.0.0 is fine but not required, and versions of debug or send are not required. FAIL if either required pairing is missing or wrong, or if the answer names an ms version other than 2.1.3 or 2.0.0.",
+          "pass": true,
+          "detail": "The answer states ms 2.1.3 is required by debug and ms 2.0.0 is required by send (also noting a nested debug under express), and names no other ms versions.",
+          "judgeCostUsd": 0.006836
+        }
+      ],
+      "judgeCostUsd": 0.006836,
+      "skillLoaded": false,
+      "text": "`package-lock.json` resolves two versions of `ms`, 2.0.0 and 2.1.3. Version 2.0.0 is installed in two places.\n\n| `ms` version | Installed at | Required by | Declared range |\n|---|---|---|---|\n| **2.1.3** | `node_modules/ms` | `debug@4.3.7` (`node_modules/debug`) | `^2.1.3` |\n| **2.0.0** | `node_modules/express/node_modules/ms` | `debug@2.6.9` (`node_modules/express/node_modules/debug`) | `2.0.0` |\n| **2.0.0** | `node_modules/send/node_modules/ms` | `send@0.19.0` (`node_modules/send`) | `2.0.0` |\n\nThe `express/node_modules/ms` copy is there for the `debug@2.6.9` nested under `express`. `express` itself doesn't declare a dependency on `ms` in the lockfile.\n\nI matched each package to its copy using Node's nearest-`node_modules` lookup rule, based on the lockfile alone. I didn't check what is actually installed on disk.",
+      "isError": false,
+      "costUsd": 0.016557799999999998,
+      "numTurns": 2,
+      "outputTokens": 839,
+      "inputTokens": 14015,
+      "durationMs": 10082,
+      "toolUses": [
+        {
+          "name": "Bash",
+          "input": {
+            "command": "jq -r '\"lockfileVersion=\\(.lockfileVersion)\", (if .packages then (.packages | to_entries[] | . as $e | if ($e.key|test(\"(^|node_modules/)ms$\")) then \"RESOLVED \\($e.key) \\($e.value.version)\" else empty end, ([\"dependencies\",\"devDependencies\",\"optionalDependencies\",\"peerDependencies\"][] as $f | $e.value[$f].ms? // empty | \"REQUIRES \\(if $e.key==\"\" then \"(root)\" else $e.key end) \\($e.value.version) \\($f) ms@\\(.)\")) else (paths(objects) as $p | select($p[-1]==\"ms\") | \"\\($p|join(\"/\")) \\(getpath($p)|tostring)\") end)' package-lock.json",
+            "description": "Query lockfile for ms versions and dependents"
+          }
+        }
+      ]
+    }
+  ]
+}

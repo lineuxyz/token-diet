@@ -1,0 +1,16 @@
+{
+  "name": "token-diet",
+  "description": "token-diet: skills that cut tokens on the output side, the tool-output side and the setup side of coding agents.",
+  "owner": {
+    "name": "lineuxyz",
+    "url": "https://github.com/lineuxyz"
+  },
+  "plugins": [
+    {
+      "name": "token-diet",
+      "source": "./",
+      "description": "Terse answers that keep every caveat, lean tool use, and a read-only audit of always-loaded context.",
+      "version": "1.0.0"
+    }
+  ]
+}

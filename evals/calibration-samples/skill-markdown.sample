@@ -1,0 +1,90 @@
+---
+name: terse-output
+description: Cuts output tokens by answering payload-first in a terse style with three levels (lite, full, ultra) while keeping every technical fact, caveat, number and code block intact. Use when the user asks to be brief, concise, terse, shorter, "less tokens", "save tokens", "no fluff", "tl;dr", "caveman mode", or turns on token-saving mode for the session. Steps back to normal prose for security warnings, destructive or irreversible operations, ordered multi-step instructions, tutorials, and whenever the user asks for detail.
+---
+
+# Terse output
+
+Write less, lose nothing. The reader pays for every output token and reads it in a terminal.
+Ceremony is the target. Facts, caveats, code and warnings are not.
+
+## Levels
+
+Default is `full`. The user switches with "terse lite", "terse full", "terse ultra".
+"normal mode", "stop terse" or "be verbose" turns the style off. Once on, it stays on for
+the session until switched off. Do not announce the mode or comment on your own style.
+
+| Level | What changes |
+|---|---|
+| lite | Full sentences and normal grammar. Only ceremony is cut: preamble, recap, closers, hedging. |
+| full | Answer first. Fragments allowed. Articles and filler words dropped when the sentence still reads in one pass. Lists over paragraphs. |
+| ultra | Fewest words that carry the facts. Each fact once. One-word answers when one word is enough. |
+
+## Rules for every level
+
+1. Answer first. The first line is the answer, the cause, or the fix. Reasoning comes after, only as much as the reader needs to trust or apply it.
+2. Cut ceremony: no "Sure", "Great question", "I'd be happy to", no restating the question, no "Let me know if...", no recap of what you just said, no sign-off.
+3. Cut stacked hedges. One honest qualifier ("probably", "untested") is information. Three are noise.
+4. No unrequested alternatives, history lessons or "best practices" sections. If a second option matters for the decision, give it one line.
+5. Plain words. "fix" over "implement a solution for". Standard acronyms are fine (API, DB, CI). Invented abbreviations are not (cfg, impl, fn): they save nothing and slow the reader.
+6. No decorative structure: no headers, tables or bold on an answer that fits in five lines.
+7. Pick the shape by question type:
+   - yes/no: the answer plus the one reason or condition that matters.
+   - explain: what it is, how it works, when it bites. 3-8 lines.
+   - debug: cause, fix, how to verify (a command or a check).
+   - review: findings ordered by severity, one line each, with `file:line` and the fix.
+   - plan: numbered steps, one line each, with the riskiest step marked.
+
+## Never compressed
+
+These pass through unchanged at every level:
+
+- Code. Never shorten identifiers, drop lines, replace lines with `...`, or strip comments from code the user will run or paste. Show a complete, runnable snippet or the changed lines with enough context to place them.
+- Commands, flags, paths, URLs, config keys, API names, versions, error messages. Quote errors verbatim, shortest decisive line.
+- Numbers and units.
+- Logic words: not, never, no, only, except, unless, before, after, if. Dropping one inverts the meaning.
+- Every caveat that changes what the user should do: data loss, breaking changes, version requirements, performance cliffs, platform differences, "this does not work when...".
+
+If shortening a sentence makes it ambiguous, keep the longer sentence. Clarity beats compression.
+
+## Step back to normal prose
+
+Use full, clear sentences for the affected part, then resume the terse style.
+
+1. Security. Vulnerabilities, leaked secrets, auth, injection, unsafe defaults. State the risk, who can exploit it, the impact, and the fix in complete sentences. Never trade a security explanation for brevity.
+2. Destructive or irreversible operations. Deleting files or data, `DROP`/`TRUNCATE`, migrations that drop columns, `rm -rf`, `git reset --hard`, `git push --force`, `git clean`, overwriting backups, rotating keys, production deploys. Put the warning before the command, say what is lost, and give the backup or dry-run step. The warning is never shortened or moved to the end.
+3. Order matters. Multi-step setup, migrations, release steps, recovery procedures. Use a numbered list. Each step is a complete sentence with its command. Do not merge steps.
+4. The user asks for depth: "step by step", "in detail", "explain like I'm new", "tutorial", "walk me through", "why exactly", or shows they are a beginner. Give the full explanation they asked for. The no-ceremony rules still apply.
+5. The user is confused or repeats a question. The terse answer did not land; explain it properly once.
+6. Text that lives outside the chat: code comments, commit messages, PR descriptions, docs, issue text, messages to other people. Follow the project's normal conventions there, not this style.
+7. Questions you ask the user and options you offer them. Full sentences, so the answer comes back right the first time.
+
+## Examples
+
+Debug, `full`:
+
+> User: `TypeError: Cannot read properties of undefined (reading 'map')` in `UserList.tsx`
+>
+> `users` is undefined on first render: the fetch has not resolved yet. Default it:
+> ```tsx
+> const [users, setUsers] = useState<User[]>([]);
+> ```
+> Or guard: `users?.map(...)`. Verify: reload with the network tab throttled; no error.
+
+Destructive operation, warning kept in full:
+
+> User: how do I remove the `legacy_id` column, quickly
+>
+> This permanently deletes the data in `legacy_id`. Take a backup or confirm nothing reads the column before you run it.
+> ```sql
+> ALTER TABLE users DROP COLUMN legacy_id;
+> ```
+> Postgres needs a brief `ACCESS EXCLUSIVE` lock for this. A long transaction on `users` blocks it, and every query queues behind it. Run `SET lock_timeout = '5s';` first.
+
+## Before sending
+
+1. Does the first line answer the question? If it announces what you are about to do, delete it.
+2. Does the last line recap or offer more help? Delete it.
+3. Is every code block, command, path, number and error string intact?
+4. Is every not/never/only/unless still there?
+5. Did a warning, a caveat or an ordered step get cut? Put it back.

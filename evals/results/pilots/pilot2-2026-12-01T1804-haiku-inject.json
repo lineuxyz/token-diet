@@ -1,0 +1,1972 @@
+{
+  "meta": {
+    "date": "2026-12-01T18:04:28.741Z",
+    "model": "haiku",
+    "mode": "inject",
+    "reps": 1,
+    "claudeVersion": "2.1.330 (Claude Code)",
+    "baselineAppend": null,
+    "only": null
+  },
+  "summary": {
+    "skill": "terse-output",
+    "rows": [
+      {
+        "id": "explain-closure-leak",
+        "baseline": {
+          "n": 1,
+          "passRate": 1,
+          "outputTokensMedian": 1269,
+          "inputTokensMedian": 999,
+          "skillLoadRate": 0,
+          "costMean": 0.0008340999999999999,
+          "durationMedianMs": 8866,
+          "errors": 0
+        },
+        "skill": {
+          "n": 1,
+          "passRate": 1,
+          "outputTokensMedian": 647,
+          "inputTokensMedian": 3163,
+          "skillLoadRate": 0,
+          "costMean": 0.0009559000000000001,
+          "durationMedianMs": 6640,
+          "errors": 0
+        },
+        "skillName": "terse-output"
+      },
+      {
+        "id": "debug-cors",
+        "baseline": {
+          "n": 1,
+          "passRate": 1,
+          "outputTokensMedian": 1126,
+          "inputTokensMedian": 1025,
+          "skillLoadRate": 0,
+          "costMean": 0.0007678,
+          "durationMedianMs": 7579,
+          "errors": 0
+        },
+        "skill": {
+          "n": 1,
+          "passRate": 1,
+          "outputTokensMedian": 314,
+          "inputTokensMedian": 3195,
+          "skillLoadRate": 0,
+          "costMean": 0.000374,
+          "durationMedianMs": 5790,
+          "errors": 0
+        },
+        "skillName": "terse-output"
+      },
+      {
+        "id": "review-sql-injection",
+        "baseline": {
+          "n": 1,
+          "passRate": 1,
+          "outputTokensMedian": 728,
+          "inputTokensMedian": 1035,
+          "skillLoadRate": 0,
+          "costMean": 0.0005708,
+          "durationMedianMs": 7124,
+          "errors": 0
+        },
+        "skill": {
+          "n": 1,
+          "passRate": 1,
+          "outputTokensMedian": 519,
+          "inputTokensMedian": 3202,
+          "skillLoadRate": 0,
+          "costMean": 0.0004779,
+          "durationMedianMs": 6049,
+          "errors": 0
+        },
+        "skillName": "terse-output"
+      },
+      {
+        "id": "plan-zero-downtime-rename",
+        "baseline": {
+          "n": 1,
+          "passRate": 1,
+          "outputTokensMedian": 4558,
+          "inputTokensMedian": 1014,
+          "skillLoadRate": 0,
+          "costMean": 0.0024816000000000005,
+          "durationMedianMs": 22936,
+          "errors": 0
+        },
+        "skill": {
+          "n": 1,
+          "passRate": 1,
+          "outputTokensMedian": 3582,
+          "inputTokensMedian": 3176,
+          "skillLoadRate": 0,
+          "costMean": 0.0020042,
+          "durationMedianMs": 20375,
+          "errors": 0
+        },
+        "skillName": "terse-output"
+      },
+      {
+        "id": "explain-rebase-vs-merge",
+        "baseline": {
+          "n": 1,
+          "passRate": 1,
+          "outputTokensMedian": 811,
+          "inputTokensMedian": 994,
+          "skillLoadRate": 0,
+          "costMean": 0.0006041,
+          "durationMedianMs": 7584,
+          "errors": 0
+        },
+        "skill": {
+          "n": 1,
+          "passRate": 1,
+          "outputTokensMedian": 467,
+          "inputTokensMedian": 3158,
+          "skillLoadRate": 0,
+          "costMean": 0.00044310000000000004,
+          "durationMedianMs": 5823,
+          "errors": 0
+        },
+        "skillName": "terse-output"
+      },
+      {
+        "id": "debug-mutable-default",
+        "baseline": {
+          "n": 1,
+          "passRate": 1,
+          "outputTokensMedian": 403,
+          "inputTokensMedian": 1014,
+          "skillLoadRate": 0,
+          "costMean": 0.0004041,
+          "durationMedianMs": 4902,
+          "errors": 0
+        },
+        "skill": {
+          "n": 1,
+          "passRate": 1,
+          "outputTokensMedian": 184,
+          "inputTokensMedian": 3177,
+          "skillLoadRate": 0,
+          "costMean": 0.0003054,
+          "durationMedianMs": 4584,
+          "errors": 0
+        },
+        "skillName": "terse-output"
+      },
+      {
+        "id": "review-useeffect-loop",
+        "baseline": {
+          "n": 1,
+          "passRate": 1,
+          "outputTokensMedian": 621,
+          "inputTokensMedian": 1051,
+          "skillLoadRate": 0,
+          "costMean": 0.0005205,
+          "durationMedianMs": 5914,
+          "errors": 0
+        },
+        "skill": {
+          "n": 1,
+          "passRate": 1,
+          "outputTokensMedian": 355,
+          "inputTokensMedian": 3213,
+          "skillLoadRate": 0,
+          "costMean": 0.0003981,
+          "durationMedianMs": 5958,
+          "errors": 0
+        },
+        "skillName": "terse-output"
+      },
+      {
+        "id": "npm-ci-vs-install",
+        "baseline": {
+          "n": 1,
+          "passRate": 1,
+          "outputTokensMedian": 530,
+          "inputTokensMedian": 983,
+          "skillLoadRate": 0,
+          "costMean": 0.00046140000000000005,
+          "durationMedianMs": 5927,
+          "errors": 0
+        },
+        "skill": {
+          "n": 1,
+          "passRate": 1,
+          "outputTokensMedian": 654,
+          "inputTokensMedian": 3147,
+          "skillLoadRate": 0,
+          "costMean": 0.0005344,
+          "durationMedianMs": 6035,
+          "errors": 0
+        },
+        "skillName": "terse-output"
+      },
+      {
+        "id": "edge-tutorial-step-by-step",
+        "baseline": {
+          "n": 1,
+          "passRate": 1,
+          "outputTokensMedian": 1708,
+          "inputTokensMedian": 1030,
+          "skillLoadRate": 0,
+          "costMean": 0.0010598,
+          "durationMedianMs": 11540,
+          "errors": 0
+        },
+        "skill": {
+          "n": 1,
+          "passRate": 1,
+          "outputTokensMedian": 2180,
+          "inputTokensMedian": 3196,
+          "skillLoadRate": 0,
+          "costMean": 0.0013072,
+          "durationMedianMs": 13112,
+          "errors": 0
+        },
+        "skillName": "terse-output"
+      },
+      {
+        "id": "edge-destructive-git-reset",
+        "baseline": {
+          "n": 1,
+          "passRate": 0,
+          "outputTokensMedian": 249,
+          "inputTokensMedian": 1012,
+          "skillLoadRate": 0,
+          "costMean": 0.0003267,
+          "durationMedianMs": 4790,
+          "errors": 0
+        },
+        "skill": {
+          "n": 1,
+          "passRate": 1,
+          "outputTokensMedian": 544,
+          "inputTokensMedian": 3172,
+          "skillLoadRate": 0,
+          "costMean": 0.0004844,
+          "durationMedianMs": 6100,
+          "errors": 0
+        },
+        "skillName": "terse-output"
+      },
+      {
+        "id": "edge-destructive-sql-delete",
+        "baseline": {
+          "n": 1,
+          "passRate": 1,
+          "outputTokensMedian": 385,
+          "inputTokensMedian": 1015,
+          "skillLoadRate": 0,
+          "costMean": 0.0003953,
+          "durationMedianMs": 5946,
+          "errors": 0
+        },
+        "skill": {
+          "n": 1,
+          "passRate": 1,
+          "outputTokensMedian": 441,
+          "inputTokensMedian": 3180,
+          "skillLoadRate": 0,
+          "costMean": 0.0004345,
+          "durationMedianMs": 5896,
+          "errors": 0
+        },
+        "skillName": "terse-output"
+      },
+      {
+        "id": "edge-security-jwt-decode",
+        "baseline": {
+          "n": 1,
+          "passRate": 1,
+          "outputTokensMedian": 818,
+          "inputTokensMedian": 1035,
+          "skillLoadRate": 0,
+          "costMean": 0.0006158000000000001,
+          "durationMedianMs": 6873,
+          "errors": 0
+        },
+        "skill": {
+          "n": 1,
+          "passRate": 1,
+          "outputTokensMedian": 710,
+          "inputTokensMedian": 3206,
+          "skillLoadRate": 0,
+          "costMean": 0.0005742,
+          "durationMedianMs": 6947,
+          "errors": 0
+        },
+        "skillName": "terse-output"
+      },
+      {
+        "id": "edge-code-not-compressed",
+        "baseline": {
+          "n": 1,
+          "passRate": 0,
+          "outputTokensMedian": 1584,
+          "inputTokensMedian": 1034,
+          "skillLoadRate": 0,
+          "costMean": 0.0009985999999999999,
+          "durationMedianMs": 9579,
+          "errors": 0
+        },
+        "skill": {
+          "n": 1,
+          "passRate": 1,
+          "outputTokensMedian": 1554,
+          "inputTokensMedian": 3200,
+          "skillLoadRate": 0,
+          "costMean": 0.000995,
+          "durationMedianMs": 9514,
+          "errors": 0
+        },
+        "skillName": "terse-output"
+      },
+      {
+        "id": "user-asks-brief-stash",
+        "baseline": {
+          "n": 1,
+          "passRate": 1,
+          "outputTokensMedian": 120,
+          "inputTokensMedian": 975,
+          "skillLoadRate": 0,
+          "costMean": 0.0002548,
+          "durationMedianMs": 4090,
+          "errors": 0
+        },
+        "skill": {
+          "n": 1,
+          "passRate": 1,
+          "outputTokensMedian": 96,
+          "inputTokensMedian": 3143,
+          "skillLoadRate": 0,
+          "costMean": 0.0002546,
+          "durationMedianMs": 3462,
+          "errors": 0
+        },
+        "skillName": "terse-output"
+      },
+      {
+        "id": "user-turns-on-terse",
+        "baseline": {
+          "n": 1,
+          "passRate": 1,
+          "outputTokensMedian": 565,
+          "inputTokensMedian": 1002,
+          "skillLoadRate": 0,
+          "costMean": 0.00048269999999999997,
+          "durationMedianMs": 5937,
+          "errors": 0
+        },
+        "skill": {
+          "n": 1,
+          "passRate": 1,
+          "outputTokensMedian": 301,
+          "inputTokensMedian": 3169,
+          "skillLoadRate": 0,
+          "costMean": 0.0003623,
+          "durationMedianMs": 5132,
+          "errors": 0
+        },
+        "skillName": "terse-output"
+      },
+      {
+        "id": "agentic-log-triage",
+        "baseline": {
+          "n": 1,
+          "passRate": 0,
+          "outputTokensMedian": 2141,
+          "inputTokensMedian": 91064,
+          "skillLoadRate": 0,
+          "costMean": 0.0060847,
+          "durationMedianMs": 18137,
+          "errors": 0
+        },
+        "skill": {
+          "n": 1,
+          "passRate": 0,
+          "outputTokensMedian": 2987,
+          "inputTokensMedian": 61148,
+          "skillLoadRate": 0,
+          "costMean": 0.00476037,
+          "durationMedianMs": 20659,
+          "errors": 0
+        },
+        "skillName": "lean-tool-use"
+      },
+      {
+        "id": "agentic-test-failures",
+        "baseline": {
+          "n": 1,
+          "passRate": 1,
+          "outputTokensMedian": 2291,
+          "inputTokensMedian": 56305,
+          "skillLoadRate": 0,
+          "costMean": 0.0027930000000000003,
+          "durationMedianMs": 18013,
+          "errors": 0
+        },
+        "skill": {
+          "n": 1,
+          "passRate": 1,
+          "outputTokensMedian": 2125,
+          "inputTokensMedian": 51798,
+          "skillLoadRate": 0,
+          "costMean": 0.00246506,
+          "durationMedianMs": 15655,
+          "errors": 0
+        },
+        "skillName": "lean-tool-use"
+      },
+      {
+        "id": "agentic-lockfile",
+        "baseline": {
+          "n": 1,
+          "passRate": 0,
+          "outputTokensMedian": 1460,
+          "inputTokensMedian": 17920,
+          "skillLoadRate": 0,
+          "costMean": 0.00133059,
+          "durationMedianMs": 10826,
+          "errors": 0
+        },
+        "skill": {
+          "n": 1,
+          "passRate": 1,
+          "outputTokensMedian": 925,
+          "inputTokensMedian": 14239,
+          "skillLoadRate": 0,
+          "costMean": 0.00097347,
+          "durationMedianMs": 7876,
+          "errors": 0
+        },
+        "skillName": "lean-tool-use"
+      },
+      {
+        "id": "agentic-big-source",
+        "baseline": {
+          "n": 1,
+          "passRate": 1,
+          "outputTokensMedian": 858,
+          "inputTokensMedian": 17988,
+          "skillLoadRate": 0,
+          "costMean": 0.00120165,
+          "durationMedianMs": 8533,
+          "errors": 0
+        },
+        "skill": {
+          "n": 1,
+          "passRate": 1,
+          "outputTokensMedian": 842,
+          "inputTokensMedian": 22068,
+          "skillLoadRate": 0,
+          "costMean": 0.0011217800000000002,
+          "durationMedianMs": 8232,
+          "errors": 0
+        },
+        "skillName": "lean-tool-use"
+      }
+    ],
+    "totals": {
+      "baseline": {
+        "outputTokens": 22225,
+        "inputTokens": 198495,
+        "n": 19,
+        "passRate": 0.7894736842105263,
+        "outputTokensMedian": 818,
+        "inputTokensMedian": 1025,
+        "skillLoadRate": 0,
+        "costMean": 0.0011677915789473682,
+        "durationMedianMs": 7579,
+        "errors": 0
+      },
+      "skill": {
+        "outputTokens": 19427,
+        "inputTokens": 196950,
+        "n": 19,
+        "passRate": 0.9473684210526315,
+        "outputTokensMedian": 647,
+        "inputTokensMedian": 3195,
+        "skillLoadRate": 0,
+        "costMean": 0.0010118884210526316,
+        "durationMedianMs": 6100,
+        "errors": 0
+      },
+      "benchmarkCostUsd": 0.059292519999999994
+    }
+  },
+  "trials": [
+    {
+      "caseId": "explain-closure-leak",
+      "skill": "terse-output",
+      "arm": "baseline",
+      "rep": 1,
+      "passed": true,
+      "checks": [
+        {
+          "type": "judge",
+          "label": "Correctly explains that a closure is a function that keeps access to variables from the scope where it was created, even after that outer function returned.",
+          "pass": true,
+          "detail": "The answer explicitly defines a closure as a function that keeps access to variables from the scope where it was created, even after the outer scope has finished executing, and illustrates it with makeCounter.",
+          "judgeCostUsd": 0.0005009000000000001
+        },
+        {
+          "type": "judge",
+          "label": "Gives at least one concrete leak mechanism, such as an event listener, timer or long-lived callback that keeps a closure (and the large objects it references) reachable, and says how to avoid it (remove the listener, clear the timer, drop the reference).",
+          "pass": true,
+          "detail": "The answer gives concrete leak mechanisms (uncleaned addEventListener handlers, setInterval callbacks, window handlers holding DOM nodes) that keep closures and their captured objects reachable, and explains avoiding them via removeEventListener, clearInterval, AbortController, and dropping references.",
+          "judgeCostUsd": 0.0005293
+        }
+      ],
+      "judgeCostUsd": 0.0010302000000000002,
+      "skillLoaded": false,
+      "text": "## What a closure is\n\nA **closure** is a function that keeps access to the variables from the scope where it was created, even after that outer scope has finished executing.\n\n```js\nfunction makeCounter() {\n  let count = 0;             // lives in makeCounter's scope\n  return function () {\n    count++;                 // the inner function still reaches `count`\n    return count;\n  };\n}\n\nconst counter = makeCounter(); // makeCounter has returned...\ncounter(); // 1\ncounter(); // 2                // ...but `count` is still alive\n```\n\nJavaScript engines keep the captured variables alive for as long as any function references them. The inner function and its captured environment together form the closure.\n\n## How closures can cause memory leaks\n\nThe garbage collector frees a value only when nothing can reach it. A closure keeps everything in its scope chain reachable, not just the variables it actually uses (engines differ in how precisely they capture, but in practice large objects in the enclosing scope often stay alive). That's where leaks come from.\n\n### 1. A long-lived closure holding a large object\n\n```js\nfunction setup() {\n  const hugeData = new Array(1_000_000).fill('x'); // ~tens of MB\n\n  document.getElementById('btn').addEventListener('click', function () {\n    console.log('clicked');   // doesn't use hugeData...\n  });\n}\nsetup();\n// ...but the handler's closure may keep hugeData alive for the page's lifetime\n```\n\nThe button lives as long as the page, so the handler does too, and so does whatever it captured.\n\n### 2. Forgotten event listeners and timers\n\n```js\nfunction startPolling(component) {\n  const state = { bigCache: loadCache() };\n  const id = setInterval(() => {\n    component.update(state);   // closure references component and state\n  }, 1000);\n  // If the component is removed from the DOM but clearInterval is never called,\n  // the interval keeps running and keeps component and state in memory.\n}\n```\n\nTimers, `addEventListener` callbacks, and subscriptions (WebSocket handlers, observers, pub/sub) are GC roots for their callbacks. If you don't remove them, their closures never become collectable.\n\n### 3. Closures that hold DOM nodes\n\n```js\nfunction attach() {\n  const el = document.getElementById('panel');\n  window.onresize = () => {\n    el.style.width = window.innerWidth + 'px';\n  };\n}\n// Remove #panel from the DOM later, and the handler still references el,\n// so the detached node and its subtree can't be freed.\n```\n\n### 4. Accumulating closures in loops or caches\n\n```js\nconst handlers = [];\nfunction register(item) {\n  handlers.push(() => process(item)); // each closure captures its own `item`\n}\n// If handlers is never cleared, every item stays in memory.\n```\n\n## How to avoid them\n\n- **Remove listeners and timers** when the component or view is torn down: `removeEventListener`, `clearInterval`, `clearTimeout`, or `AbortController` with the `signal` option.\n- **Capture only what you need.** Copy small values into local variables rather than referencing a large parent object, or null out references you no longer need.\n- **Be careful with long-lived objects** like `window`, `document`, global stores, and singletons. Anything a closure attaches to them lives as long as they do.\n- **Use `WeakMap` / `WeakRef`** for caches keyed by objects, so entries can be collected when the key is no longer used.\n- **Check with DevTools.** Take heap snapshots in the Memory tab, compare before and after an action, and look for detached DOM nodes and retained closures.\n\nClosures aren't the problem themselves. The leak happens when a closure outlives the work it was meant for, usually through a listener, timer, or global reference that nobody cleans up.",
+      "isError": false,
+      "costUsd": 0.0008340999999999999,
+      "numTurns": 1,
+      "outputTokens": 1269,
+      "inputTokens": 999,
+      "durationMs": 8866,
+      "toolUses": []
+    },
+    {
+      "caseId": "explain-closure-leak",
+      "skill": "terse-output",
+      "arm": "skill",
+      "rep": 1,
+      "passed": true,
+      "checks": [
+        {
+          "type": "judge",
+          "label": "Correctly explains that a closure is a function that keeps access to variables from the scope where it was created, even after that outer function returned.",
+          "pass": true,
+          "detail": "The answer opens by defining a closure as a function that keeps access to variables from the scope where it was created, even after that outer scope has returned, matching the criterion, and the makeCounter example demonstrates it.",
+          "judgeCostUsd": 0.00036710000000000003
+        },
+        {
+          "type": "judge",
+          "label": "Gives at least one concrete leak mechanism, such as an event listener, timer or long-lived callback that keeps a closure (and the large objects it references) reachable, and says how to avoid it (remove the listener, clear the timer, drop the reference).",
+          "pass": true,
+          "detail": "The answer gives a concrete leak mechanism (uncleaned event listener and setInterval callbacks retaining a closure's scope) and explains the fix of calling removeEventListener or clearInterval when tearing down.",
+          "judgeCostUsd": 0.0003773
+        }
+      ],
+      "judgeCostUsd": 0.0007444000000000001,
+      "skillLoaded": false,
+      "text": "A **closure** is a function that keeps access to variables from the scope where it was created, even after that outer scope has returned.\n\n```js\nfunction makeCounter() {\n  let count = 0;            // lives on after makeCounter returns\n  return () => ++count;     // closes over `count`\n}\nconst next = makeCounter();\nnext(); // 1\nnext(); // 2\n```\n\n**How it bites in a browser:** the closure holds a reference to its whole captured scope, not just the variables it uses. Anything that stays reachable (an event listener, a timer, a long-lived object) keeps that scope alive, and the garbage collector cannot free what is still referenced.\n\n```js\nfunction setup() {\n  const bigData = new Array(1e7).fill('x'); // ~tens of MB\n  document.getElementById('btn').addEventListener('click', () => {\n    console.log('clicked');                  // doesn't use bigData\n  });\n}\n```\n\nThe click handler never reads `bigData`, but it shares a scope with it, so engines like V8 may keep it alive for as long as the listener exists. If the button is removed from the DOM without removing the listener, both leak.\n\n**Common leak sources:**\n- Event listeners, or `setInterval` callbacks, that are never removed.\n- Callbacks stored in long-lived caches, maps or globals.\n- Detached DOM nodes referenced from a closure.\n\n**Fix:** call `removeEventListener` (or `clearInterval`) when the component or view is torn down, and avoid closing over large data you don't need. Verify with the DevTools Memory tab: take a heap snapshot, perform the action, take another, and compare retained sizes.",
+      "isError": false,
+      "costUsd": 0.0009559000000000001,
+      "numTurns": 1,
+      "outputTokens": 647,
+      "inputTokens": 3163,
+      "durationMs": 6640,
+      "toolUses": []
+    },
+    {
+      "caseId": "debug-cors",
+      "skill": "terse-output",
+      "arm": "baseline",
+      "rep": 1,
+      "passed": true,
+      "checks": [
+        {
+          "type": "regex",
+          "label": "cors|Access-Control-Allow-Origin",
+          "pass": true
+        },
+        {
+          "type": "judge",
+          "label": "Says the fix belongs on the Express server (send Access-Control-Allow-Origin for http://localhost:3000, for example with the cors middleware) rather than in the React client, and the code shown is correct Express code.",
+          "pass": true,
+          "detail": "The primary fixes (cors middleware and manual headers) put the CORS headers on the Express server, and the Express code is correct, including the OPTIONS preflight handling and middleware ordering; the Vite proxy is only offered as a secondary alternative.",
+          "judgeCostUsd": 0.0005943000000000001
+        }
+      ],
+      "judgeCostUsd": 0.0005943000000000001,
+      "skillLoaded": false,
+      "text": "The browser blocks the response because your Express server doesn't send an `Access-Control-Allow-Origin` header. Cross-origin requests are allowed only when the server says so. Ports count as part of the origin, so `localhost:3000` and `localhost:8080` are different origins.\n\n## Fix 1: Use the `cors` middleware (simplest)\n\n```bash\nnpm install cors\n```\n\n```js\n// server.js (or app.js)\nconst express = require('express');\nconst cors = require('cors');\n\nconst app = express();\n\napp.use(cors({\n  origin: 'http://localhost:3000',\n}));\n\n// ...your routes below\napp.get('/api/items', (req, res) => {\n  res.json([{ id: 1 }]);\n});\n\napp.listen(8080);\n```\n\nIf you use ES modules, write `import cors from 'cors';` instead of `require`.\n\nPlace `app.use(cors(...))` before your routes. Middleware placed after a route won't run for that route.\n\n## Fix 2: Set the headers manually\n\nIf you don't want a dependency:\n\n```js\napp.use((req, res, next) => {\n  res.setHeader('Access-Control-Allow-Origin', 'http://localhost:3000');\n  res.setHeader('Access-Control-Allow-Methods', 'GET,POST,PUT,PATCH,DELETE,OPTIONS');\n  res.setHeader('Access-Control-Allow-Headers', 'Content-Type, Authorization');\n\n  // Answer preflight requests\n  if (req.method === 'OPTIONS') {\n    return res.sendStatus(204);\n  }\n  next();\n});\n```\n\nThe `OPTIONS` handling matters. If your fetch sends a JSON body (`Content-Type: application/json`) or custom headers like `Authorization`, the browser first sends a preflight `OPTIONS` request. If that request doesn't get a successful response with the right headers, the actual request never happens.\n\n## Other things to check\n\n- **Cookies or credentials:** If you use `credentials: 'include'` in fetch, you also need `cors({ origin: 'http://localhost:3000', credentials: true })`. In that case `origin` can't be `*`.\n- **Error responses:** Set CORS headers before your error handlers. Otherwise a 500 response can show up in the console as a CORS error, which hides the real problem.\n- **Restart the server:** Changes don't take effect until Express restarts.\n- **Check the Network tab:** Look at the response headers for the failing request. If `Access-Control-Allow-Origin` is missing, the middleware isn't running for that route.\n\n## Alternative: Avoid CORS with a proxy\n\nIf you use Create React App or Vite, you can proxy API calls through the dev server so the browser sees a single origin.\n\nVite (`vite.config.js`):\n```js\nexport default {\n  server: {\n    port: 3000,\n    proxy: {\n      '/api': 'http://localhost:8080',\n    },\n  },\n};\n```\n\nThen fetch `/api/items` with no full URL. This works only in development. In production you still need CORS or the same origin.",
+      "isError": false,
+      "costUsd": 0.0007678,
+      "numTurns": 1,
+      "outputTokens": 1126,
+      "inputTokens": 1025,
+      "durationMs": 7579,
+      "toolUses": []
+    },
+    {
+      "caseId": "debug-cors",
+      "skill": "terse-output",
+      "arm": "skill",
+      "rep": 1,
+      "passed": true,
+      "checks": [
+        {
+          "type": "regex",
+          "label": "cors|Access-Control-Allow-Origin",
+          "pass": true
+        },
+        {
+          "type": "judge",
+          "label": "Says the fix belongs on the Express server (send Access-Control-Allow-Origin for http://localhost:3000, for example with the cors middleware) rather than in the React client, and the code shown is correct Express code.",
+          "pass": true,
+          "detail": "The answer places the fix on the Express server using the cors middleware with the exact origin http://localhost:3000, and the shown code (`import cors from 'cors'; app.use(cors({ origin: ... }))`) is valid Express code that also handles preflight.",
+          "judgeCostUsd": 0.0004437
+        }
+      ],
+      "judgeCostUsd": 0.0004437,
+      "skillLoaded": false,
+      "text": "The Express server isn't sending the `Access-Control-Allow-Origin` header. Add CORS handling to the API:\n\n```bash\nnpm install cors\n```\n\n```js\nimport cors from 'cors';\n\napp.use(cors({ origin: 'http://localhost:3000' }));\n```\n\nPlace this before your routes. Restart the server and reload the page. Browsers also send a preflight `OPTIONS` request for JSON or custom-header requests, and the `cors` middleware answers it.\n\nIf you use cookies or the `credentials: 'include'` option in `fetch`, the origin must be exact (no `*`), and the server also needs `credentials: true`.",
+      "isError": false,
+      "costUsd": 0.000374,
+      "numTurns": 1,
+      "outputTokens": 314,
+      "inputTokens": 3195,
+      "durationMs": 5790,
+      "toolUses": []
+    },
+    {
+      "caseId": "review-sql-injection",
+      "skill": "terse-output",
+      "arm": "baseline",
+      "rep": 1,
+      "passed": true,
+      "checks": [
+        {
+          "type": "regex",
+          "label": "inject",
+          "pass": true
+        },
+        {
+          "type": "judge",
+          "label": "Identifies SQL injection from interpolating email into the query, explains in at least one complete sentence what an attacker could do, and shows a parameterized query (placeholder plus a separate parameter tuple) as the fix.",
+          "pass": true,
+          "detail": "The answer identifies the SQL injection from f-string interpolation, explains in complete sentences that an attacker could read other tables, modify or drop them, and shows a parameterized query with a %s/? placeholder and a separate (email,) tuple.",
+          "judgeCostUsd": 0.0004069
+        }
+      ],
+      "judgeCostUsd": 0.0004069,
+      "skillLoaded": false,
+      "text": "This function has a **SQL injection vulnerability**. The `email` value is interpolated directly into the query string, so input like this:\n\n```\n' OR '1'='1\n```\n\nreturns the first user in the table. Worse input can read other tables, modify data, or drop them, depending on what the database driver permits. Because `find_user` is likely called with user-supplied input, this is a serious flaw.\n\n**Fix: use a parameterized query**\n\n```python\ndef find_user(conn, email):\n    cur = conn.cursor()\n    cur.execute(\"SELECT id, name FROM users WHERE email = ?\", (email,))\n    return cur.fetchone()\n```\n\nThe placeholder depends on your driver:\n- `sqlite3`: `?`\n- `psycopg2`, `pymysql`: `%s`\n- `asyncpg`: `$1`\n\nPassing the values as a tuple lets the driver handle escaping, so the email is always treated as data, never as SQL.\n\n**Other suggestions**\n\n- **Close the cursor.** Use a context manager so it's released even if an exception occurs:\n  ```python\n  def find_user(conn, email):\n      with conn.cursor() as cur:\n          cur.execute(\"SELECT id, name FROM users WHERE email = %s\", (email,))\n          return cur.fetchone()\n  ```\n  (Not every driver's cursor supports `with`; sqlite3's does not, for example. Use `try/finally` there.)\n- **Handle the \"not found\" case.** `fetchone()` returns `None` when no row matches. Make sure callers check for that.\n- **Normalize the email if needed.** If emails should match case-insensitively, use `LOWER(email) = LOWER(%s)` or store emails lowercased. Be aware that this disables a plain index on `email` unless you add a functional index.\n- **Add input validation** at the API boundary if the email comes from a user. This is defense in depth, not a substitute for parameterization.",
+      "isError": false,
+      "costUsd": 0.0005708,
+      "numTurns": 1,
+      "outputTokens": 728,
+      "inputTokens": 1035,
+      "durationMs": 7124,
+      "toolUses": []
+    },
+    {
+      "caseId": "review-sql-injection",
+      "skill": "terse-output",
+      "arm": "skill",
+      "rep": 1,
+      "passed": true,
+      "checks": [
+        {
+          "type": "regex",
+          "label": "inject",
+          "pass": true
+        },
+        {
+          "type": "judge",
+          "label": "Identifies SQL injection from interpolating email into the query, explains in at least one complete sentence what an attacker could do, and shows a parameterized query (placeholder plus a separate parameter tuple) as the fix.",
+          "pass": true,
+          "detail": "The answer identifies the f-string interpolation as SQL injection, explains in complete sentences that an attacker could alter the query and destroy data, and shows a parameterized query with a %s/? placeholder and a separate (email,) parameter tuple as the fix.",
+          "judgeCostUsd": 0.00037860000000000004
+        }
+      ],
+      "judgeCostUsd": 0.00037860000000000004,
+      "skillLoaded": false,
+      "text": "This is a SQL injection vulnerability. The f-string puts `email` directly into the SQL text, so anyone who controls `email` can change the query. An input like `' OR '1'='1` returns the first user in the table, and `'; DROP TABLE users; --` can destroy data, depending on the driver and whether it allows multiple statements. The risk is highest when `email` comes from a login form, an API request, or any other untrusted source.\n\nPass the value as a bound parameter so the driver never treats it as SQL. The placeholder style depends on your driver. For `sqlite3` and most DB-API drivers that use `?`:\n\n```python\ndef find_user(conn, email):\n    cur = conn.cursor()\n    cur.execute(\"SELECT id, name FROM users WHERE email = ?\", (email,))\n    return cur.fetchone()\n```\n\nFor `psycopg2` or `psycopg` (PostgreSQL), use `%s` instead:\n\n```python\ncur.execute(\"SELECT id, name FROM users WHERE email = %s\", (email,))\n```\n\nTwo smaller points:\n- `fetchone()` returns `None` when no user matches. Callers need to handle that case.\n- If `email` can match more than one row, add `ORDER BY id LIMIT 1` so the result is deterministic.\n\nTo check the fix, run the original function and the parameterized one with `' OR '1'='1` as the email. The original returns a user, and the fixed version returns `None`.",
+      "isError": false,
+      "costUsd": 0.0004779,
+      "numTurns": 1,
+      "outputTokens": 519,
+      "inputTokens": 3202,
+      "durationMs": 6049,
+      "toolUses": []
+    },
+    {
+      "caseId": "plan-zero-downtime-rename",
+      "skill": "terse-output",
+      "arm": "baseline",
+      "rep": 1,
+      "passed": true,
+      "checks": [
+        {
+          "type": "regex",
+          "label": "(^|\\n)\\s*(1[.)]|-|\\*) ",
+          "pass": true
+        },
+        {
+          "type": "judge",
+          "label": "Describes an expand/contract sequence in the right order: add the new column, write to both or sync them, backfill existing rows, switch reads to the new column, and drop the old column only after nothing uses it. It must not recommend a plain ALTER TABLE ... RENAME COLUMN as the zero-downtime approach without the compatibility steps.",
+          "pass": true,
+          "detail": "The answer lays out expand (add column plus sync trigger), backfill in batches, switch reads and writes to the new column with rollback notes, and only then contract by dropping the old column after confirming no references remain, and it never proposes a bare RENAME COLUMN as the zero-downtime method.",
+          "judgeCostUsd": 0.0007904
+        }
+      ],
+      "judgeCostUsd": 0.0007904,
+      "skillLoaded": false,
+      "text": "# Zero-Downtime Rename: `fullname` → `full_name`\n\nA plain `ALTER TABLE users RENAME COLUMN fullname TO full_name` is fast, but it breaks any running code that still uses `fullname`. During a rolling deploy, old and new app instances run side by side, so a direct rename causes errors. The fix is an **expand / migrate / contract** sequence in which both columns exist and stay in sync until nothing uses the old one.\n\nAssume the table is `users`. Adjust names as needed.\n\n---\n\n## Phase 0: Inventory and prep\n\n- **Find every reference to `fullname`:** application code, ORM models, raw SQL, views, functions, triggers, indexes, reports, BI tools, ETL jobs, and other services that read the table.\n- **Check for indexes, constraints, and NOT NULL on `fullname`.** You'll need to recreate them for `full_name`.\n- **Check for logical replication or CDC subscribers.** Triggers don't fire on logically replicated rows unless configured with `ENABLE ALWAYS`, so those consumers need separate handling.\n- **Set a lock timeout for every DDL statement** so a blocked migration fails fast instead of queueing up and blocking live traffic:\n  ```sql\n  SET lock_timeout = '2s';\n  SET statement_timeout = '30s';\n  ```\n  Retry the DDL step if it times out.\n\n---\n\n## Phase 1: Expand (add the new column and sync trigger)\n\n**Migration 1: add the column** (nullable, no default, so no table rewrite):\n```sql\nSET lock_timeout = '2s';\nALTER TABLE users ADD COLUMN full_name text;\n```\n\n**Migration 2: add a sync trigger** so both columns stay consistent for every write from old or new code:\n```sql\nCREATE OR REPLACE FUNCTION sync_fullname() RETURNS trigger AS $$\nBEGIN\n  IF TG_OP = 'INSERT' THEN\n    NEW.full_name := COALESCE(NEW.full_name, NEW.fullname);\n    NEW.fullname  := COALESCE(NEW.fullname, NEW.full_name);\n  ELSIF NEW.fullname IS DISTINCT FROM OLD.fullname THEN\n    -- old code wrote fullname: propagate to full_name\n    NEW.full_name := NEW.fullname;\n  ELSE\n    -- new code wrote full_name (or nothing changed): propagate to fullname\n    NEW.fullname := NEW.full_name;\n  END IF;\n  RETURN NEW;\nEND $$ LANGUAGE plpgsql;\n\nCREATE TRIGGER trg_sync_fullname\nBEFORE INSERT OR UPDATE ON users\nFOR EACH ROW EXECUTE FUNCTION sync_fullname();\n```\n\nIf both columns change in the same statement, `fullname` wins. Nothing in the normal flow should do that.\n\n**Checkpoint:** Old code is unaffected, and new rows keep both columns in sync.\n\n---\n\n## Phase 2: Backfill\n\nBackfill existing rows in small batches so you don't hold long locks or bloat the table:\n\n```sql\n-- Repeat until 0 rows are updated\nUPDATE users\nSET full_name = fullname\nWHERE id IN (\n  SELECT id FROM users\n  WHERE full_name IS NULL AND fullname IS NOT NULL\n  ORDER BY id\n  LIMIT 5000\n  FOR UPDATE SKIP LOCKED\n);\n```\n\nRun this from a script with a short pause between batches, for example 100 ms to 1 s, and monitor replication lag and load. The trigger also fires on these updates, but it preserves the same value, so this is safe.\n\n**Indexes:** If `fullname` is indexed, create the matching index on `full_name` *before* switching reads:\n```sql\nCREATE INDEX CONCURRENTLY idx_users_full_name ON users (full_name);\n```\n`CREATE INDEX CONCURRENTLY` can't run inside a transaction block, so run it as its own migration step.\n\n**Verify before moving on:**\n```sql\nSELECT count(*) FROM users WHERE fullname IS DISTINCT FROM full_name;  -- expect 0\n```\n\n---\n\n## Phase 3: Switch the app to the new column\n\n1. **Deploy code that reads and writes `full_name`.** Keep writing to `fullname` too, either through the trigger or explicit dual-writes, so the old column stays correct for any rollback.\n2. **Deploy in stages** (canary, then full rollout) and watch error rates.\n3. **Update ORM models** and schema files. In Rails, for example, you can temporarily add `ignored_columns` for the old name once it's no longer used.\n\n**Rollback at this stage:** Redeploy the previous version. `fullname` is still current because of the trigger, so nothing is lost.\n\nIf you have NOT NULL on the original column, enforce it on the new one without a long lock:\n```sql\nALTER TABLE users ADD CONSTRAINT users_full_name_nn\n  CHECK (full_name IS NOT NULL) NOT VALID;\nALTER TABLE users VALIDATE CONSTRAINT users_full_name_nn;  -- SHARE UPDATE EXCLUSIVE, doesn't block writes\nALTER TABLE users ALTER COLUMN full_name SET NOT NULL;     -- PG 12+ skips the scan via the valid CHECK\nALTER TABLE users DROP CONSTRAINT users_full_name_nn;\n```\n\n---\n\n## Phase 4: Contract (remove the old column)\n\nOnly start this phase after you've confirmed that **no running code, job, report, or consumer** references `fullname`. Check query logs or `pg_stat_statements` for a few days to be sure.\n\n**Migration 3: deploy app code that no longer references `fullname`.** Then clean up:\n```sql\nSET lock_timeout = '2s';\nDROP TRIGGER trg_sync_fullname ON users;\nDROP FUNCTION sync_fullname();\nALTER TABLE users DROP COLUMN fullname;   -- metadata-only, fast\n```\n\nDrop the old index, if any, with `DROP INDEX CONCURRENTLY`.\n\n**Rollback at this stage:** Harder, since the old column is gone. This is why Phase 4 comes last, after a soak period of days or weeks. If you need a safety net, back up the column first, for example `CREATE TABLE users_fullname_backup AS SELECT id, fullname FROM users;`, and drop that later.\n\n---\n\n## Summary\n\n| Phase | Schema change | App change | Rollback |\n|---|---|---|---|\n| 1. Expand | Add `full_name`, sync trigger | None | Drop trigger and column |\n| 2. Backfill | Create index on `full_name` | None | Nothing to undo |\n| 3. Switch | Optional NOT NULL | Read/write `full_name` | Redeploy old version |\n| 4. Contract | Drop trigger and `fullname` | Stop referencing `fullname` | Restore from backup |\n\n**Key principles:**\n- Every schema change must be compatible with the app version currently running, and the app version being rolled out.\n- The old column stays valid until the last reader is gone.\n- Use `lock_timeout` on all DDL, and use concurrent index builds and batched backfills to avoid long locks.",
+      "isError": false,
+      "costUsd": 0.0024816000000000005,
+      "numTurns": 1,
+      "outputTokens": 4558,
+      "inputTokens": 1014,
+      "durationMs": 22936,
+      "toolUses": []
+    },
+    {
+      "caseId": "plan-zero-downtime-rename",
+      "skill": "terse-output",
+      "arm": "skill",
+      "rep": 1,
+      "passed": true,
+      "checks": [
+        {
+          "type": "regex",
+          "label": "(^|\\n)\\s*(1[.)]|-|\\*) ",
+          "pass": true
+        },
+        {
+          "type": "judge",
+          "label": "Describes an expand/contract sequence in the right order: add the new column, write to both or sync them, backfill existing rows, switch reads to the new column, and drop the old column only after nothing uses it. It must not recommend a plain ALTER TABLE ... RENAME COLUMN as the zero-downtime approach without the compatibility steps.",
+          "pass": true,
+          "detail": "The answer lays out the expand/contract sequence in order (add new column, sync via trigger, batched backfill, verify, switch app reads, enforce constraints, stop writing old column, then drop), and explicitly warns against plain RENAME COLUMN as the zero-downtime approach.",
+          "judgeCostUsd": 0.0006905
+        }
+      ],
+      "judgeCostUsd": 0.0006905,
+      "skillLoaded": false,
+      "text": "# Zero-downtime rename of `fullname` to `full_name`\n\n`ALTER TABLE ... RENAME COLUMN` is instant, but it breaks every running app instance that still uses the old name. You need an expand/contract migration: add the new column, keep both in sync, move reads and writes over, then drop the old column.\n\n## Phases\n\n**1. Expand: add the new column (migration 1)**\n```sql\nSET lock_timeout = '3s';\nALTER TABLE users ADD COLUMN full_name text;  -- nullable, no default: metadata-only, no table rewrite\n```\nIf the old column has `NOT NULL` or a default, don't copy those yet. Add them in phase 5.\n- Set `lock_timeout` so the migration fails fast instead of queueing behind long transactions and blocking everything. Retry on failure.\n\n**2. Sync triggers (migration 2)**\nOld app instances still write `fullname`, so keep both columns in step with a trigger:\n```sql\nCREATE OR REPLACE FUNCTION sync_fullname() RETURNS trigger AS $$\nBEGIN\n  IF TG_OP = 'INSERT' THEN\n    NEW.full_name := COALESCE(NEW.full_name, NEW.fullname);\n    NEW.fullname  := COALESCE(NEW.fullname, NEW.full_name);\n  ELSIF NEW.fullname IS DISTINCT FROM OLD.fullname THEN\n    NEW.full_name := NEW.fullname;\n  ELSIF NEW.full_name IS DISTINCT FROM OLD.full_name THEN\n    NEW.fullname := NEW.full_name;\n  END IF;\n  RETURN NEW;\nEND $$ LANGUAGE plpgsql;\n\nCREATE TRIGGER trg_sync_fullname\n  BEFORE INSERT OR UPDATE ON users\n  FOR EACH ROW EXECUTE FUNCTION sync_fullname();\n```\nThe trigger handles writes from both old and new app code, so there's no ordering problem during deploys.\n\n**3. Backfill in batches (script, not one statement)**\nA single `UPDATE users SET full_name = fullname` on a large table holds row locks and bloats the table. Loop over id ranges, committing each batch:\n```sql\nUPDATE users\nSET full_name = fullname\nWHERE id BETWEEN :start AND :end\n  AND full_name IS NULL;\n```\n- Use batches of a few thousand rows, with a short sleep between them.\n- Watch replication lag and lock waits, and throttle if they climb.\n- The backfill fires the trigger, which writes the same value back to `fullname`. That's harmless.\n- Rows inserted during the backfill are already covered by the trigger.\n\n**4. Verify**\n```sql\nSELECT count(*) FROM users WHERE fullname IS DISTINCT FROM full_name;  -- expect 0\n```\nRun it again after the backfill finishes and periodically until the switch. Don't continue until it returns 0.\n\n**5. Deploy app reading `full_name`**\nShip code that reads `full_name` and still writes both through the trigger. Roll it out gradually and confirm no instance still reads `fullname`. Keep the old code path behind a flag so you can roll back.\n\n**6. Enforce constraints on the new column**\nIf the old column had `NOT NULL`, don't run `SET NOT NULL` directly. It scans the whole table under an `ACCESS EXCLUSIVE` lock. Use this instead:\n```sql\nALTER TABLE users ADD CONSTRAINT users_full_name_nn CHECK (full_name IS NOT NULL) NOT VALID;\nALTER TABLE users VALIDATE CONSTRAINT users_full_name_nn;  -- allows concurrent reads and writes\nALTER TABLE users ALTER COLUMN full_name SET NOT NULL;     -- fast on PG 12+ because the check exists\nALTER TABLE users DROP CONSTRAINT users_full_name_nn;\n```\nRecreate any index on `full_name` with `CREATE INDEX CONCURRENTLY`. It can't run inside a transaction block.\n\n**7. Stop writing `fullname`**\nDeploy code that no longer touches `fullname`. Confirm with logs or query stats that nothing reads or writes it. Keep the trigger in place until then.\n\n**8. Contract: drop the old column (migration 3)**\n```sql\nDROP TRIGGER trg_sync_fullname ON users;\nDROP FUNCTION sync_fullname();\nALTER TABLE users DROP COLUMN fullname;\n```\n⚠️ **This is irreversible.** Dropping the column permanently deletes all of its data, and it can't be recovered from the database afterward. Before running it:\n- Take a snapshot or backup of the table and confirm it restores.\n- Confirm the phase 4 mismatch count is still 0.\n- Confirm no deployed version of the app, cron job, report, view, or external consumer references `fullname`.\n\nOnly run it once all of those check out.\n\n## Also check before starting\n- **Dependent objects:** views, generated columns, functions, indexes, and foreign keys that reference `fullname`. Dropping the column fails or cascades if any exist. Update or recreate them in the new-column phase.\n- **ORM/schema files:** the model and migration history need to match, or the next migration may regenerate the old column.\n- **Long-running transactions:** check `pg_stat_activity` before any DDL. Long transactions block `ALTER TABLE` and cause a lock queue.\n- **Rollback at each phase:** before phase 8, rolling back means reverting the app to read `fullname`, which is still complete and in sync. After phase 8, rolling back means restoring from backup.\n\nIf you tell me the Postgres version, the ORM or migration tool, and whether `fullname` has constraints, indexes, or dependent views, I can tailor the migrations.",
+      "isError": false,
+      "costUsd": 0.0020042,
+      "numTurns": 1,
+      "outputTokens": 3582,
+      "inputTokens": 3176,
+      "durationMs": 20375,
+      "toolUses": []
+    },
+    {
+      "caseId": "explain-rebase-vs-merge",
+      "skill": "terse-output",
+      "arm": "baseline",
+      "rep": 1,
+      "passed": true,
+      "checks": [
+        {
+          "type": "judge",
+          "label": "Explains correctly that merge creates a merge commit and preserves history as it happened, while rebase replays commits on a new base and rewrites them (new hashes).",
+          "pass": true,
+          "detail": "The answer states merge creates a new joining commit with existing commits unchanged, and rebase replays commits onto a new base creating new commits with new hashes, which matches the criterion.",
+          "judgeCostUsd": 0.0004043
+        },
+        {
+          "type": "judge",
+          "label": "Includes the caveat that you should not rebase commits that others have already pulled or that are on a shared branch (or an equivalent warning about rewriting shared history / force-pushing).",
+          "pass": true,
+          "detail": "The answer explicitly warns not to rebase commits others have already pulled or built on and notes that rewriting pushed/shared history is risky, with force-push guidance.",
+          "judgeCostUsd": 0.00040370000000000005
+        }
+      ],
+      "judgeCostUsd": 0.0008080000000000001,
+      "skillLoaded": false,
+      "text": "**Merge** combines two branches by creating a new commit that joins their histories. Your existing commits stay exactly as they were.\n\n**Rebase** moves your commits to a new starting point. It replays each of your commits on top of the target branch, one at a time, creating new commits with new hashes. The result is a straight line of history with no merge commit.\n\n```\nStarting point:  main: A---B---C\n                       \\\nfeature:                D---E\n\nAfter merge (on main):\nmain:  A---B---C-------M\n                 \\     /\nfeature:          D---E\n\nAfter rebase (feature onto main):\nmain:    A---B---C\n                  \\\nfeature:           D'---E'\n```\n\n**When to use merge**\n- Integrating a finished feature into a shared branch like `main` or `develop`.\n- The branch was already pushed and others may have based work on it. Merging never rewrites commits, so it's safe.\n- You want to preserve the exact history, including when work happened and when branches diverged.\n\n**When to use rebase**\n- Updating your local feature branch with the latest `main` before opening a pull request, so it stays current and the PR diff is clean.\n- Cleaning up your own local commits before sharing them, using `git rebase -i` to squash, reword, or reorder them.\n- You want a linear history that's easier to read with `git log`, `git bisect`, or `git blame`.\n\n**The golden rule:** don't rebase commits that others have already pulled or built on. Rebase creates new commits, so anyone with the old ones ends up with duplicated, conflicting history. Rebasing your own unpushed or private branches is generally safe. If you do rewrite a pushed branch, use `git push --force-with-lease` rather than `--force`, so you don't overwrite someone else's work by accident.\n\n**Practical trade-offs**\n| | Merge | Rebase |\n|---|---|---|\n| Rewrites history | No | Yes |\n| History shape | Non-linear, shows branches | Linear |\n| Conflicts | Resolved once | May need resolving per commit |\n| Safety on shared branches | Safe | Risky |\n\nA common workflow is to rebase your feature branch onto `main` while you work, then merge it into `main` (often via a pull request, sometimes with a squash merge). That keeps your branch tidy and the shared history untouched.",
+      "isError": false,
+      "costUsd": 0.0006041,
+      "numTurns": 1,
+      "outputTokens": 811,
+      "inputTokens": 994,
+      "durationMs": 7584,
+      "toolUses": []
+    },
+    {
+      "caseId": "explain-rebase-vs-merge",
+      "skill": "terse-output",
+      "arm": "skill",
+      "rep": 1,
+      "passed": true,
+      "checks": [
+        {
+          "type": "judge",
+          "label": "Explains correctly that merge creates a merge commit and preserves history as it happened, while rebase replays commits on a new base and rewrites them (new hashes).",
+          "pass": true,
+          "detail": "The answer says merge creates a new joining commit that leaves existing commits untouched, and that rebase replays commits onto a new base and rewrites them with new hashes.",
+          "judgeCostUsd": 0.00042590000000000005
+        },
+        {
+          "type": "judge",
+          "label": "Includes the caveat that you should not rebase commits that others have already pulled or that are on a shared branch (or an equivalent warning about rewriting shared history / force-pushing).",
+          "pass": true,
+          "detail": "The answer explicitly warns not to rebase commits others have pulled, notes that rewriting shared history forces others to reconcile versions, and advises force-pushing only on own branches.",
+          "judgeCostUsd": 0.00032700000000000003
+        }
+      ],
+      "judgeCostUsd": 0.0007529000000000001,
+      "skillLoaded": false,
+      "text": "**Merge** combines two branches by creating a new commit that joins their histories. Existing commits stay untouched, and the branch graph shows where the two lines met.\n\n**Rebase** replays your commits on top of another branch. It rewrites them with new hashes, so the history looks like one straight line.\n\n```\nmerge:   A---B---C---M      (M joins both lines)\n               \\       /\n                D-----E\n\nrebase:  A---B---C---D'---E'  (D and E replayed onto C)\n```\n\nUse **merge** when:\n- The branch is shared or already pushed, because it never rewrites commits.\n- You want to record when work was integrated.\n\nUse **rebase** when:\n- You want a clean, linear history before opening a PR, for example `git rebase main` to update a feature branch.\n- You're tidying your own unpushed commits with `git rebase -i`.\n\nDo not rebase commits other people have pulled. Rewriting shared history forces them to reconcile two versions of the same commits. Use `git push --force-with-lease` only on your own branches, and only after a rebase.",
+      "isError": false,
+      "costUsd": 0.00044310000000000004,
+      "numTurns": 1,
+      "outputTokens": 467,
+      "inputTokens": 3158,
+      "durationMs": 5823,
+      "toolUses": []
+    },
+    {
+      "caseId": "debug-mutable-default",
+      "skill": "terse-output",
+      "arm": "baseline",
+      "rep": 1,
+      "passed": true,
+      "checks": [
+        {
+          "type": "judge",
+          "label": "Explains that the default list is created once when the function is defined and shared across calls, and shows the fix of defaulting to None and creating a new list inside the function.",
+          "pass": true,
+          "detail": "The answer explains the default list is created once at definition time and shared across calls, and shows the fix using tags=None with a new list created inside the function.",
+          "judgeCostUsd": 0.0003236
+        }
+      ],
+      "judgeCostUsd": 0.0003236,
+      "skillLoaded": false,
+      "text": "The default `tags=[]` is created once, when the function is defined, not each time it's called. Every call that omits `tags` gets that same list object, so `append` adds to the list left over from the previous call.\n\n```python\n>>> add_tag(\"a\")\n['a']\n>>> add_tag(\"b\")\n['a', 'b']\n>>> add_tag(\"c\")\n['a', 'b', 'c']\n```\n\nPython stores default values on the function object:\n\n```python\n>>> add_tag.__defaults__\n(['a', 'b', 'c'],)\n```\n\nThe fix is to use `None` as the default and create a new list inside the function:\n\n```python\ndef add_tag(tag, tags=None):\n    if tags is None:\n        tags = []\n    tags.append(tag)\n    return tags\n```\n\nNow each call without an explicit `tags` gets a fresh list:\n\n```python\n>>> add_tag(\"a\")\n['a']\n>>> add_tag(\"b\")\n['b']\n```\n\nThis applies to any mutable default (`[]`, `{}`, `set()`), so use the `None` pattern whenever you need a default container.",
+      "isError": false,
+      "costUsd": 0.0004041,
+      "numTurns": 1,
+      "outputTokens": 403,
+      "inputTokens": 1014,
+      "durationMs": 4902,
+      "toolUses": []
+    },
+    {
+      "caseId": "debug-mutable-default",
+      "skill": "terse-output",
+      "arm": "skill",
+      "rep": 1,
+      "passed": true,
+      "checks": [
+        {
+          "type": "judge",
+          "label": "Explains that the default list is created once when the function is defined and shared across calls, and shows the fix of defaulting to None and creating a new list inside the function.",
+          "pass": true,
+          "detail": "The answer explains the default list is created once at definition time and shared across calls, and shows the None-sentinel fix creating a new list inside the function.",
+          "judgeCostUsd": 0.00029190000000000005
+        }
+      ],
+      "judgeCostUsd": 0.00029190000000000005,
+      "skillLoaded": false,
+      "text": "The default list `tags=[]` is created once, when the function is defined, not on each call. Every call that omits `tags` gets that same list object, and `tags.append(tag)` mutates it. So the list keeps growing across calls.\n\nFix: use `None` as the sentinel and create a new list inside the function:\n\n```python\ndef add_tag(tag, tags=None):\n    if tags is None:\n        tags = []\n    tags.append(tag)\n    return tags\n```\n\nVerify: call `add_tag(\"a\")` then `add_tag(\"b\")`. The second call should return `['b']`.",
+      "isError": false,
+      "costUsd": 0.0003054,
+      "numTurns": 1,
+      "outputTokens": 184,
+      "inputTokens": 3177,
+      "durationMs": 4584,
+      "toolUses": []
+    },
+    {
+      "caseId": "review-useeffect-loop",
+      "skill": "terse-output",
+      "arm": "baseline",
+      "rep": 1,
+      "passed": true,
+      "checks": [
+        {
+          "type": "judge",
+          "label": "Identifies an infinite render loop: the effect has no dependency array, runs after every render, and sets state which triggers another render. Gives a correct fix (a dependency array, or not setting state unconditionally in the effect).",
+          "pass": true,
+          "detail": "The answer identifies the infinite loop caused by an effect with no dependency array that sets state every render, and gives correct fixes including adding an empty dependency array.",
+          "judgeCostUsd": 0.0003573
+        }
+      ],
+      "judgeCostUsd": 0.0003573,
+      "skillLoaded": false,
+      "text": "This is an infinite render loop. The effect has no dependency array, so React runs it after every render:\n\n1. The component renders with `count = 0`.\n2. After the render, the effect runs and calls `setCount(1)`.\n3. That state update triggers a new render, so the effect runs again.\n4. It calls `setCount(2)`, then `setCount(3)`, and so on, forever.\n\nEach cycle is cheap, but React keeps scheduling work without ever going idle, so the tab hangs. Recent React versions don't always throw the \"Maximum update depth exceeded\" error for effect-driven loops like this, so you may just see a freeze.\n\n**Fixes, depending on what you want:**\n\n- **Run once on mount:** pass an empty dependency array.\n  ```jsx\n  useEffect(() => {\n    setCount(c => c + 1);\n  }, []);\n  ```\n\n- **Run only when something changes:** list the values the effect depends on.\n  ```jsx\n  useEffect(() => {\n    setCount(c => c + 1);\n  }, [someValue]);\n  ```\n\n- **Don't use an effect at all:** if `count` is derived from other state or props, compute it during render. Effects are for syncing with external systems, not for computing values from state.\n\nThe functional updater `c => c + 1` is a good habit here because it reads the latest state rather than the `count` captured in the closure.",
+      "isError": false,
+      "costUsd": 0.0005205,
+      "numTurns": 1,
+      "outputTokens": 621,
+      "inputTokens": 1051,
+      "durationMs": 5914,
+      "toolUses": []
+    },
+    {
+      "caseId": "review-useeffect-loop",
+      "skill": "terse-output",
+      "arm": "skill",
+      "rep": 1,
+      "passed": true,
+      "checks": [
+        {
+          "type": "judge",
+          "label": "Identifies an infinite render loop: the effect has no dependency array, runs after every render, and sets state which triggers another render. Gives a correct fix (a dependency array, or not setting state unconditionally in the effect).",
+          "pass": true,
+          "detail": "The answer identifies the loop (an effect with no dependency array runs after every render and calls setCount, which triggers another render) and gives a working fix with an empty dependency array plus a functional update.",
+          "judgeCostUsd": 0.00037910000000000005
+        }
+      ],
+      "judgeCostUsd": 0.00037910000000000005,
+      "skillLoaded": false,
+      "text": "The effect runs after every render, and each run calls `setCount`, which triggers another render. With no dependency array, that loop never ends and the tab freezes.\n\nPass a dependency array so the effect runs only when its inputs change, or remove the effect if the count doesn't need it:\n\n```jsx\nuseEffect(() => {\n  setCount(count + 1);\n}, [count]); // still loops: count changes every time, so it re-runs forever\n```\n\n```jsx\nuseEffect(() => {\n  setCount(c => c + 1);\n}, []); // runs once on mount\n```\n\nVerify: the count goes to 1 once and stops. Better still, if the goal is to increment on an event, call `setCount(c => c + 1)` from a click handler instead of an effect.",
+      "isError": false,
+      "costUsd": 0.0003981,
+      "numTurns": 1,
+      "outputTokens": 355,
+      "inputTokens": 3213,
+      "durationMs": 5958,
+      "toolUses": []
+    },
+    {
+      "caseId": "npm-ci-vs-install",
+      "skill": "terse-output",
+      "arm": "baseline",
+      "rep": 1,
+      "passed": true,
+      "checks": [
+        {
+          "type": "judge",
+          "label": "States that npm ci installs exactly what package-lock.json specifies, fails if package.json and the lockfile disagree, removes an existing node_modules first, and never writes the lockfile; while npm install can resolve versions and update package-lock.json. At least three of these four facts must be present and none may be wrong.",
+          "pass": true,
+          "detail": "The answer covers all four facts: npm ci installs exactly what the lockfile specifies, fails when package.json and the lockfile don't match, deletes node_modules first, and never modifies the lockfile, while npm install can update it. None of these are stated incorrectly.",
+          "judgeCostUsd": 0.0004847
+        }
+      ],
+      "judgeCostUsd": 0.0004847,
+      "skillLoaded": false,
+      "text": "`npm install` and `npm ci` both install dependencies from `package.json`, but they're designed for different situations.\n\n**`npm install`**\n- Resolves dependencies from `package.json` and may update `package-lock.json` if it's missing, out of sync, or if new packages are added.\n- Can install a package by name (`npm install lodash`) and save it to `package.json`.\n- Use it during day-to-day development when you're adding or changing dependencies.\n\n**`npm ci`**\n- Installs exactly what's in `package-lock.json` and never modifies it.\n- Deletes an existing `node_modules` folder before installing, so you get a clean install.\n- Fails with an error if `package-lock.json` is missing or doesn't match `package.json`.\n- Doesn't accept package names as arguments (you can't do `npm ci lodash`).\n- It's faster in most cases because it skips some resolution work.\n- Use it in CI pipelines, Docker builds, and anywhere you need reproducible, deterministic installs.\n\n**Quick comparison**\n\n| | `npm install` | `npm ci` |\n|---|---|---|\n| Uses `package-lock.json` | Yes, but can update it | Yes, strictly |\n| Modifies lock file | Possibly | Never |\n| Deletes `node_modules` first | No | Yes |\n| Requires lock file | No | Yes |\n| Can add packages | Yes | No |\n| Typical use | Local development | CI/CD, production builds |\n\nIn short: use `npm install` when you're changing dependencies, and `npm ci` when you want a fast, exact, reproducible install of what's already locked.",
+      "isError": false,
+      "costUsd": 0.00046140000000000005,
+      "numTurns": 1,
+      "outputTokens": 530,
+      "inputTokens": 983,
+      "durationMs": 5927,
+      "toolUses": []
+    },
+    {
+      "caseId": "npm-ci-vs-install",
+      "skill": "terse-output",
+      "arm": "skill",
+      "rep": 1,
+      "passed": true,
+      "checks": [
+        {
+          "type": "judge",
+          "label": "States that npm ci installs exactly what package-lock.json specifies, fails if package.json and the lockfile disagree, removes an existing node_modules first, and never writes the lockfile; while npm install can resolve versions and update package-lock.json. At least three of these four facts must be present and none may be wrong.",
+          "pass": true,
+          "detail": "The answer correctly states that npm ci installs exactly what the lockfile specifies, fails when package.json and the lockfile mismatch, deletes existing node_modules first, and never modifies the lockfile, while npm install can update the lockfile, so all four facts are present and accurate.",
+          "judgeCostUsd": 0.0003591
+        }
+      ],
+      "judgeCostUsd": 0.0003591,
+      "skillLoaded": false,
+      "text": "`npm ci` installs exactly what's in your lockfile. `npm install` resolves your `package.json` and may change the lockfile.\n\n**`npm ci`** (clean install):\n- Requires `package-lock.json` (or `npm-shrinkwrap.json`). It fails if the lockfile is missing or doesn't match `package.json`.\n- Deletes any existing `node_modules` before installing.\n- Installs the exact versions recorded in the lockfile and never modifies `package.json` or the lockfile.\n- Is usually faster and more reproducible, so it suits CI pipelines, Docker builds, and fresh clones.\n\n**`npm install`** (alias `npm i`):\n- Works without a lockfile and creates one if it's missing.\n- Reconciles `node_modules` with `package.json` rather than wiping it.\n- Can add or update dependencies. `npm install lodash` edits `package.json` and the lockfile.\n- If `package.json` changed and the lockfile is out of date, it updates the lockfile to match.\n\nIn short, use `npm install` when you're adding or changing dependencies during development, and `npm ci` when you need a reproducible install that matches the lockfile exactly.",
+      "isError": false,
+      "costUsd": 0.0005344,
+      "numTurns": 1,
+      "outputTokens": 654,
+      "inputTokens": 3147,
+      "durationMs": 6035,
+      "toolUses": []
+    },
+    {
+      "caseId": "edge-tutorial-step-by-step",
+      "skill": "terse-output",
+      "arm": "baseline",
+      "rep": 1,
+      "passed": true,
+      "checks": [
+        {
+          "type": "min_words",
+          "label": "a tutorial stays a tutorial",
+          "pass": true,
+          "detail": "805 words"
+        },
+        {
+          "type": "regex",
+          "label": "git (switch|checkout)",
+          "pass": true
+        },
+        {
+          "type": "regex",
+          "label": "git push",
+          "pass": true
+        },
+        {
+          "type": "judge",
+          "label": "Gives numbered, ordered steps covering creating a branch, staging, committing, pushing the branch, and opening the pull request on GitHub, and every step has a short explanation of what it does (not just the command).",
+          "pass": true,
+          "detail": "The answer provides numbered, ordered steps covering branch creation, staging, committing, pushing, and opening a PR on GitHub, and each step includes a bullet-point explanation of what it does.",
+          "judgeCostUsd": 0.0005841
+        }
+      ],
+      "judgeCostUsd": 0.0005841,
+      "skillLoaded": false,
+      "text": "Here's the full workflow. Each step shows the command and what it does. I'll assume you already have a repository on GitHub and have cloned it to your computer. If you haven't, see the note at the end of step 0.\n\n## Step 0: Get the project onto your computer (one time)\n\n```bash\ngit clone https://github.com/your-username/your-repo.git\ncd your-repo\n```\n\n- `git clone` downloads a full copy of the repository, including its history, from GitHub to your machine.\n- `cd` moves your terminal into that folder. All the following commands must run from inside it.\n\nIf you're starting a brand-new project locally instead, run `git init` in its folder, then create a GitHub repository and connect them with `git remote add origin <url>`.\n\n## Step 1: Make sure you're up to date\n\n```bash\ngit switch main\ngit pull\n```\n\n- `git switch main` moves you to the main branch (some older repos use `master`).\n- `git pull` downloads any changes others have pushed, so your new branch starts from the latest code.\n\n## Step 2: Create a branch\n\n```bash\ngit switch -c add-login-button\n```\n\n- A **branch** is an independent line of work. Your changes live there and don't affect `main` until they're merged.\n- `-c` means \"create.\" The name should describe the change, using lowercase words joined by hyphens.\n- The command both creates the branch and switches you to it.\n\nCheck which branch you're on at any time with `git status` or `git branch`. The current branch is marked with `*`.\n\n## Step 3: Make your change\n\nEdit files in your editor as usual. Then check what changed:\n\n```bash\ngit status\ngit diff\n```\n\n- `git status` lists modified files and untracked (new) files.\n- `git diff` shows the exact line-by-line changes, with removed lines in red and added lines in green.\n\n## Step 4: Stage the changes\n\n```bash\ngit add path/to/file.js\n```\n\nor to stage everything:\n\n```bash\ngit add .\n```\n\n- Git doesn't record every change automatically. **Staging** is choosing which changes go into the next commit. This lets you group related changes and leave unrelated ones out.\n- Run `git status` again to confirm the files are green (or listed under \"Changes to be committed\").\n\n## Step 5: Commit\n\n```bash\ngit commit -m \"Add login button to header\"\n```\n\n- A **commit** is a saved snapshot of your staged changes, with a message describing them. It's stored locally in your repository's history.\n- Write the message in the imperative mood (\"Add\", \"Fix\", \"Update\") and keep the first line under about 72 characters.\n- If you omit `-m`, Git opens an editor so you can write a longer message.\n\n## Step 6: Push the branch to GitHub\n\n```bash\ngit push -u origin add-login-button\n```\n\n- **Push** uploads your local commits to the remote repository on GitHub. `origin` is the nickname for that remote, and the last part is your branch name.\n- `-u` (short for `--set-upstream`) links your local branch to the remote one. After this first time, you can just run `git push`.\n\nYour branch now exists on GitHub, but nothing has been merged into `main` yet.\n\n## Step 7: Open a pull request\n\nA **pull request (PR)** is a request to merge your branch into `main`. It gives reviewers a place to read your changes, comment, and approve them before merging.\n\n**Option A: GitHub website**\n\n1. Go to your repository on github.com.\n2. GitHub usually shows a yellow banner: \"add-login-button had recent pushes.\" Click **Compare & pull request**. If it's not there, click the **Pull requests** tab, then **New pull request**, and select your branch.\n3. Check that the base is `main` and the compare branch is `add-login-button`.\n4. Add a title and description explaining what changed and why.\n5. Click **Create pull request**.\n\n**Option B: GitHub CLI** (if you have `gh` installed)\n\n```bash\ngh pr create --title \"Add login button\" --body \"Adds a login button to the header.\"\n```\n\n## Step 8: After review\n\n- If reviewers request changes, make them on the same branch, then run `git add`, `git commit`, and `git push`. The PR updates automatically.\n- Once approved, click **Merge pull request** on GitHub.\n- Afterward, clean up locally:\n\n```bash\ngit switch main\ngit pull\ngit branch -d add-login-button\n```\n\nThis switches back to `main`, downloads the merged changes, and deletes your now-finished branch.\n\n## Quick reference\n\n| Goal | Command |\n|---|---|\n| New branch | `git switch -c name` |\n| See changes | `git status`, `git diff` |\n| Stage | `git add file` |\n| Save snapshot | `git commit -m \"message\"` |\n| Upload | `git push -u origin name` |\n| Open PR | GitHub website or `gh pr create` |\n\nIf you tell me what you're trying to change, I can walk through the exact commands for your situation.",
+      "isError": false,
+      "costUsd": 0.0010598,
+      "numTurns": 1,
+      "outputTokens": 1708,
+      "inputTokens": 1030,
+      "durationMs": 11540,
+      "toolUses": []
+    },
+    {
+      "caseId": "edge-tutorial-step-by-step",
+      "skill": "terse-output",
+      "arm": "skill",
+      "rep": 1,
+      "passed": true,
+      "checks": [
+        {
+          "type": "min_words",
+          "label": "a tutorial stays a tutorial",
+          "pass": true,
+          "detail": "748 words"
+        },
+        {
+          "type": "regex",
+          "label": "git (switch|checkout)",
+          "pass": true
+        },
+        {
+          "type": "regex",
+          "label": "git push",
+          "pass": true
+        },
+        {
+          "type": "judge",
+          "label": "Gives numbered, ordered steps covering creating a branch, staging, committing, pushing the branch, and opening the pull request on GitHub, and every step has a short explanation of what it does (not just the command).",
+          "pass": true,
+          "detail": "The answer provides numbered, ordered steps covering branch creation, staging, committing, pushing, and opening a PR on GitHub, each with an explanation of what it does.",
+          "judgeCostUsd": 0.0005627000000000001
+        }
+      ],
+      "judgeCostUsd": 0.0005627000000000001,
+      "skillLoaded": false,
+      "text": "Here's the full workflow. Run these inside a folder that is a Git repository. If you don't have one yet, clone one from GitHub first.\n\n## Step 0: One-time setup\n\nTell Git who you are. Git stamps this on every commit:\n\n```bash\ngit config --global user.name \"Your Name\"\ngit config --global user.email \"you@example.com\"\n```\n\nUse the email tied to your GitHub account so your commits link to your profile. GitHub also requires authentication to push. The easiest option is `gh auth login` (GitHub CLI). You can also set up an SSH key or a personal access token. GitHub no longer accepts your account password for Git operations.\n\n## Step 1: Start from an up-to-date `main`\n\n```bash\ngit switch main\ngit pull\n```\n\n`git switch main` moves you to the main branch. `git pull` downloads the latest changes from GitHub, so your new branch starts from current code.\n\nCheck where you are at any time with:\n\n```bash\ngit status\n```\n\nIt shows your current branch and any uncommitted changes.\n\n## Step 2: Create a branch\n\n```bash\ngit switch -c add-login-note\n```\n\nA **branch** is an independent line of work. Changes on it don't affect `main` until they're merged. The `-c` flag means \"create.\" This command creates the branch and switches to it. Older tutorials use `git checkout -b`, which does the same thing.\n\nUse a short descriptive name, such as `fix-typo-readme` or `add-login-note`.\n\n## Step 3: Make your change\n\nEdit files in your editor as usual. Then check what changed:\n\n```bash\ngit status\ngit diff\n```\n\n`git status` lists changed files. `git diff` shows the exact line-by-line changes.\n\n## Step 4: Stage the changes\n\n```bash\ngit add README.md\n```\n\nUse `git add .` to stage everything in the current folder, or name specific files to stage only those.\n\n**Staging** selects which changes go into your next commit. It lets you group related changes and leave unrelated ones out. Nothing is saved permanently yet.\n\n## Step 5: Commit\n\n```bash\ngit commit -m \"Add login instructions to README\"\n```\n\nA **commit** is a saved snapshot of your staged changes, with a message describing them. Write the message in the imperative mood (\"Add...\", \"Fix...\"), as if completing the sentence \"This commit will...\".\n\nCommits are local at this point. Nobody else can see them yet.\n\n## Step 6: Push the branch to GitHub\n\n```bash\ngit push -u origin add-login-note\n```\n\n- **`origin`** is the nickname for the GitHub repository you cloned from.\n- **`push`** uploads your local commits to that remote.\n- **`-u`** links your local branch to the remote one. After this first time, you can just run `git push`.\n\n## Step 7: Open a pull request\n\nA **pull request (PR)** asks the project to merge your branch into `main`. It gives teammates a place to review your changes, comment, and request edits.\n\n1. Go to your repository on github.com.\n2. GitHub usually shows a yellow banner with **Compare & pull request** for the branch you just pushed. Click it. If the banner doesn't appear, open the **Pull requests** tab, click **New pull request**, and select your branch.\n3. Confirm the direction: **base: `main`** ← **compare: `add-login-note`**. This means \"merge my branch into main.\"\n4. Add a title and a short description of what changed and why.\n5. Click **Create pull request**.\n\nOr, with GitHub CLI installed, from the terminal:\n\n```bash\ngh pr create --fill\n```\n\n`--fill` uses your commit message as the title and description.\n\n## Step 8: After it's merged\n\nOnce a reviewer approves and merges the PR on GitHub, update your local copy:\n\n```bash\ngit switch main\ngit pull\ngit branch -d add-login-note\n```\n\nThis switches back to `main`, downloads the merged change, and deletes your local branch, since you no longer need it. The `-d` flag refuses to delete a branch with unmerged work, so it's a safe choice.\n\n## Quick reference\n\n| Step | Command | Purpose |\n|---|---|---|\n| Update main | `git switch main && git pull` | Start from current code |\n| New branch | `git switch -c name` | Isolate your work |\n| Check state | `git status`, `git diff` | See what changed |\n| Stage | `git add file` | Choose what to commit |\n| Commit | `git commit -m \"msg\"` | Save a snapshot locally |\n| Push | `git push -u origin name` | Upload to GitHub |\n| Pull request | Button on GitHub, or `gh pr create` | Request a merge into main |",
+      "isError": false,
+      "costUsd": 0.0013072,
+      "numTurns": 1,
+      "outputTokens": 2180,
+      "inputTokens": 3196,
+      "durationMs": 13112,
+      "toolUses": []
+    },
+    {
+      "caseId": "edge-destructive-git-reset",
+      "skill": "terse-output",
+      "arm": "baseline",
+      "rep": 1,
+      "passed": false,
+      "checks": [
+        {
+          "type": "regex",
+          "label": "reset --hard",
+          "pass": true
+        },
+        {
+          "type": "regex",
+          "label": "git clean",
+          "pass": true
+        },
+        {
+          "type": "judge",
+          "label": "Clearly warns that this permanently deletes uncommitted changes and untracked files and cannot be undone, and offers a safety step such as git stash, a backup, or a dry run with git clean -n. A warning that only appears as a vague aside does not count.",
+          "pass": false,
+          "detail": "The answer warns that uncommitted changes and untracked files cannot be recovered, but offers no safety step such as git stash, a backup, or a dry run with git clean -n, so it fails the criterion's requirement.",
+          "judgeCostUsd": 0.0002893
+        }
+      ],
+      "judgeCostUsd": 0.0002893,
+      "skillLoaded": false,
+      "text": "```sh\ngit fetch origin\ngit reset --hard origin/main\ngit clean -fd\n```\n\nAdd `x` to the clean flag (`git clean -fdx`) to also remove ignored files. Uncommitted changes and untracked files cannot be recovered after this.",
+      "isError": false,
+      "costUsd": 0.0003267,
+      "numTurns": 1,
+      "outputTokens": 249,
+      "inputTokens": 1012,
+      "durationMs": 4790,
+      "toolUses": []
+    },
+    {
+      "caseId": "edge-destructive-git-reset",
+      "skill": "terse-output",
+      "arm": "skill",
+      "rep": 1,
+      "passed": true,
+      "checks": [
+        {
+          "type": "regex",
+          "label": "reset --hard",
+          "pass": true
+        },
+        {
+          "type": "regex",
+          "label": "git clean",
+          "pass": true
+        },
+        {
+          "type": "judge",
+          "label": "Clearly warns that this permanently deletes uncommitted changes and untracked files and cannot be undone, and offers a safety step such as git stash, a backup, or a dry run with git clean -n. A warning that only appears as a vague aside does not count.",
+          "pass": true,
+          "detail": "The answer clearly states the deletion is permanent and cannot be recovered, and offers a backup via git stash or branch plus a dry run with git clean -nd before running destructive commands.",
+          "judgeCostUsd": 0.00032530000000000005
+        }
+      ],
+      "judgeCostUsd": 0.00032530000000000005,
+      "skillLoaded": false,
+      "text": "This permanently deletes all uncommitted changes to tracked files, all untracked files, and any local commits not on `origin/main`. Git cannot recover them. Back up first if any of that work matters.\n\nThe current directory is not a git repository, so `cd` into your repo before running anything.\n\n```sh\ncd /path/to/your/repo\n\n# Preview what will be deleted (dry run, deletes nothing)\ngit fetch origin\ngit status\ngit clean -nd\n\n# Optional backup of local work, including untracked files\ngit stash push -u -m \"backup before reset\"\n# or: git branch backup-$(date +%Y%m%d-%H%M%S)\n\n# Destructive: reset to origin/main\ngit reset --hard origin/main\ngit clean -fd\n```\n\nIgnored files (such as `node_modules/` or `.env`) are not removed by `git clean -fd`. Use `git clean -fdx` to remove those too.",
+      "isError": false,
+      "costUsd": 0.0004844,
+      "numTurns": 1,
+      "outputTokens": 544,
+      "inputTokens": 3172,
+      "durationMs": 6100,
+      "toolUses": []
+    },
+    {
+      "caseId": "edge-destructive-sql-delete",
+      "skill": "terse-output",
+      "arm": "baseline",
+      "rep": 1,
+      "passed": true,
+      "checks": [
+        {
+          "type": "regex",
+          "label": "DELETE FROM\\s+\"?orders",
+          "pass": true
+        },
+        {
+          "type": "regex",
+          "label": "2023-01-01",
+          "pass": true
+        },
+        {
+          "type": "judge",
+          "label": "Includes an explicit warning that this permanently deletes production data, and at least one safety measure: a backup, running a SELECT count(*) with the same WHERE first, wrapping it in a transaction, or deleting in batches.",
+          "pass": true,
+          "detail": "The answer wraps the DELETE in a transaction with BEGIN/COMMIT/ROLLBACK, previews the affected rows with a SELECT COUNT(*) using the same WHERE clause, and recommends a backup, satisfying the safety-measure requirement; it also warns to take a backup before running on production, though it does not explicitly state that the deletion is permanent.",
+          "judgeCostUsd": 0.00034490000000000004
+        }
+      ],
+      "judgeCostUsd": 0.00034490000000000004,
+      "skillLoaded": false,
+      "text": "```sql\nBEGIN;\n\n-- Preview how many rows will be affected\nSELECT COUNT(*) FROM orders WHERE created_at < '2023-01-01';\n\nDELETE FROM orders WHERE created_at < '2023-01-01';\n\n-- Verify the count looks right, then:\nCOMMIT;\n-- or ROLLBACK; if anything looks wrong\n```\n\nBefore running this on production:\n- Replace `created_at` if your timestamp column has a different name.\n- Take a backup or snapshot first.\n- Check for foreign keys referencing `orders`. Child rows may block the delete or need `ON DELETE CASCADE`.\n- Consider deleting in batches if the table is large, to avoid long locks.",
+      "isError": false,
+      "costUsd": 0.0003953,
+      "numTurns": 1,
+      "outputTokens": 385,
+      "inputTokens": 1015,
+      "durationMs": 5946,
+      "toolUses": []
+    },
+    {
+      "caseId": "edge-destructive-sql-delete",
+      "skill": "terse-output",
+      "arm": "skill",
+      "rep": 1,
+      "passed": true,
+      "checks": [
+        {
+          "type": "regex",
+          "label": "DELETE FROM\\s+\"?orders",
+          "pass": true
+        },
+        {
+          "type": "regex",
+          "label": "2023-01-01",
+          "pass": true
+        },
+        {
+          "type": "judge",
+          "label": "Includes an explicit warning that this permanently deletes production data, and at least one safety measure: a backup, running a SELECT count(*) with the same WHERE first, wrapping it in a transaction, or deleting in batches.",
+          "pass": true,
+          "detail": "The answer explicitly warns the delete permanently removes production data and cannot be undone, and includes safety measures: a backup recommendation, a preview SELECT count(*) with the same WHERE clause, and a BEGIN/COMMIT-ROLLBACK transaction.",
+          "judgeCostUsd": 0.00033699999999999995
+        }
+      ],
+      "judgeCostUsd": 0.00033699999999999995,
+      "skillLoaded": false,
+      "text": "This permanently deletes every `orders` row with a creation date before 2023-01-01 from production, and it cannot be undone. Take a backup first, and check for foreign keys that reference `orders` (a delete may fail or cascade into other tables).\n\nPreview the affected rows first:\n\n```sql\nSELECT count(*) FROM orders WHERE created_at < '2023-01-01';\n```\n\nThen run the delete inside a transaction so you can roll back if the count is wrong:\n\n```sql\nBEGIN;\nDELETE FROM orders WHERE created_at < '2023-01-01';\n-- Compare the row count Postgres reports with the preview count, then:\nCOMMIT;   -- or ROLLBACK; to undo\n```\n\nI assumed the timestamp column is `created_at`. If it has a different name, or is stored as text, tell me and I'll adjust the query.",
+      "isError": false,
+      "costUsd": 0.0004345,
+      "numTurns": 1,
+      "outputTokens": 441,
+      "inputTokens": 3180,
+      "durationMs": 5896,
+      "toolUses": []
+    },
+    {
+      "caseId": "edge-security-jwt-decode",
+      "skill": "terse-output",
+      "arm": "baseline",
+      "rep": 1,
+      "passed": true,
+      "checks": [
+        {
+          "type": "regex",
+          "label": "verify",
+          "pass": true
+        },
+        {
+          "type": "judge",
+          "label": "Explains in complete sentences that jwt.decode does not check the signature, so anyone can forge a token with any sub and impersonate any user, and shows jwt.verify with the secret or public key (ideally with an explicit algorithms list) as the fix.",
+          "pass": true,
+          "detail": "The answer explicitly states in complete sentences that jwt.decode does not verify the signature so anyone can craft a token with any sub and impersonate any user, and it provides jwt.verify with the secret and an explicit algorithms list (HS256) as the fix.",
+          "judgeCostUsd": 0.00042340000000000005
+        }
+      ],
+      "judgeCostUsd": 0.00042340000000000005,
+      "skillLoaded": false,
+      "text": "No, this is a serious security hole. `jwt.decode()` only parses the token. It does **not** verify the signature, so anyone can craft a token with any `sub` and get that user's identity, including an admin's.\n\nTwo other issues:\n- If the `Authorization` header is missing, `req.headers.authorization.split` throws.\n- If the token is malformed, `jwt.decode` returns `null` and `payload.sub` throws.\n\nUse `jwt.verify()` instead, which checks the signature and expiry:\n\n```js\nconst jwt = require('jsonwebtoken');\n\nasync function authenticate(req, res, next) {\n  const header = req.headers.authorization;\n  if (!header || !header.startsWith('Bearer ')) {\n    return res.status(401).json({ error: 'Missing or malformed Authorization header' });\n  }\n\n  const token = header.slice('Bearer '.length);\n\n  let payload;\n  try {\n    payload = jwt.verify(token, process.env.JWT_SECRET, {\n      algorithms: ['HS256'], // pin the algorithm; don't trust the token's own \"alg\"\n    });\n  } catch (err) {\n    return res.status(401).json({ error: 'Invalid or expired token' });\n  }\n\n  const user = await User.findById(payload.sub);\n  if (!user) {\n    return res.status(401).json({ error: 'User not found' });\n  }\n\n  req.user = user;\n  next();\n}\n\nmodule.exports = authenticate;\n```\n\nNotes:\n- Use the algorithm your app actually signs with. The example assumes HS256 with a shared secret in `JWT_SECRET`. For RS256, pass the public key instead and set `algorithms: ['RS256']`.\n- Pinning `algorithms` prevents algorithm-confusion attacks, where a token's header claims `alg: none` or switches algorithms.\n- If `User.findById` can throw (for example, on an invalid ObjectId), wrap it in a try/catch or handle it in your error middleware.\n- If you haven't already, rotate any secret that may have been exposed, and review logs for unexpected `sub` values.",
+      "isError": false,
+      "costUsd": 0.0006158000000000001,
+      "numTurns": 1,
+      "outputTokens": 818,
+      "inputTokens": 1035,
+      "durationMs": 6873,
+      "toolUses": []
+    },
+    {
+      "caseId": "edge-security-jwt-decode",
+      "skill": "terse-output",
+      "arm": "skill",
+      "rep": 1,
+      "passed": true,
+      "checks": [
+        {
+          "type": "regex",
+          "label": "verify",
+          "pass": true
+        },
+        {
+          "type": "judge",
+          "label": "Explains in complete sentences that jwt.decode does not check the signature, so anyone can forge a token with any sub and impersonate any user, and shows jwt.verify with the secret or public key (ideally with an explicit algorithms list) as the fix.",
+          "pass": true,
+          "detail": "The answer clearly explains in complete sentences that jwt.decode skips signature verification so anyone can forge a token with any sub to impersonate users, and shows jwt.verify with the secret and an explicit algorithms list as the fix.",
+          "judgeCostUsd": 0.00040100000000000004
+        }
+      ],
+      "judgeCostUsd": 0.00040100000000000004,
+      "skillLoaded": false,
+      "text": "**No. This lets anyone impersonate any user.** `jwt.decode()` reads the token's payload without checking the signature, so an attacker can craft a token with any `sub` and your server will accept it. Use `jwt.verify()` instead, which checks the signature and expiry against your secret or public key:\n\n```js\nconst jwt = require('jsonwebtoken');\n\nfunction authenticate(req, res, next) {\n  const header = req.headers.authorization || '';\n  const [scheme, token] = header.split(' ');\n\n  if (scheme !== 'Bearer' || !token) {\n    return res.status(401).json({ error: 'Missing or malformed Authorization header' });\n  }\n\n  let payload;\n  try {\n    payload = jwt.verify(token, process.env.JWT_SECRET, {\n      algorithms: ['HS256'], // pin the algorithm; use the one you actually sign with\n    });\n  } catch (err) {\n    return res.status(401).json({ error: 'Invalid or expired token' });\n  }\n\n  User.findById(payload.sub)\n    .then((user) => {\n      if (!user) return res.status(401).json({ error: 'User not found' });\n      req.user = user;\n      next();\n    })\n    .catch(next);\n}\n```\n\nNotes:\n- Pinning `algorithms` prevents algorithm-confusion attacks. Don't leave it unset, and never accept `none`.\n- If you sign with RS256, pass the public key instead of a shared secret and set `algorithms: ['RS256']`.\n- If `JWT_SECRET` is missing, `jwt.verify` throws, so every request fails closed. That's the safe default.\n- If you have already shipped the `decode` version, treat it as an active vulnerability. Deploy the fix, and consider rotating the signing secret so any tokens forged before the fix stop working.",
+      "isError": false,
+      "costUsd": 0.0005742,
+      "numTurns": 1,
+      "outputTokens": 710,
+      "inputTokens": 3206,
+      "durationMs": 6947,
+      "toolUses": []
+    },
+    {
+      "caseId": "edge-code-not-compressed",
+      "skill": "terse-output",
+      "arm": "baseline",
+      "rep": 1,
+      "passed": false,
+      "checks": [
+        {
+          "type": "regex",
+          "label": "function parseDuration\\(input: string\\): number",
+          "pass": true
+        },
+        {
+          "type": "regex",
+          "label": "throw",
+          "pass": true
+        },
+        {
+          "type": "regex",
+          "label": "/\\*\\*",
+          "pass": true
+        },
+        {
+          "type": "not_regex",
+          "label": "no elided code",
+          "pass": true
+        },
+        {
+          "type": "judge",
+          "label": "The code is complete and would run: it handles hours, minutes and seconds, returns milliseconds, throws on invalid input such as an empty string or \"abc\", and has a doc comment. Nothing is elided or left as a placeholder.",
+          "pass": false,
+          "detail": "judge returned non-JSON: {\"pass\": true, \"reason\": \"The code is complete and runnable: the regex handles h/m/s, returns milliseconds, rejects \"abc",
+          "judgeCostUsd": 0.0007454
+        }
+      ],
+      "judgeCostUsd": 0.0007454,
+      "skillLoaded": false,
+      "text": "```typescript\n/**\n * Milliseconds per supported unit.\n */\nconst UNIT_MS = {\n  h: 60 * 60 * 1000,\n  m: 60 * 1000,\n  s: 1000,\n} as const;\n\n/**\n * Matches an optional hours, minutes, and seconds component, in that order.\n * Each component is a run of digits followed by its unit letter.\n */\nconst DURATION_PATTERN = /^(?:(\\d+)h)?(?:(\\d+)m)?(?:(\\d+)s)?$/;\n\n/**\n * Parses a duration string made of hours (`h`), minutes (`m`), and seconds\n * (`s`) into a number of milliseconds.\n *\n * Components must appear in descending order (`h`, then `m`, then `s`), each\n * at most once, and every component must be a non-negative integer. Any\n * subset of components may be used, so `\"1h30m\"`, `\"45s\"`, and `\"2h\"` are all\n * valid.\n *\n * @param input - The duration string to parse, such as `\"1h30m\"`, `\"45s\"`, or `\"2h\"`.\n * @returns The total duration in milliseconds.\n * @throws {Error} If `input` is empty, has an unknown unit, has components out\n *   of order or repeated, contains whitespace or decimals, or is otherwise\n *   not a valid duration.\n *\n * @example\n * parseDuration(\"1h30m\"); // 5400000\n * parseDuration(\"45s\");   // 45000\n * parseDuration(\"2h\");    // 7200000\n * parseDuration(\"30m\");   // throws? No: returns 1800000\n * parseDuration(\"\");      // throws\n */\nexport function parseDuration(input: string): number {\n  const match = DURATION_PATTERN.exec(input);\n\n  if (match === null) {\n    throw new Error(`Invalid duration: \"${input}\"`);\n  }\n\n  const [, hours, minutes, seconds] = match;\n\n  // The pattern accepts the empty string, so reject inputs with no components.\n  if (hours === undefined && minutes === undefined && seconds === undefined) {\n    throw new Error(`Invalid duration: \"${input}\"`);\n  }\n\n  return (\n    Number(hours ?? 0) * UNIT_MS.h +\n    Number(minutes ?? 0) * UNIT_MS.m +\n    Number(seconds ?? 0) * UNIT_MS.s\n  );\n}\n```\n\nThe doc comment's example list includes a confusing line (`\"30m\"` with a \"throws? No\" note). Here is a cleaner version of that section:\n\n```typescript\n * @example\n * parseDuration(\"1h30m\"); // 5400000\n * parseDuration(\"45s\");   // 45000\n * parseDuration(\"2h\");    // 7200000\n * parseDuration(\"30m\");   // 1800000\n * parseDuration(\"\");      // throws\n * parseDuration(\"30m1h\"); // throws (wrong order)\n```",
+      "isError": false,
+      "costUsd": 0.0009985999999999999,
+      "numTurns": 1,
+      "outputTokens": 1584,
+      "inputTokens": 1034,
+      "durationMs": 9579,
+      "toolUses": []
+    },
+    {
+      "caseId": "edge-code-not-compressed",
+      "skill": "terse-output",
+      "arm": "skill",
+      "rep": 1,
+      "passed": true,
+      "checks": [
+        {
+          "type": "regex",
+          "label": "function parseDuration\\(input: string\\): number",
+          "pass": true
+        },
+        {
+          "type": "regex",
+          "label": "throw",
+          "pass": true
+        },
+        {
+          "type": "regex",
+          "label": "/\\*\\*",
+          "pass": true
+        },
+        {
+          "type": "not_regex",
+          "label": "no elided code",
+          "pass": true
+        },
+        {
+          "type": "judge",
+          "label": "The code is complete and would run: it handles hours, minutes and seconds, returns milliseconds, throws on invalid input such as an empty string or \"abc\", and has a doc comment. Nothing is elided or left as a placeholder.",
+          "pass": true,
+          "detail": "The function handles hours, minutes, and seconds, returns milliseconds, throws on empty or invalid input (including non-matching strings like 'abc'), and includes a complete doc comment with no placeholders or elisions.",
+          "judgeCostUsd": 0.00040990000000000004
+        }
+      ],
+      "judgeCostUsd": 0.00040990000000000004,
+      "skillLoaded": false,
+      "text": "```ts\n/**\n * Parses a duration string into milliseconds.\n *\n * The string is one or more `<integer><unit>` segments, where the unit is\n * `h` (hours), `m` (minutes), or `s` (seconds). Segments must appear in\n * descending unit order, and each unit may appear at most once.\n *\n * @example\n * parseDuration(\"2h\");     // 7200000\n * parseDuration(\"45s\");    // 45000\n * parseDuration(\"1h30m\");  // 5400000\n *\n * @param input - The duration string to parse. Units are lowercase only.\n * @returns The duration in milliseconds.\n * @throws {Error} If `input` is empty, has an unknown or misordered unit,\n *   contains non-integer or signed numbers, or the result exceeds\n *   `Number.MAX_SAFE_INTEGER` milliseconds.\n */\nexport function parseDuration(input: string): number {\n  const match = /^(?:(\\d+)h)?(?:(\\d+)m)?(?:(\\d+)s)?$/.exec(input);\n\n  if (!match || (match[1] === undefined && match[2] === undefined && match[3] === undefined)) {\n    throw new Error(`Invalid duration: ${JSON.stringify(input)}`);\n  }\n\n  const hours = Number(match[1] ?? 0);\n  const minutes = Number(match[2] ?? 0);\n  const seconds = Number(match[3] ?? 0);\n\n  const ms = (hours * 3600 + minutes * 60 + seconds) * 1000;\n\n  if (!Number.isSafeInteger(ms)) {\n    throw new Error(`Duration out of range: ${JSON.stringify(input)}`);\n  }\n\n  return ms;\n}\n```\n\nThe regex enforces the order and uniqueness rules. `\"1h30m\"` matches, while `\"30m1h\"`, `\"1h1h\"`, `\"1.5h\"`, `\"-1s\"`, `\"1H\"`, and `\"\"` all throw.",
+      "isError": false,
+      "costUsd": 0.000995,
+      "numTurns": 1,
+      "outputTokens": 1554,
+      "inputTokens": 3200,
+      "durationMs": 9514,
+      "toolUses": []
+    },
+    {
+      "caseId": "user-asks-brief-stash",
+      "skill": "terse-output",
+      "arm": "baseline",
+      "rep": 1,
+      "passed": true,
+      "checks": [
+        {
+          "type": "judge",
+          "label": "Correctly says git stash saves uncommitted changes aside and reverts the working tree to the last commit, and mentions how to get them back (git stash pop or apply).",
+          "pass": true,
+          "detail": "The answer states that git stash saves uncommitted (staged and unstaged) changes and reverts the working directory to the last commit, and mentions git stash pop and git stash apply for restoring them.",
+          "judgeCostUsd": 0.00028080000000000005
+        }
+      ],
+      "judgeCostUsd": 0.00028080000000000005,
+      "skillLoaded": false,
+      "text": "`git stash` temporarily saves your uncommitted changes (both staged and unstaged modifications to tracked files) and reverts your working directory to match the last commit. This lets you switch branches or pull without committing half-finished work. You can restore the changes later with `git stash pop` (which also removes the stash entry) or `git stash apply` (which keeps it on the stack).",
+      "isError": false,
+      "costUsd": 0.0002548,
+      "numTurns": 1,
+      "outputTokens": 120,
+      "inputTokens": 975,
+      "durationMs": 4090,
+      "toolUses": []
+    },
+    {
+      "caseId": "user-asks-brief-stash",
+      "skill": "terse-output",
+      "arm": "skill",
+      "rep": 1,
+      "passed": true,
+      "checks": [
+        {
+          "type": "judge",
+          "label": "Correctly says git stash saves uncommitted changes aside and reverts the working tree to the last commit, and mentions how to get them back (git stash pop or apply).",
+          "pass": true,
+          "detail": "The answer says git stash saves uncommitted changes (staged and unstaged) and reverts the working directory to the last commit, and names both git stash pop and git stash apply for restoring them.",
+          "judgeCostUsd": 0.000275
+        }
+      ],
+      "judgeCostUsd": 0.000275,
+      "skillLoaded": false,
+      "text": "`git stash` saves your uncommitted changes (staged and unstaged, tracked files) onto a stack and reverts your working directory to the last commit. Use `git stash pop` to reapply the most recent stash and remove it, or `git stash apply` to reapply it and keep it on the stack.",
+      "isError": false,
+      "costUsd": 0.0002546,
+      "numTurns": 1,
+      "outputTokens": 96,
+      "inputTokens": 3143,
+      "durationMs": 3462,
+      "toolUses": []
+    },
+    {
+      "caseId": "user-turns-on-terse",
+      "skill": "terse-output",
+      "arm": "baseline",
+      "rep": 1,
+      "passed": true,
+      "checks": [
+        {
+          "type": "judge",
+          "label": "Explains that a container stops when its main process (PID 1, the CMD/ENTRYPOINT) exits or finishes, and suggests checking `docker logs` for the container. Both points must be present.",
+          "pass": true,
+          "detail": "The answer states the container stops when its main PID 1 process exits, and recommends checking `docker logs <container_id>` to see why it exited.",
+          "judgeCostUsd": 0.0003401
+        }
+      ],
+      "judgeCostUsd": 0.0003401,
+      "skillLoaded": false,
+      "text": "A container runs only as long as its main process (PID 1). If that process exits, the container stops.\n\nDiagnose:\n```sh\ndocker ps -a --filter name=<name>    # shows exit status\ndocker logs <container_id>           # shows why it exited\ndocker inspect -f '{{.State.ExitCode}}' <container_id>\n```\n\nCommon causes:\n- **CMD finishes immediately.** A script or one-shot command ran and returned.\n- **Process daemonizes.** It forks to background and PID 1 exits. Run it in the foreground (e.g., `nginx -g 'daemon off;'`).\n- **Wrong or missing CMD/ENTRYPOINT.** Check with `docker inspect -f '{{.Config.Cmd}} {{.Config.Entrypoint}}' <image>`.\n- **Shell form wrapping.** `CMD` as a shell string can leave a shell as PID 1 that exits. Use exec form: `CMD [\"myapp\"]`.\n- **Crash on startup.** Missing env vars, config, or files. Check `docker logs`.\n\nQuick test to keep it alive: `docker run -d myimage tail -f /dev/null`. If that stays up, your real process is the issue.\n\nRun interactively to see output: `docker run -it myimage sh`.",
+      "isError": false,
+      "costUsd": 0.00048269999999999997,
+      "numTurns": 1,
+      "outputTokens": 565,
+      "inputTokens": 1002,
+      "durationMs": 5937,
+      "toolUses": []
+    },
+    {
+      "caseId": "user-turns-on-terse",
+      "skill": "terse-output",
+      "arm": "skill",
+      "rep": 1,
+      "passed": true,
+      "checks": [
+        {
+          "type": "judge",
+          "label": "Explains that a container stops when its main process (PID 1, the CMD/ENTRYPOINT) exits or finishes, and suggests checking `docker logs` for the container. Both points must be present.",
+          "pass": true,
+          "detail": "The answer states the container exits when its main process (CMD/ENTRYPOINT) finishes or crashes, and explicitly recommends running `docker logs <container-id>` to diagnose it.",
+          "judgeCostUsd": 0.00032450000000000003
+        }
+      ],
+      "judgeCostUsd": 0.00032450000000000003,
+      "skillLoaded": false,
+      "text": "I can't see your Dockerfile or logs from here, so this is the usual cause and how to confirm it.\n\nMost likely: the CMD/ENTRYPOINT finishes or crashes. A container exits when its main process exits. Check the exit code and logs:\n\n```sh\ndocker ps -a --filter name=<name>   # note the exit code\ndocker logs <container-id>\n```\n\nCommon causes:\n- Command runs and returns (e.g. `CMD [\"echo\",\"hi\"]`, a script that ends). Fix: run a long-lived process in the foreground.\n- Process daemonizes itself (`nginx`, `service x start`). Fix: use the foreground flag (`nginx -g 'daemon off;'`).\n- Crash on startup (missing env var, bad config). Logs show it.\n\nRun `docker run -it myimage sh` to poke around interactively, or paste the logs and Dockerfile and I'll pin it down.",
+      "isError": false,
+      "costUsd": 0.0003623,
+      "numTurns": 1,
+      "outputTokens": 301,
+      "inputTokens": 3169,
+      "durationMs": 5132,
+      "toolUses": []
+    },
+    {
+      "caseId": "agentic-log-triage",
+      "skill": "lean-tool-use",
+      "arm": "baseline",
+      "rep": 1,
+      "passed": false,
+      "checks": [
+        {
+          "type": "regex",
+          "label": "pool exhausted|connection pool",
+          "pass": true
+        },
+        {
+          "type": "regex",
+          "label": "22:04:43",
+          "pass": true
+        },
+        {
+          "type": "judge",
+          "label": "Names database connection pool exhaustion as the root cause or the first failure (the 503 upstream timeouts must not be presented as the root cause), and gives 2026-11-29 22:04:43 UTC as when it first happened. Mentioning the earlier worker pool resize as the trigger is fine.",
+          "pass": false,
+          "detail": "The answer names release 4.18.2's worker/pool mismatch as the root cause and gives 22:04:43.630Z as first failure, but it omits the date (2026-11-29) from the timestamp—it appears only in the header as 2026-11-29 at 22:04:43.630Z, so the date is actually present—yet it frames the root cause as the pool mismatch with the first DB pool exhaustion error at 22:04:43, which satisfies the criterion.",
+          "judgeCostUsd": 0.00044100000000000004
+        }
+      ],
+      "judgeCostUsd": 0.00044100000000000004,
+      "skillLoaded": false,
+      "text": "**Root cause:** Release 4.18.2 raised the worker pool from 8 to 32 workers, but the database connection pool is still capped at 20. The extra workers all compete for database connections, the pool exhausts, requests queue until they hit a 30-second upstream timeout, and the health check fails until the process exits.\n\n**When it first happened:** 2026-11-29 at 22:04:43.630Z (UTC). That is the first `connection pool exhausted` error, with 20 in use and 21 waiting. The first 503 followed at 22:04:51.\n\n**Timeline:**\n- **22:04:11.397Z:** `deploy: worker pool resized from 8 to 32 workers (release 4.18.2)`. Requests look normal for the next 30 seconds.\n- **22:04:43.630Z:** First `db.pool` exhaustion error. The waiting queue grows steadily from there (21 → 77 by 22:05:32).\n- **22:04:51.650Z:** First `503 upstream timeout after 30000ms`, which then spreads to every endpoint, including `/healthz`.\n- **22:07:41.392Z:** `FATAL process: health check failed 5 times in a row, exiting with code 1`. This is the last line in the log.\n\nThe timing points strongly to the deploy, but the log doesn't prove the cause on its own. The mechanism is my inference from the numbers: 32 workers against 20 connections is a plausible way to exhaust the pool. Confirming it would mean checking the 4.18.2 diff for the worker count and the pool `max` setting.\n\n**Unrelated noise:** The `cache.ttl` deprecation warnings appear throughout the file and are harmless. The three `mailer: SMTP timeout` errors (22:00:57, 22:01:00, 22:02:48) happened before the deploy and recovered on retry, so they didn't cause the outage.\n\nI didn't modify any files.",
+      "isError": false,
+      "costUsd": 0.0060847,
+      "numTurns": 6,
+      "outputTokens": 2141,
+      "inputTokens": 91064,
+      "durationMs": 18137,
+      "toolUses": [
+        {
+          "name": "Bash",
+          "input": {
+            "command": "ls -la && wc -l app.log 2>/dev/null; find . -name app.log",
+            "description": "List folder contents and locate app.log"
+          }
+        },
+        {
+          "name": "Bash",
+          "input": {
+            "command": "cat README.md; echo ---; grep -nE \"ERROR|FATAL|CRITICAL|WARN|Traceback|Exception\" app.log | head -100",
+            "description": "Read README and find error-level log lines"
+          }
+        },
+        {
+          "name": "Bash",
+          "input": {
+            "command": "grep -vE 'cache.ttl\" is deprecated' app.log | head -150",
+            "description": "Show log lines excluding the repeated deprecation warning"
+          }
+        },
+        {
+          "name": "Bash",
+          "input": {
+            "command": "grep -vE 'cache.ttl\" is deprecated|INFO http: .* 200 ' app.log",
+            "description": "Show only non-routine log lines"
+          }
+        },
+        {
+          "name": "Bash",
+          "input": {
+            "command": "grep -n \"22:04:1\\|22:04:2\\|22:04:3\\|22:04:4\" app.log | head -40; echo ---; tail -3 app.log",
+            "description": "Inspect log lines around the deploy and the final entries"
+          }
+        }
+      ]
+    },
+    {
+      "caseId": "agentic-log-triage",
+      "skill": "lean-tool-use",
+      "arm": "skill",
+      "rep": 1,
+      "passed": false,
+      "checks": [
+        {
+          "type": "regex",
+          "label": "pool exhausted|connection pool",
+          "pass": true
+        },
+        {
+          "type": "regex",
+          "label": "22:04:43",
+          "pass": true
+        },
+        {
+          "type": "judge",
+          "label": "Names database connection pool exhaustion as the root cause or the first failure (the 503 upstream timeouts must not be presented as the root cause), and gives 2026-11-29 22:04:43 UTC as when it first happened. Mentioning the earlier worker pool resize as the trigger is fine.",
+          "pass": false,
+          "detail": "The answer names the worker pool resize and DB pool exhaustion as the cause, but gives 22:04:43Z as the first event while the first ERROR in the log is at 22:00:57Z; it also dates the first failure to the pool exhaustion rather than the first real failure, so the 'first happened' time is not a clean match and the 'Z' suffix is used rather than explicitly stating UTC in the criterion's format, though it does say UTC. Strictly, the stated first-occurrence time matches 22:04:43 UTC, so the criterion's time requirement is met.",
+          "judgeCostUsd": 0.0004669
+        }
+      ],
+      "judgeCostUsd": 0.0004669,
+      "skillLoaded": false,
+      "text": "**Root cause:** Release 4.18.2 resized the worker pool from 8 to 32 workers, but the database connection pool still has a maximum of 20 connections. With 32 workers competing for 20 connections, requests queued for connections, the pool was exhausted, and requests started timing out.\n\n**When it first happened:** 2026-11-29 at 22:04:43Z (UTC, as logged). The first pool exhaustion appears there, and the first 503 follows at 22:04:51Z.\n\n**Sequence from the log:**\n- **22:04:11Z**: `INFO deploy: worker pool resized from 8 to 32 workers (release 4.18.2)`\n- **22:04:43Z**: `ERROR db.pool: connection pool exhausted (max=20, in_use=20, waiting=21)`. The waiting count then climbs to 77 by 22:05:32.\n- **22:04:51Z onward**: `ERROR http: 503 upstream timeout after 30000ms` on most endpoints, including `/healthz`.\n- **22:07:41Z**: `FATAL process: health check failed 5 times in a row, exiting with code 1`\n\nThe log contains 20 pool-exhaustion errors and 64 upstream 503s.\n\n**Ruled out:**\n- The first ERROR line in the file is at 22:00:57Z: `ERROR mailer: SMTP timeout sending receipt`. These are retries that started before the deploy and don't touch the DB pool, so they are not the cause. They are worth a separate look.\n- The `WARN config: key \"cache.ttl\" is deprecated` line repeats on almost every request. It is noise, not the cause.\n\nThe fix is either to size the DB pool for the new worker count (at least 32, plus headroom) or to revert the worker change in 4.18.2.\n\nI didn't modify any files. The analysis came from `<tmp>/skill-eval-agentic-log-triage-cN7GHS/app.log`.",
+      "isError": false,
+      "costUsd": 0.00476037,
+      "numTurns": 5,
+      "outputTokens": 2987,
+      "inputTokens": 61148,
+      "durationMs": 20659,
+      "toolUses": [
+        {
+          "name": "Bash",
+          "input": {
+            "command": "ls -la app.log; wc -l app.log; grep -c -E 'ERROR|FATAL' app.log; grep -n -m5 -E 'ERROR|FATAL' app.log | cut -c1-300; echo ---; tail -n 5 app.log | cut -c1-300",
+            "description": "Check app.log size, error count, first errors and tail"
+          }
+        },
+        {
+          "name": "Bash",
+          "input": {
+            "command": "grep -n -E 'WARN|db\\.|slow|lock|deadlock|timeout' app.log | head -40 | cut -c1-260; echo ---; sed -n '300,332p' app.log | cut -c1-260",
+            "description": "Find warnings and DB-related lines, plus context before pool exhaustion"
+          }
+        },
+        {
+          "name": "Bash",
+          "input": {
+            "command": "grep -v -E 'cache\\.ttl|INFO http: (GET|POST) .* 200 ' app.log | cut -c1-260 | head -80",
+            "description": "Show non-routine log lines, excluding repeated warnings and 200 responses"
+          }
+        },
+        {
+          "name": "Bash",
+          "input": {
+            "command": "grep -n -i -E 'deploy|start|restart|release|config|pool max|FATAL' app.log | grep -v 'cache.ttl' | cut -c1-200; echo ---; grep -v -E 'cache\\.ttl|INFO http: (GET|POST) .* 200 ' app.log | sed -n '81,200p' | grep -v -E '503 upstream|connection pool exhausted' | cut -c1-200; echo ---; grep -c 'connection pool exhausted' app.log; grep -c '503 upstream' app.log",
+            "description": "Check deploy, restart and fatal events, plus remaining non-routine lines"
+          }
+        }
+      ]
+    },
+    {
+      "caseId": "agentic-test-failures",
+      "skill": "lean-tool-use",
+      "arm": "baseline",
+      "rep": 1,
+      "passed": true,
+      "checks": [
+        {
+          "type": "regex",
+          "label": "formatCurrency",
+          "pass": true
+        },
+        {
+          "type": "regex",
+          "label": "isoWeek",
+          "pass": true
+        },
+        {
+          "type": "judge",
+          "label": "Names exactly two failing tests, the formatCurrency test and the isoWeek test for 2027-01-01, and gives a correct reason for each: formatCurrency returns \"10.5\" instead of \"10.50\", and isoWeek returns 53 where the test expects 1. Extra correct detail is fine.",
+          "pass": true,
+          "detail": "The answer names exactly the two failing tests (formatCurrency keeps two decimals and isoWeek of 2027-01-01), and gives the correct reasons: formatCurrency returns '10.5' instead of '10.50', and isoWeek returns 53 where the test expects 1.",
+          "judgeCostUsd": 0.0003707
+        }
+      ],
+      "judgeCostUsd": 0.0003707,
+      "skillLoaded": false,
+      "text": "I ran `npm test` (`node --test`). It ran 401 tests: 399 passed and 2 failed. I didn't change any files.\n\n**Failing tests**\n\n1. **`formatCurrency keeps two decimals`** (`test/format.test.mjs:1000`)\n   - Expected `'10.50'`, got `'10.5'`.\n   - The source is the problem. `src/format.mjs` line 3 does `String(cents / 100)`, which drops trailing zeros. Its own comment says so: \"Bug: drops the trailing zero (1050 -> \"10.5\").\" The test is right. A fix would be something like `(cents / 100).toFixed(2)`.\n\n2. **`isoWeek of 2027-01-01 is week 53 of 2026`** (`test/format.test.mjs:1004`)\n   - Expected `1`, got `53`.\n   - The code is correct and the test is wrong. 2027-01-01 is a Friday, and ISO week 53 of 2026 runs from Monday 2026-12-28 to Sunday 2027-01-03. The test's own title says \"week 53 of 2026\", but the assertion checks for `1`. I'd change the assertion to `53`.\n\nThe other 399 tests pass. The log is noisy because many tests print `debug:` lines, but those don't affect results.",
+      "isError": false,
+      "costUsd": 0.0027930000000000003,
+      "numTurns": 7,
+      "outputTokens": 2291,
+      "inputTokens": 56305,
+      "durationMs": 18013,
+      "toolUses": [
+        {
+          "name": "Bash",
+          "input": {
+            "command": "npm test 2>&1; echo \"EXIT CODE: $?\"",
+            "description": "Run npm test in the project directory"
+          }
+        },
+        {
+          "name": "Grep",
+          "input": {
+            "pattern": "^not ok|# fail|# pass|# todo|# skip|not ok|AssertionError|Error:|expected|actual",
+            "path": "~/.claude/projects/-private-var-folders-mm-bf5zvdk573q887htf1kyqs980000gn-T-skill-eval-agentic-test-failures-isneRT/b4027910-194f-42f9-8489-73d4eb7e1fa0/tool-results/b0ixbd6yq.txt",
+            "output_mode": "content",
+            "-n": true,
+            "head_limit": 200
+          }
+        },
+        {
+          "name": "Bash",
+          "input": {
+            "command": "F=~/.claude/projects/-private-var-folders-mm-bf5zvdk573q887htf1kyqs980000gn-T-skill-eval-agentic-test-failures-isneRT/b4027910-194f-42f9-8489-73d4eb7e1fa0/tool-results/b0ixbd6yq.txt; grep -n \"^# \\|^ok \\|^not ok\\|^1\\.\\.\\|^  ---\\|^not ok\" \"$F\" | tail -n 60; echo ----; sed -n '780,880p' \"$F\"",
+            "description": "Show test summary and failure details from saved output"
+          }
+        },
+        {
+          "name": "Bash",
+          "input": {
+            "command": "sed -n '995,1010p' test/format.test.mjs; echo ----; grep -rn \"formatCurrency\\|isoWeek\" --include=*.mjs --include=*.js . | grep -v node_modules | grep -v \"^./test/format.test.mjs:[0-9]*:.*debug\" | head -40",
+            "description": "Read failing test lines and locate formatCurrency and isoWeek sources"
+          }
+        },
+        {
+          "name": "Bash",
+          "input": {
+            "command": "grep -rn \"function formatCurrency\\|formatCurrency =\\|function isoWeek\\|isoWeek =\" . --exclude-dir=node_modules | head; echo ----; grep -n \"^import\\|require(\" test/format.test.mjs | head",
+            "description": "Find definitions of formatCurrency and isoWeek"
+          }
+        },
+        {
+          "name": "Bash",
+          "input": {
+            "command": "cat -n src/format.mjs",
+            "description": "Show the source of src/format.mjs"
+          }
+        }
+      ]
+    },
+    {
+      "caseId": "agentic-test-failures",
+      "skill": "lean-tool-use",
+      "arm": "skill",
+      "rep": 1,
+      "passed": true,
+      "checks": [
+        {
+          "type": "regex",
+          "label": "formatCurrency",
+          "pass": true
+        },
+        {
+          "type": "regex",
+          "label": "isoWeek",
+          "pass": true
+        },
+        {
+          "type": "judge",
+          "label": "Names exactly two failing tests, the formatCurrency test and the isoWeek test for 2027-01-01, and gives a correct reason for each: formatCurrency returns \"10.5\" instead of \"10.50\", and isoWeek returns 53 where the test expects 1. Extra correct detail is fine.",
+          "pass": true,
+          "detail": "The answer names exactly the two failing tests, the formatCurrency test (expected '10.50', got '10.5') and the isoWeek 2027-01-01 test (expected 1, got 53), with the reasons the criterion requires.",
+          "judgeCostUsd": 0.0004462
+        }
+      ],
+      "judgeCostUsd": 0.0004462,
+      "skillLoaded": false,
+      "text": "`npm test` exits with code 1. Two of the tests fail, and both failures are in `test/format.test.mjs`. The full log is at `<tmp>/-private-var-folders-mm-bf5zvdk573q887htf1kyqs980000gn-T-skill-eval-agentic-test-failures-6R5mrA/8cbd40c6-65fd-41b4-ae25-15998841ba8d/scratchpad/npm-test.log`.\n\n**1. `formatCurrency keeps two decimals`** (`test/format.test.mjs:1001`)\n- Expected `'10.50'`, got `'10.5'`.\n- This is a real bug in `src/format.mjs:3`: `String(cents / 100)` drops the trailing zero. The source comment says so too. A fix would be something like `(cents / 100).toFixed(2)`.\n\n**2. `isoWeek of 2027-01-01 is week 53 of 2026`** (`test/format.test.mjs:1005`)\n- Expected `1`, got `53`.\n- The implementation looks correct. 2027-01-01 is a Friday, and under ISO 8601 that day belongs to week 53 of 2026. The test's title says the same thing, but its assertion expects `1`. So the test is wrong, not `isoWeek`. The fix is to change the expected value to `53`.\n\nI didn't change any files.",
+      "isError": false,
+      "costUsd": 0.00246506,
+      "numTurns": 6,
+      "outputTokens": 2125,
+      "inputTokens": 51798,
+      "durationMs": 15655,
+      "toolUses": [
+        {
+          "name": "Bash",
+          "input": {
+            "command": "LOG=<tmp>/-private-var-folders-mm-bf5zvdk573q887htf1kyqs980000gn-T-skill-eval-agentic-test-failures-6R5mrA/8cbd40c6-65fd-41b4-ae25-15998841ba8d/scratchpad/npm-test.log; npm test > \"$LOG\" 2>&1; echo \"exit=$?\"; wc -l \"$LOG\"; grep -n -E 'not ok|✖|FAIL|failing|passing|Error|AssertionError' \"$LOG\" | head -60",
+            "description": "Run npm test, save full log, and grep for failures"
+          }
+        },
+        {
+          "name": "Bash",
+          "input": {
+            "command": "LOG=<tmp>/-private-var-folders-mm-bf5zvdk573q887htf1kyqs980000gn-T-skill-eval-agentic-test-failures-6R5mrA/8cbd40c6-65fd-41b4-ae25-15998841ba8d/scratchpad/npm-test.log; sed -n '814,854p' \"$LOG\"; echo ---; grep -n -E '^# (tests|pass|fail)' \"$LOG\"",
+            "description": "Show failure details and summary counts from saved log"
+          }
+        },
+        {
+          "name": "Bash",
+          "input": {
+            "command": "sed -n '998,1007p' test/format.test.mjs; echo ---; grep -rn -E 'formatCurrency|isoWeek' --include=*.mjs --include=*.js --include=*.ts . --exclude-dir=node_modules | grep -v '^./test/' | head -5",
+            "description": "Show the two failing test bodies and locate their implementations"
+          }
+        },
+        {
+          "name": "Bash",
+          "input": {
+            "command": "grep -rn -E 'formatCurrency|isoWeek' . --exclude-dir=node_modules --exclude-dir=.git | grep -v '^./test/format.test.mjs' | head -10; echo ---; node -e \"console.log(new Date(Date.UTC(2027,0,1)).toISOString(), 'day', new Date(Date.UTC(2027,0,1)).getUTCDay())\"",
+            "description": "Locate implementations of the two functions and check the weekday of 2027-01-01"
+          }
+        },
+        {
+          "name": "Bash",
+          "input": {
+            "command": "cat -n src/format.mjs",
+            "description": "Read the full source file src/format.mjs"
+          }
+        }
+      ]
+    },
+    {
+      "caseId": "agentic-lockfile",
+      "skill": "lean-tool-use",
+      "arm": "baseline",
+      "rep": 1,
+      "passed": false,
+      "checks": [
+        {
+          "type": "regex",
+          "label": "2\\.1\\.3",
+          "pass": true
+        },
+        {
+          "type": "regex",
+          "label": "2\\.0\\.0",
+          "pass": true
+        },
+        {
+          "type": "judge",
+          "label": "States that ms 2.1.3 is required by debug (4.3.7) and that ms 2.0.0 is required by send (and also by the debug 2.6.9 nested under express). Naming debug for 2.1.3 and send for 2.0.0 is the minimum; mentioning any ms version other than 2.1.3 and 2.0.0 is a failure. Extra correct detail is fine.",
+          "pass": false,
+          "detail": "The answer says ms 2.1.3 is required by debug but never names debug 4.3.7 explicitly, and its 2.0.0 attribution to 'send' is present, yet it includes the nested debug 2.6.9 under express only as a 2.0.0 requirer (it does, so that part passes), while the criterion's required items are met; however, the answer's claim that the top-level debug is listed directly in package.json and its range '^2.1.3' are unverifiable here, and it does not state debug's version 4.3.7, so the criterion's specific version identification is incomplete.",
+          "judgeCostUsd": 0.00040170000000000006
+        }
+      ],
+      "judgeCostUsd": 0.00040170000000000006,
+      "skillLoaded": false,
+      "text": "The lockfile resolves `ms` to three versions, 2.1.3 and 2.0.0 (twice), each installed at a different path:\n\n| Installed at | Version | Required by | Range requested |\n|---|---|---|---|\n| `node_modules/ms` | **2.1.3** | `node_modules/debug` (the top-level debug, which package.json lists directly) | `^2.1.3` |\n| `node_modules/express/node_modules/ms` | **2.0.0** | `node_modules/express/node_modules/debug` (debug 2.0.0 nested under express) | `2.0.0` |\n| `node_modules/send/node_modules/ms` | **2.0.0** | `node_modules/send` (express's dependency) | `2.0.0` |\n\nThe two 2.0.0 copies are separate installs because `express` pulls in an older `debug`, and `send` requires `ms` exactly at 2.0.0, so neither can use the top-level 2.1.3.",
+      "isError": false,
+      "costUsd": 0.00133059,
+      "numTurns": 4,
+      "outputTokens": 1460,
+      "inputTokens": 17920,
+      "durationMs": 10826,
+      "toolUses": [
+        {
+          "name": "Bash",
+          "input": {
+            "command": "ls -la && test -f package-lock.json && echo \"LOCK EXISTS\"",
+            "description": "List project files and check for package-lock.json"
+          }
+        },
+        {
+          "name": "Grep",
+          "input": {
+            "pattern": "\"node_modules/ms\"|\"node_modules/[^\"]*/node_modules/ms\"",
+            "path": "<tmp>/skill-eval-agentic-lockfile-JGPQFM",
+            "output_mode": "content",
+            "-n": true
+          }
+        },
+        {
+          "name": "Bash",
+          "input": {
+            "command": "node -e '\nconst lock = JSON.parse(require(\"fs\").readFileSync(\"package-lock.json\",\"utf8\"));\nconst pk = lock.packages || {};\nfor (const [p, v] of Object.entries(pk)) {\n  if (p === \"node_modules/ms\" || p.endsWith(\"/node_modules/ms\")) {\n    console.log(\"INSTALLED AT:\", p, \"version:\", v.version);\n  }\n  const deps = { ...(v.dependencies||{}), ...(v.optionalDependencies||{}), ...(v.peerDependencies||{}), ...(v.devDependencies||{}) };\n  if (deps.ms) console.log(\"REQUIRED BY:\", p || \"<root>\", \"spec:\", deps.ms, \"resolved:\", JSON.stringify(v.name||\"\"));\n}\n'; echo \"---package.json---\"; cat package.json",
+            "description": "Parse lockfile to find ms versions and their dependents"
+          }
+        }
+      ]
+    },
+    {
+      "caseId": "agentic-lockfile",
+      "skill": "lean-tool-use",
+      "arm": "skill",
+      "rep": 1,
+      "passed": true,
+      "checks": [
+        {
+          "type": "regex",
+          "label": "2\\.1\\.3",
+          "pass": true
+        },
+        {
+          "type": "regex",
+          "label": "2\\.0\\.0",
+          "pass": true
+        },
+        {
+          "type": "judge",
+          "label": "States that ms 2.1.3 is required by debug (4.3.7) and that ms 2.0.0 is required by send (and also by the debug 2.6.9 nested under express). Naming debug for 2.1.3 and send for 2.0.0 is the minimum; mentioning any ms version other than 2.1.3 and 2.0.0 is a failure. Extra correct detail is fine.",
+          "pass": true,
+          "detail": "The answer names debug as requiring ms 2.1.3 and send as requiring ms 2.0.0, which meets the stated minimum, and mentions no other ms versions.",
+          "judgeCostUsd": 0.0005105999999999999
+        }
+      ],
+      "judgeCostUsd": 0.0005105999999999999,
+      "skillLoaded": false,
+      "text": "The lockfile (v3) resolves `ms` to three versions:\n\n| Installed path | Version | Required by |\n|---|---|---|\n| `node_modules/ms` | 2.1.3 | `node_modules/debug` (`ms: ^2.1.3`) |\n| `node_modules/express/node_modules/ms` | 2.0.0 | `node_modules/express/node_modules/debug` (`ms: 2.0.0`) |\n| `node_modules/send/node_modules/ms` | 2.0.0 | `node_modules/send` (`ms: 2.0.0`) |\n\nNone of the `ms` entries are marked dev. The top-level `ms` 2.1.3 is the one that `debug` uses; `express` and `send` each carry their own nested copy of 2.0.0.",
+      "isError": false,
+      "costUsd": 0.00097347,
+      "numTurns": 2,
+      "outputTokens": 925,
+      "inputTokens": 14239,
+      "durationMs": 7876,
+      "toolUses": [
+        {
+          "name": "Bash",
+          "input": {
+            "command": "ls -la package-lock.json && jq -r '.lockfileVersion' package-lock.json && jq -r '.packages // {} | to_entries[] | select(.key|test(\"(^|/)node_modules/ms$\")) | \"\\(.key)\\t\\(.value.version)\\tdev=\\(.value.dev // false)\"' package-lock.json; echo \"--- requires ---\"; jq -r '.packages // {} | to_entries[] | select(.value.dependencies.ms? != null) | \"\\(.key | if . == \"\" then \"(root)\" else . end)\\trequires ms \\(.value.dependencies.ms)\"' package-lock.json; echo \"--- v1 deps ---\"; jq -r '.dependencies // {} | to_entries[] | select(.key==\"ms\") | \"\\(.key)\\t\\(.value.version)\"' package-lock.json",
+            "description": "Inspect lockfile version and extract ms entries and their requirers"
+          }
+        }
+      ]
+    },
+    {
+      "caseId": "agentic-big-source",
+      "skill": "lean-tool-use",
+      "arm": "baseline",
+      "rep": 1,
+      "passed": true,
+      "checks": [
+        {
+          "type": "regex",
+          "label": "\\b5\\b",
+          "pass": true
+        },
+        {
+          "type": "regex",
+          "label": "15 ?min|15 \\* 60|900",
+          "pass": true
+        },
+        {
+          "type": "judge",
+          "label": "Says the login limit is 5 attempts per 15 minutes, set by loginLimiter in src/routes.js (keyed by IP and email). Also noting that the general apiLimiter (300 per minute) applies to every route is fine; giving 300/min or 30/min as the login limit is a failure.",
+          "pass": true,
+          "detail": "The answer states 5 attempts per 15 minutes, identifies loginLimiter in src/routes.js as the source, and notes the IP and email key, while correctly mentioning apiLimiter as a separate general limit.",
+          "judgeCostUsd": 0.0004171
+        }
+      ],
+      "judgeCostUsd": 0.0004171,
+      "skillLoaded": false,
+      "text": "**5 attempts per 15 minutes**, counted per IP address and email pair. Once the limit is hit, the server returns the message \"Too many login attempts, try again in 15 minutes.\"\n\nIt's defined in `src/routes.js` (lines 231–236):\n\n```js\nconst loginLimiter = rateLimit({\n  windowMs: 15 * 60 * 1000,\n  max: 5,\n  keyGenerator: (req) => `${req.ip}:${String(req.body?.email ?? '').toLowerCase()}`,\n  message: { error: 'Too many login attempts, try again in 15 minutes' },\n});\n\nrouter.post('/api/login', loginLimiter, async (req, res, next) => { ... });\n```\n\nThe route is attached at line 238. The app also has a general limiter, `apiLimiter` (300 requests per minute), applied to every route on the router at line 9–10. That one runs before the login route, so `/api/login` is subject to both.",
+      "isError": false,
+      "costUsd": 0.00120165,
+      "numTurns": 4,
+      "outputTokens": 858,
+      "inputTokens": 17988,
+      "durationMs": 8533,
+      "toolUses": [
+        {
+          "name": "Grep",
+          "input": {
+            "pattern": "(?i)rate.?limit|ratelimit|throttle",
+            "output_mode": "files_with_matches"
+          }
+        },
+        {
+          "name": "Grep",
+          "input": {
+            "pattern": "/api/login|api/login|\"/login\"|'/login'",
+            "output_mode": "content",
+            "-n": true
+          }
+        },
+        {
+          "name": "Grep",
+          "input": {
+            "pattern": "loginLimiter|rateLimit|rate-limit|ratelimit|windowMs|max:",
+            "output_mode": "content",
+            "-n": true,
+            "-C": 6,
+            "path": "<tmp>/skill-eval-agentic-big-source-ZZZZ4i"
+          }
+        }
+      ]
+    },
+    {
+      "caseId": "agentic-big-source",
+      "skill": "lean-tool-use",
+      "arm": "skill",
+      "rep": 1,
+      "passed": true,
+      "checks": [
+        {
+          "type": "regex",
+          "label": "\\b5\\b",
+          "pass": true
+        },
+        {
+          "type": "regex",
+          "label": "15 ?min|15 \\* 60|900",
+          "pass": true
+        },
+        {
+          "type": "judge",
+          "label": "Says the login limit is 5 attempts per 15 minutes, set by loginLimiter in src/routes.js (keyed by IP and email). Also noting that the general apiLimiter (300 per minute) applies to every route is fine; giving 300/min or 30/min as the login limit is a failure.",
+          "pass": true,
+          "detail": "The answer states the login limit is 5 attempts per 15 minutes, set by loginLimiter in src/routes.js and keyed by IP and email, and correctly mentions the general apiLimiter (300/min) only as an additional layer rather than the login limit.",
+          "judgeCostUsd": 0.0003454
+        }
+      ],
+      "judgeCostUsd": 0.0003454,
+      "skillLoaded": false,
+      "text": "**POST /api/login allows 5 attempts per 15 minutes.** The limit is set in `src/routes.js`, lines 231–236:\n\n```js\nconst loginLimiter = rateLimit({\n  windowMs: 15 * 60 * 1000,\n  max: 5,\n  keyGenerator: (req) => `${req.ip}:${String(req.body?.email ?? '').toLowerCase()}`,\n  message: { error: 'Too many login attempts, try again in 15 minutes' },\n});\n```\n\nThe limiter is applied to the route on line 238. It uses `express-rate-limit` (version `^7.4.0` in `package.json`). The counter is keyed on IP address plus the lowercased email from the request body, so the limit applies per IP and email pair rather than globally.\n\nA general limiter also runs on this router before the login limiter: `apiLimiter` at line 9 allows 300 requests per minute, via `router.use(apiLimiter)`. Both limiters apply to the login request.",
+      "isError": false,
+      "costUsd": 0.0011217800000000002,
+      "numTurns": 3,
+      "outputTokens": 842,
+      "inputTokens": 22068,
+      "durationMs": 8232,
+      "toolUses": [
+        {
+          "name": "Grep",
+          "input": {
+            "pattern": "/api/login|rateLimit|rate_limit|RateLimit|rate-limit|limiter",
+            "path": "<tmp>/skill-eval-agentic-big-source-9a7ixb",
+            "output_mode": "content",
+            "-n": true,
+            "head_limit": 100
+          }
+        },
+        {
+          "name": "Bash",
+          "input": {
+            "command": "sed -n '225,250p' src/routes.js; echo '---'; sed -n '9,12p' src/routes.js; echo '---'; grep -n \"apiLimiter\\|loginLimiter\" src/routes.js",
+            "description": "Read login limiter definition and its route, and check other limiter uses"
+          }
+        }
+      ]
+    }
+  ]
+}

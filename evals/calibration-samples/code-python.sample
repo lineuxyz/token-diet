@@ -1,0 +1,44 @@
+"""Summarize failed orders from a CSV export.
+
+Usage: python3 summarize.py orders.csv [--since 2026-01-01]
+"""
+import argparse
+import csv
+import sys
+from collections import Counter
+from datetime import date
+
+
+def parse_args(argv):
+    parser = argparse.ArgumentParser(description="Summarize failed orders.")
+    parser.add_argument("path")
+    parser.add_argument("--since", type=date.fromisoformat, default=None)
+    return parser.parse_args(argv)
+
+
+def load(path, since):
+    with open(path, newline="", encoding="utf-8") as handle:
+        for row in csv.DictReader(handle):
+            created = date.fromisoformat(row["created_at"][:10])
+            if since and created < since:
+                continue
+            yield row
+
+
+def main(argv=None):
+    args = parse_args(argv or sys.argv[1:])
+    reasons = Counter()
+    total_cents = 0
+    for row in load(args.path, args.since):
+        if row["status"] != "failed":
+            continue
+        reasons[row.get("failure_reason") or "unknown"] += 1
+        total_cents += int(row["total_cents"])
+    for reason, count in reasons.most_common(10):
+        print(f"{count:6d}  {reason}")
+    print(f"failed value: {total_cents / 100:.2f}")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

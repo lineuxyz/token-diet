@@ -1,0 +1,7 @@
+{
+  "enabledPlugins": {
+    "bigkit@demo-market": true,
+    "ghost-plugin@demo-market": true,
+    "old-plugin@demo-market": false
+  }
+}

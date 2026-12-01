@@ -1,0 +1,7 @@
+{
+  "mcpServers": {
+    "postgres": { "command": "npx", "args": ["-y", "example-postgres-mcp"] },
+    "sentry": { "command": "npx", "args": ["-y", "example-sentry-mcp"] },
+    "github": { "command": "npx", "args": ["-y", "example-github-mcp"] }
+  }
+}

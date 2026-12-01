@@ -1,0 +1,295 @@
+{
+  "date": "2026-12-01T17:50:54.577Z",
+  "claudeVersion": "2.1.330 (Claude Code)",
+  "costUsd": 0.3227,
+  "rows": [
+    {
+      "model": "haiku",
+      "file": "evals/calibration-samples/code-javascript.sample",
+      "chars": 16859,
+      "nonAsciiChars": 0,
+      "tokens": 7628,
+      "charsPerToken": 2.21
+    },
+    {
+      "model": "haiku",
+      "file": "evals/calibration-samples/code-python.sample",
+      "chars": 1258,
+      "nonAsciiChars": 0,
+      "tokens": 463,
+      "charsPerToken": 2.717
+    },
+    {
+      "model": "haiku",
+      "file": "evals/calibration-samples/code-shell.sample",
+      "chars": 5880,
+      "nonAsciiChars": 0,
+      "tokens": 3079,
+      "charsPerToken": 1.91
+    },
+    {
+      "model": "haiku",
+      "file": "evals/calibration-samples/config-yaml.sample",
+      "chars": 1593,
+      "nonAsciiChars": 0,
+      "tokens": 680,
+      "charsPerToken": 2.343
+    },
+    {
+      "model": "haiku",
+      "file": "evals/calibration-samples/en-project-rules.md",
+      "chars": 1175,
+      "nonAsciiChars": 0,
+      "tokens": 440,
+      "charsPerToken": 2.67
+    },
+    {
+      "model": "haiku",
+      "file": "evals/calibration-samples/es-reglas-proyecto.md",
+      "chars": 1167,
+      "nonAsciiChars": 10,
+      "tokens": 474,
+      "charsPerToken": 2.462
+    },
+    {
+      "model": "haiku",
+      "file": "evals/calibration-samples/memory-index.sample",
+      "chars": 21961,
+      "nonAsciiChars": 0,
+      "tokens": 7910,
+      "charsPerToken": 2.776
+    },
+    {
+      "model": "haiku",
+      "file": "evals/calibration-samples/package-lock-excerpt.json",
+      "chars": 7187,
+      "nonAsciiChars": 0,
+      "tokens": 4098,
+      "charsPerToken": 1.754
+    },
+    {
+      "model": "haiku",
+      "file": "evals/calibration-samples/pt-regras-projeto.md",
+      "chars": 1183,
+      "nonAsciiChars": 32,
+      "tokens": 497,
+      "charsPerToken": 2.38
+    },
+    {
+      "model": "haiku",
+      "file": "evals/calibration-samples/skill-listing.sample",
+      "chars": 13347,
+      "nonAsciiChars": 0,
+      "tokens": 3756,
+      "charsPerToken": 3.554
+    },
+    {
+      "model": "haiku",
+      "file": "evals/calibration-samples/skill-markdown.sample",
+      "chars": 6177,
+      "nonAsciiChars": 0,
+      "tokens": 2190,
+      "charsPerToken": 2.821
+    },
+    {
+      "model": "haiku",
+      "file": "evals/calibration-samples/tables-markdown.sample",
+      "chars": 5286,
+      "nonAsciiChars": 0,
+      "tokens": 2277,
+      "charsPerToken": 2.321
+    },
+    {
+      "model": "sonnet",
+      "file": "evals/calibration-samples/code-javascript.sample",
+      "chars": 16859,
+      "nonAsciiChars": 0,
+      "tokens": 7627,
+      "charsPerToken": 2.21
+    },
+    {
+      "model": "sonnet",
+      "file": "evals/calibration-samples/code-python.sample",
+      "chars": 1258,
+      "nonAsciiChars": 0,
+      "tokens": 463,
+      "charsPerToken": 2.717
+    },
+    {
+      "model": "sonnet",
+      "file": "evals/calibration-samples/code-shell.sample",
+      "chars": 5880,
+      "nonAsciiChars": 0,
+      "tokens": 3080,
+      "charsPerToken": 1.909
+    },
+    {
+      "model": "sonnet",
+      "file": "evals/calibration-samples/config-yaml.sample",
+      "chars": 1593,
+      "nonAsciiChars": 0,
+      "tokens": 675,
+      "charsPerToken": 2.36
+    },
+    {
+      "model": "sonnet",
+      "file": "evals/calibration-samples/en-project-rules.md",
+      "chars": 1175,
+      "nonAsciiChars": 0,
+      "tokens": 438,
+      "charsPerToken": 2.683
+    },
+    {
+      "model": "sonnet",
+      "file": "evals/calibration-samples/es-reglas-proyecto.md",
+      "chars": 1167,
+      "nonAsciiChars": 10,
+      "tokens": 480,
+      "charsPerToken": 2.431
+    },
+    {
+      "model": "sonnet",
+      "file": "evals/calibration-samples/memory-index.sample",
+      "chars": 21961,
+      "nonAsciiChars": 0,
+      "tokens": 7911,
+      "charsPerToken": 2.776
+    },
+    {
+      "model": "sonnet",
+      "file": "evals/calibration-samples/package-lock-excerpt.json",
+      "chars": 7187,
+      "nonAsciiChars": 0,
+      "tokens": 4097,
+      "charsPerToken": 1.754
+    },
+    {
+      "model": "sonnet",
+      "file": "evals/calibration-samples/pt-regras-projeto.md",
+      "chars": 1183,
+      "nonAsciiChars": 32,
+      "tokens": 497,
+      "charsPerToken": 2.38
+    },
+    {
+      "model": "sonnet",
+      "file": "evals/calibration-samples/skill-listing.sample",
+      "chars": 13347,
+      "nonAsciiChars": 0,
+      "tokens": 3751,
+      "charsPerToken": 3.558
+    },
+    {
+      "model": "sonnet",
+      "file": "evals/calibration-samples/skill-markdown.sample",
+      "chars": 6177,
+      "nonAsciiChars": 0,
+      "tokens": 2182,
+      "charsPerToken": 2.831
+    },
+    {
+      "model": "sonnet",
+      "file": "evals/calibration-samples/tables-markdown.sample",
+      "chars": 5286,
+      "nonAsciiChars": 0,
+      "tokens": 2272,
+      "charsPerToken": 2.327
+    },
+    {
+      "model": "opus",
+      "file": "evals/calibration-samples/code-javascript.sample",
+      "chars": 16859,
+      "nonAsciiChars": 0,
+      "tokens": 7626,
+      "charsPerToken": 2.211
+    },
+    {
+      "model": "opus",
+      "file": "evals/calibration-samples/code-python.sample",
+      "chars": 1258,
+      "nonAsciiChars": 0,
+      "tokens": 467,
+      "charsPerToken": 2.694
+    },
+    {
+      "model": "opus",
+      "file": "evals/calibration-samples/code-shell.sample",
+      "chars": 5880,
+      "nonAsciiChars": 0,
+      "tokens": 3086,
+      "charsPerToken": 1.905
+    },
+    {
+      "model": "opus",
+      "file": "evals/calibration-samples/config-yaml.sample",
+      "chars": 1593,
+      "nonAsciiChars": 0,
+      "tokens": 688,
+      "charsPerToken": 2.315
+    },
+    {
+      "model": "opus",
+      "file": "evals/calibration-samples/en-project-rules.md",
+      "chars": 1175,
+      "nonAsciiChars": 0,
+      "tokens": 444,
+      "charsPerToken": 2.646
+    },
+    {
+      "model": "opus",
+      "file": "evals/calibration-samples/es-reglas-proyecto.md",
+      "chars": 1167,
+      "nonAsciiChars": 10,
+      "tokens": 477,
+      "charsPerToken": 2.447
+    },
+    {
+      "model": "opus",
+      "file": "evals/calibration-samples/memory-index.sample",
+      "chars": 21961,
+      "nonAsciiChars": 0,
+      "tokens": 7914,
+      "charsPerToken": 2.775
+    },
+    {
+      "model": "opus",
+      "file": "evals/calibration-samples/package-lock-excerpt.json",
+      "chars": 7187,
+      "nonAsciiChars": 0,
+      "tokens": 4103,
+      "charsPerToken": 1.752
+    },
+    {
+      "model": "opus",
+      "file": "evals/calibration-samples/pt-regras-projeto.md",
+      "chars": 1183,
+      "nonAsciiChars": 32,
+      "tokens": 504,
+      "charsPerToken": 2.347
+    },
+    {
+      "model": "opus",
+      "file": "evals/calibration-samples/skill-listing.sample",
+      "chars": 13347,
+      "nonAsciiChars": 0,
+      "tokens": 3755,
+      "charsPerToken": 3.554
+    },
+    {
+      "model": "opus",
+      "file": "evals/calibration-samples/skill-markdown.sample",
+      "chars": 6177,
+      "nonAsciiChars": 0,
+      "tokens": 2189,
+      "charsPerToken": 2.822
+    },
+    {
+      "model": "opus",
+      "file": "evals/calibration-samples/tables-markdown.sample",
+      "chars": 5286,
+      "nonAsciiChars": 0,
+      "tokens": 2277,
+      "charsPerToken": 2.321
+    }
+  ]
+}

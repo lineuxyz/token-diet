@@ -1,0 +1,8 @@
+{
+  "version": 2,
+  "plugins": {
+    "bigkit@demo-market": [
+      { "scope": "user", "installPath": "/nonexistent/.claude/plugins/cache/demo-market/bigkit/2.0.0", "version": "2.0.0" }
+    ]
+  }
+}

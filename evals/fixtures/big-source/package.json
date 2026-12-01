@@ -1,0 +1,9 @@
+{
+  "name": "shop-api",
+  "version": "2.4.0",
+  "type": "module",
+  "dependencies": {
+    "express": "^4.21.0",
+    "express-rate-limit": "^7.4.0"
+  }
+}
