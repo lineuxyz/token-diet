@@ -46,7 +46,7 @@ Two rules for every row below:
 | `npx tsc` | `npx tsc --noEmit --pretty false > /tmp/tsc.log 2>&1; echo "exit=$?"; head -50 /tmp/tsc.log` | exit code, then one line per type error |
 | `npx eslint .` | `npx eslint . --quiet` | errors only; warnings hidden, see the rule above |
 | `npm ls` | `npm ls <pkg>` | why one package is installed |
-| `npm outdated` | `npm outdated --json \| jq 'keys'` | names only |
+| `npm outdated` | `npm outdated --json > /tmp/outdated.json; echo "exit=$?"; jq 'keys' /tmp/outdated.json` | names only (exit 1 just means something is outdated; an empty or invalid file means the command failed) |
 
 ## Python
 
@@ -62,7 +62,7 @@ Two rules for every row below:
 
 | Instead of | Run | Keeps |
 |---|---|---|
-| `go test ./...` | `go test ./... > /tmp/go.log 2>&1; echo "exit=$?"; grep -v '^ok' /tmp/go.log \| head -80` | exit code, failing packages and their output |
+| `go test ./...` | `go test ./... > /tmp/go.log 2>&1; echo "exit=$?"; grep -E '^(FAIL\|--- FAIL\|panic)' /tmp/go.log`, then `rg -n -A20 'TestName' /tmp/go.log` for each failure | exit code and every failing package and test; detail only where you need it |
 | `go test` one test | `go test ./pkg/... -run 'TestName$'` | only that test |
 | `cargo build` / `cargo test` | `cargo build -q` / `cargo test -q` | errors, failures, summary |
 | `cargo clippy` | `cargo clippy --message-format=short` | one line per lint |
@@ -89,8 +89,8 @@ Two rules for every row below:
 | Instead of | Run | Keeps |
 |---|---|---|
 | `cat big.log` | `wc -l big.log`, then `grep -n`, `tail -n 100`, `sed -n 'a,bp'` | the relevant lines |
-| `ls -laR` / `find .` | `git ls-files \| head -100` (add `git ls-files \| wc -l` for the total), `tree -L 2 -I node_modules` | project shape without vendored trees |
-| `grep -r pattern .` | `rg -n --max-columns 200 pattern src \| head -50` | matches, long lines trimmed, vendored dirs skipped by `.gitignore`; no output can also mean a wrong path, so check with `rg -c` before concluding |
+| `ls -laR` / `find .` | `git ls-files > /tmp/files.txt; echo "exit=$?"; wc -l < /tmp/files.txt; head -100 /tmp/files.txt`, or `tree -L 2 -I node_modules` | project shape and total count without vendored trees (exit 128 means not a git repo) |
+| `grep -r pattern .` | `rg -n --max-columns 200 pattern src > /tmp/rg.txt; echo "exit=$?"; head -50 /tmp/rg.txt` | matches, long lines trimmed, vendored dirs skipped by `.gitignore`; exit 1 means no match, exit 2 means an error such as a wrong path |
 | `grep -r` (which files?) | `rg -l pattern` or `rg -c pattern` | file names or counts |
 | `cat data.json` | `jq 'keys'`, `jq '.items \| length'`, `jq '.items[0]'` | structure, then one sample |
 | `cat file.min.js` | `head -c 400 file.min.js`, or `rg -o '.{60}needle.{60}' file.min.js` | a window around what you need |

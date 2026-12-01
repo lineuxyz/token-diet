@@ -202,7 +202,7 @@ function suggest({ found, always, listing, agents, contextWindow, display, cap }
 
   if (found.skipped?.length) {
     const list = found.skipped.slice(0, 5).map((f) => `${display(f.path)} (${(f.bytes / 1048576).toFixed(1)} MiB)`).join(', ');
-    add('medium', 'files too big to read', `${found.skipped.length} file(s) over 4 MiB were not read: ${list}${found.skipped.length > 5 ? ', ...' : ''}. Claude Code also skips memory files that large, so their content never loads. Check that this is intended.`);
+    add('medium', 'files too big to read', `${found.skipped.length} file(s) over 4 MiB were not read: ${list}${found.skipped.length > 5 ? ', ...' : ''}. Their size was not measured; if your agent loads them, they cost a large share of the context window. Check that they belong in the always-loaded setup.`);
   }
 
   if (found.mcp.length) {
@@ -226,7 +226,7 @@ export function groupRepeats(findings) {
     out.push({
       ...sorted[0],
       target: `${group.length} similar findings`,
-      message: `${sorted[0].message} Same finding for ${names} and ${group.length - GROUP_AFTER} more; --json lists all.`,
+      message: `Example, ${sorted[0].target}: ${sorted[0].message} The same kind of finding applies to ${names} and ${group.length - GROUP_AFTER} more; details differ per item, --json lists each one.`,
       saves: saves || null,
       grouped: sorted,
     });
