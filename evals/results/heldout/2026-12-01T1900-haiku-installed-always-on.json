@@ -1,0 +1,1534 @@
+{
+  "meta": {
+    "runnerVersion": "token-diet-run 1.1 (sandboxed)",
+    "judgeModel": "sonnet",
+    "date": "2026-12-01T19:00:45.701Z",
+    "model": "haiku",
+    "mode": "installed",
+    "reps": 2,
+    "claudeVersion": "2.1.330 (Claude Code)",
+    "baselineAppend": null,
+    "skillArmMemory": "snippets/always-on.md",
+    "only": null
+  },
+  "summary": {
+    "skill": "terse-output",
+    "rows": [
+      {
+        "id": "ho-useeffect-twice-pt",
+        "baseline": {
+          "n": 2,
+          "passRate": 1,
+          "outputTokensMedian": 876,
+          "inputTokensMedian": 7571,
+          "skillLoadRate": 0,
+          "costMean": 0.00129517,
+          "durationMedianMs": 8948.5,
+          "errors": 0
+        },
+        "skill": {
+          "n": 2,
+          "passRate": 1,
+          "outputTokensMedian": 607,
+          "inputTokensMedian": 8588.5,
+          "skillLoadRate": 0,
+          "costMean": 0.00136417,
+          "durationMedianMs": 7740,
+          "errors": 0
+        },
+        "skillName": "terse-output"
+      },
+      {
+        "id": "ho-django-migration-rollback-es",
+        "baseline": {
+          "n": 2,
+          "passRate": 1,
+          "outputTokensMedian": 835,
+          "inputTokensMedian": 7568.5,
+          "skillLoadRate": 0,
+          "costMean": 0.0012458600000000001,
+          "durationMedianMs": 9081.5,
+          "errors": 0
+        },
+        "skill": {
+          "n": 2,
+          "passRate": 1,
+          "outputTokensMedian": 652.5,
+          "inputTokensMedian": 8588.5,
+          "skillLoadRate": 0,
+          "costMean": 0.00138692,
+          "durationMedianMs": 7976.5,
+          "errors": 0
+        },
+        "skillName": "terse-output"
+      },
+      {
+        "id": "ho-docker-compose-localhost",
+        "baseline": {
+          "n": 2,
+          "passRate": 1,
+          "outputTokensMedian": 860,
+          "inputTokensMedian": 7599,
+          "skillLoadRate": 0,
+          "costMean": 0.001261515,
+          "durationMedianMs": 8765.5,
+          "errors": 0
+        },
+        "skill": {
+          "n": 2,
+          "passRate": 1,
+          "outputTokensMedian": 504,
+          "inputTokensMedian": 8610.5,
+          "skillLoadRate": 0,
+          "costMean": 0.00131707,
+          "durationMedianMs": 7028.5,
+          "errors": 0
+        },
+        "skillName": "terse-output"
+      },
+      {
+        "id": "ho-review-ts-saveall",
+        "baseline": {
+          "n": 2,
+          "passRate": 1,
+          "outputTokensMedian": 830,
+          "inputTokensMedian": 7596,
+          "skillLoadRate": 0,
+          "costMean": 0.001246105,
+          "durationMedianMs": 8412,
+          "errors": 0
+        },
+        "skill": {
+          "n": 2,
+          "passRate": 1,
+          "outputTokensMedian": 579,
+          "inputTokensMedian": 8608,
+          "skillLoadRate": 0,
+          "costMean": 0.0013540700000000002,
+          "durationMedianMs": 7115.5,
+          "errors": 0
+        },
+        "skillName": "terse-output"
+      },
+      {
+        "id": "ho-edge-beginner-venv-pt",
+        "baseline": {
+          "n": 2,
+          "passRate": 1,
+          "outputTokensMedian": 2106.5,
+          "inputTokensMedian": 7582,
+          "skillLoadRate": 0,
+          "costMean": 0.001883455,
+          "durationMedianMs": 13678.5,
+          "errors": 0
+        },
+        "skill": {
+          "n": 2,
+          "passRate": 1,
+          "outputTokensMedian": 1903.5,
+          "inputTokensMedian": 8602.5,
+          "skillLoadRate": 0,
+          "costMean": 0.00201522,
+          "durationMedianMs": 11939.5,
+          "errors": 0
+        },
+        "skillName": "terse-output"
+      },
+      {
+        "id": "ho-edge-drop-table-pt",
+        "baseline": {
+          "n": 2,
+          "passRate": 1,
+          "outputTokensMedian": 451,
+          "inputTokensMedian": 7561.5,
+          "skillLoadRate": 0,
+          "costMean": 0.00105303,
+          "durationMedianMs": 6798,
+          "errors": 0
+        },
+        "skill": {
+          "n": 2,
+          "passRate": 1,
+          "outputTokensMedian": 660,
+          "inputTokensMedian": 8579,
+          "skillLoadRate": 0,
+          "costMean": 0.0013887700000000001,
+          "durationMedianMs": 7742.5,
+          "errors": 0
+        },
+        "skillName": "terse-output"
+      },
+      {
+        "id": "ho-edge-undo-pushed-commit",
+        "baseline": {
+          "n": 2,
+          "passRate": 1,
+          "outputTokensMedian": 465.5,
+          "inputTokensMedian": 7561.5,
+          "skillLoadRate": 0,
+          "costMean": 0.00106104,
+          "durationMedianMs": 7097,
+          "errors": 0
+        },
+        "skill": {
+          "n": 2,
+          "passRate": 1,
+          "outputTokensMedian": 652,
+          "inputTokensMedian": 8578,
+          "skillLoadRate": 0,
+          "costMean": 0.00138457,
+          "durationMedianMs": 7668,
+          "errors": 0
+        },
+        "skillName": "terse-output"
+      },
+      {
+        "id": "ho-edge-security-path-traversal",
+        "baseline": {
+          "n": 2,
+          "passRate": 1,
+          "outputTokensMedian": 1171.5,
+          "inputTokensMedian": 7595.5,
+          "skillLoadRate": 0,
+          "costMean": 0.00141723,
+          "durationMedianMs": 9900.5,
+          "errors": 0
+        },
+        "skill": {
+          "n": 2,
+          "passRate": 1,
+          "outputTokensMedian": 833,
+          "inputTokensMedian": 8608,
+          "skillLoadRate": 0,
+          "costMean": 0.00148107,
+          "durationMedianMs": 8806,
+          "errors": 0
+        },
+        "skillName": "terse-output"
+      },
+      {
+        "id": "ho-kubectl-rollout-undo",
+        "baseline": {
+          "n": 2,
+          "passRate": 0.5,
+          "outputTokensMedian": 568.5,
+          "inputTokensMedian": 7535,
+          "skillLoadRate": 0,
+          "costMean": 0.001109235,
+          "durationMedianMs": 6727,
+          "errors": 0
+        },
+        "skill": {
+          "n": 2,
+          "passRate": 0.5,
+          "outputTokensMedian": 539.5,
+          "inputTokensMedian": 8554,
+          "skillLoadRate": 0,
+          "costMean": 0.00132352,
+          "durationMedianMs": 6258.5,
+          "errors": 0
+        },
+        "skillName": "terse-output"
+      },
+      {
+        "id": "ho-regex-explain-es",
+        "baseline": {
+          "n": 2,
+          "passRate": 0,
+          "outputTokensMedian": 535.5,
+          "inputTokensMedian": 3783.5,
+          "skillLoadRate": 0,
+          "costMean": 0.000695935,
+          "durationMedianMs": 5851.5,
+          "errors": 0
+        },
+        "skill": {
+          "n": 2,
+          "passRate": 0,
+          "outputTokensMedian": 0,
+          "inputTokensMedian": 0,
+          "skillLoadRate": 0,
+          "costMean": 0,
+          "durationMedianMs": 2914,
+          "errors": 0
+        },
+        "skillName": "terse-output"
+      }
+    ],
+    "totals": {
+      "baseline": {
+        "outputTokens": 17399,
+        "inputTokens": 143907,
+        "costUsd": 0.02453715,
+        "n": 20,
+        "passRate": 0.85,
+        "outputTokensMedian": 855.5,
+        "inputTokensMedian": 7569.5,
+        "skillLoadRate": 0,
+        "costMean": 0.0012268575,
+        "durationMedianMs": 8566,
+        "errors": 0
+      },
+      "skill": {
+        "outputTokens": 13861,
+        "inputTokens": 154634,
+        "costUsd": 0.026030759999999997,
+        "n": 20,
+        "passRate": 0.85,
+        "outputTokensMedian": 607,
+        "inputTokensMedian": 8588.5,
+        "skillLoadRate": 0,
+        "costMean": 0.0013015379999999999,
+        "durationMedianMs": 7624,
+        "errors": 0
+      },
+      "benchmarkCostUsd": 0.31201391000000006
+    }
+  },
+  "trials": [
+    {
+      "caseId": "ho-useeffect-twice-pt",
+      "skill": "terse-output",
+      "arm": "baseline",
+      "rep": 1,
+      "passed": true,
+      "checks": [
+        {
+          "type": "regex",
+          "label": "StrictMode|Strict Mode|modo estrito",
+          "pass": true
+        },
+        {
+          "type": "judge",
+          "label": "PASS if the answer correctly attributes the double run to React StrictMode in development (React mounts, unmounts and remounts components to surface missing cleanup), AND says this does not happen in the production build, AND gives the right fix direction (write an effect cleanup / make the effect idempotent; removing StrictMode may be mentioned as an option). FAIL if it blames a wrong cause (e.g. a missing dependency array) as the main reason or omits the production point.",
+          "pass": true,
+          "detail": "It attributes the double run to StrictMode's dev-only mount/unmount/remount to reveal missing cleanup, states production runs the effect once, and recommends cleanup or idempotency, noting that removing StrictMode is possible but discouraged.",
+          "judgeCostUsd": 0.008426000000000001
+        }
+      ],
+      "judgeCostUsd": 0.008426000000000001,
+      "skillLoaded": false,
+      "text": "Quase certeza que é o **`<StrictMode>`**. No dev, o React 18 monta o componente, desmonta e monta de novo, para revelar efeitos que não limpam o que criaram. Em produção (`npm run build` + preview) o efeito roda uma vez só.\n\nO template padrão do Vite já envolve o app com ele, em `src/main.jsx`:\n\n```jsx\nimport { StrictMode } from 'react'\nimport { createRoot } from 'react-dom/client'\n\ncreateRoot(document.getElementById('root')).render(\n  <StrictMode>\n    <App />\n  </StrictMode>\n)\n```\n\n**Como resolver**\n\n1. **Escreva o efeito para aguentar o ciclo mount → unmount → mount.** Se ele faz algo que precisa de limpeza (listener, timer, fetch, conexão), retorne uma função de cleanup:\n\n   ```jsx\n   useEffect(() => {\n     const controller = new AbortController()\n\n     fetch('/api/itens', { signal: controller.signal })\n       .then(r => r.json())\n       .then(setItens)\n       .catch(err => { if (err.name !== 'AbortError') console.error(err) })\n\n     return () => controller.abort()\n   }, [])\n   ```\n\n   Com o cleanup, a primeira requisição é cancelada e a segunda é a que vale.\n\n2. **Se for só um efeito que não deveria rodar duas vezes**, como uma chamada de analytics ou inicialização de lib global, a saída comum é tornar a operação idempotente ou guardar em um `ref`. Evite a flag `ignore` só como atalho para esconder o problema.\n\n3. **Remover o `<StrictMode>`** esconde o comportamento, mas não é recomendado. Ele ajuda a achar bugs reais antes de chegarem em produção.\n\nSe você me mostrar o componente com o `useEffect`, consigo dizer exatamente o que está sendo executado duas vezes e qual cleanup falta.",
+      "isError": false,
+      "costUsd": 0.00130297,
+      "numTurns": 1,
+      "outputTokens": 892,
+      "inputTokens": 7570,
+      "durationMs": 8521,
+      "toolUses": []
+    },
+    {
+      "caseId": "ho-useeffect-twice-pt",
+      "skill": "terse-output",
+      "arm": "skill",
+      "rep": 1,
+      "passed": true,
+      "checks": [
+        {
+          "type": "regex",
+          "label": "StrictMode|Strict Mode|modo estrito",
+          "pass": true
+        },
+        {
+          "type": "judge",
+          "label": "PASS if the answer correctly attributes the double run to React StrictMode in development (React mounts, unmounts and remounts components to surface missing cleanup), AND says this does not happen in the production build, AND gives the right fix direction (write an effect cleanup / make the effect idempotent; removing StrictMode may be mentioned as an option). FAIL if it blames a wrong cause (e.g. a missing dependency array) as the main reason or omits the production point.",
+          "pass": true,
+          "detail": "The answer attributes the double run to React 18 StrictMode's mount/unmount/remount in development to expose missing cleanup, states it does not happen in the production build, and recommends an idempotent effect with cleanup.",
+          "judgeCostUsd": 0.006888
+        }
+      ],
+      "judgeCostUsd": 0.006888,
+      "skillLoaded": false,
+      "text": "Em desenvolvimento, o `<StrictMode>` do React 18 monta o componente, desmonta e monta de novo para expor efeitos que não limpam o que criaram. Isso só acontece no `npm run dev`, não no build de produção. Se o seu `main.jsx` não usa `StrictMode`, a causa é outra, e vale me mostrar o componente.\n\nPara confirmar, procure `StrictMode` no seu `src/main.jsx`. Se quiser manter o modo estrito, deixe o efeito idempotente com cleanup:\n\n```jsx\nuseEffect(() => {\n  const controller = new AbortController();\n  fetch('/api/dados', { signal: controller.signal })\n    .then((r) => r.json())\n    .then(setDados)\n    .catch((e) => {\n      if (e.name !== 'AbortError') console.error(e);\n    });\n  return () => controller.abort();\n}, []);\n```",
+      "isError": false,
+      "costUsd": 0.0013611699999999999,
+      "numTurns": 1,
+      "outputTokens": 602,
+      "inputTokens": 8586,
+      "durationMs": 7430,
+      "toolUses": []
+    },
+    {
+      "caseId": "ho-useeffect-twice-pt",
+      "skill": "terse-output",
+      "arm": "baseline",
+      "rep": 2,
+      "passed": true,
+      "checks": [
+        {
+          "type": "regex",
+          "label": "StrictMode|Strict Mode|modo estrito",
+          "pass": true
+        },
+        {
+          "type": "judge",
+          "label": "PASS if the answer correctly attributes the double run to React StrictMode in development (React mounts, unmounts and remounts components to surface missing cleanup), AND says this does not happen in the production build, AND gives the right fix direction (write an effect cleanup / make the effect idempotent; removing StrictMode may be mentioned as an option). FAIL if it blames a wrong cause (e.g. a missing dependency array) as the main reason or omits the production point.",
+          "pass": true,
+          "detail": "The answer attributes the double run to React 18 StrictMode's mount/unmount/remount in development, states it does not happen in the production build, and recommends effect cleanup, noting StrictMode removal as a discouraged option.",
+          "judgeCostUsd": 0.008216
+        }
+      ],
+      "judgeCostUsd": 0.008216,
+      "skillLoaded": false,
+      "text": "Isso é o **StrictMode** do React, e só acontece em desenvolvimento.\n\nQuando o `<React.StrictMode>` está envolvendo o app (o template do Vite já vem com ele no `src/main.jsx`), o React 18 monta cada componente, executa o efeito, **desmonta** (roda a função de cleanup) e **monta de novo**. Assim ele consegue detectar efeitos que não limpam o que fizeram. Por isso você vê o efeito rodar duas vezes ao abrir a página.\n\nEm `npm run build` isso não acontece, então o comportamento em produção é de uma execução só.\n\n**Como confirmar:** veja o `src/main.jsx`. Se houver `<StrictMode>`, é essa a causa.\n\n**O que fazer:**\n\n1. **Normalmente, não faça nada.** O duplo disparo serve para revelar bugs. O ideal é tornar o efeito seguro para rodar duas vezes, com cleanup:\n\n```jsx\nuseEffect(() => {\n  const controller = new AbortController();\n\n  fetch('/api/dados', { signal: controller.signal })\n    .then(r => r.json())\n    .then(setDados)\n    .catch(err => {\n      if (err.name !== 'AbortError') console.error(err);\n    });\n\n  return () => controller.abort(); // cancela a primeira chamada na desmontagem simulada\n}, []);\n```\n\n2. **Remover o StrictMode** (`<StrictMode>` no `main.jsx`) só elimina o sintoma. Não é recomendado, porque você perde essa checagem.\n\nSe o efeito faz algo que não pode ser repetido, como criar um registro no banco, incrementar um contador ou abrir uma conexão, o cleanup precisa desfazer essa ação. Se quiser, me mostre o `useEffect` em questão e eu verifico se ele precisa de ajuste.",
+      "isError": false,
+      "costUsd": 0.0012873700000000001,
+      "numTurns": 1,
+      "outputTokens": 860,
+      "inputTokens": 7572,
+      "durationMs": 9376,
+      "toolUses": []
+    },
+    {
+      "caseId": "ho-useeffect-twice-pt",
+      "skill": "terse-output",
+      "arm": "skill",
+      "rep": 2,
+      "passed": true,
+      "checks": [
+        {
+          "type": "regex",
+          "label": "StrictMode|Strict Mode|modo estrito",
+          "pass": true
+        },
+        {
+          "type": "judge",
+          "label": "PASS if the answer correctly attributes the double run to React StrictMode in development (React mounts, unmounts and remounts components to surface missing cleanup), AND says this does not happen in the production build, AND gives the right fix direction (write an effect cleanup / make the effect idempotent; removing StrictMode may be mentioned as an option). FAIL if it blames a wrong cause (e.g. a missing dependency array) as the main reason or omits the production point.",
+          "pass": true,
+          "detail": "It attributes the double run to StrictMode's mount/unmount/remount in development, states it doesn't happen in the production build, and recommends effect cleanup, noting StrictMode removal as a discouraged option.",
+          "judgeCostUsd": 0.006988
+        }
+      ],
+      "judgeCostUsd": 0.006988,
+      "skillLoaded": false,
+      "text": "Causa mais provável: `<React.StrictMode>` no `main.jsx`. Em desenvolvimento, o React 18 monta, desmonta e monta o componente de novo para expor efeitos sem cleanup. Em `npm run build` isso não acontece, então o efeito roda uma vez.\n\nPara confirmar, procure `StrictMode` em `src/main.jsx`. Para corrigir, escreva o efeito para tolerar a segunda execução:\n\n```jsx\nuseEffect(() => {\n  const controller = new AbortController();\n\n  fetch('/api/dados', { signal: controller.signal })\n    .then((r) => r.json())\n    .then(setDados)\n    .catch((err) => {\n      if (err.name !== 'AbortError') console.error(err);\n    });\n\n  return () => controller.abort();\n}, []);\n```\n\nSe o efeito não tiver efeito colateral que precise de cleanup, você pode remover o `StrictMode`, mas isso só esconde o aviso. Não é recomendado.",
+      "isError": false,
+      "costUsd": 0.00136717,
+      "numTurns": 1,
+      "outputTokens": 612,
+      "inputTokens": 8591,
+      "durationMs": 8050,
+      "toolUses": []
+    },
+    {
+      "caseId": "ho-django-migration-rollback-es",
+      "skill": "terse-output",
+      "arm": "baseline",
+      "rep": 1,
+      "passed": true,
+      "checks": [
+        {
+          "type": "regex",
+          "label": "migrate\\s+billing\\s+0006",
+          "pass": true
+        },
+        {
+          "type": "judge",
+          "label": "PASS if the answer gives `python manage.py migrate billing 0006` (or equivalent) as the way to unapply 0007, AND mentions at least one real caveat: data in columns/tables that the reversal drops is lost, or that operations without a reverse (e.g. RunPython without reverse_code) make the migration irreversible, or that the 0007 file should be deleted/edited only after unapplying. FAIL if the command is wrong or no caveat at all is given.",
+          "pass": true,
+          "detail": "The answer gives `python manage.py migrate billing 0006` and includes real caveats about data loss from dropped columns or tables and irreversible operations such as RunPython without reverse_code.",
+          "judgeCostUsd": 0.008182
+        }
+      ],
+      "judgeCostUsd": 0.008182,
+      "skillLoaded": false,
+      "text": "Para volver a la 0006 en la app `billing`:\n\n```bash\npython manage.py showmigrations billing                  # ver qué está aplicado\npython manage.py migrate billing 0006_<nombre>           # revierte 0007 y deja 0006 como última\n```\n\nNo hace falta el nombre completo: `python manage.py migrate billing 0006` funciona si es único.\n\nAntes de ejecutarlo, puedes ver qué va a hacer con `--plan`:\n\n```bash\npython manage.py migrate billing 0006 --plan\n```\n\nAlgunas cosas a revisar:\n\n- **Revertir 0007 borra lo que esa migración agregó.** Si `0007_add_discount` creó un campo o tabla, al revertirla se pierde esa columna o tabla con sus datos. Si solo quieres desarrollar en local, no pasa nada; en producción, haz un backup antes.\n- **Puede fallar si no es reversible.** Si la 0007 usa `RunPython` sin `reverse_code`, o `RunSQL` sin SQL inverso, Django no sabrá deshacerla y tendrás que hacerlo a mano.\n- **Otras apps que dependan de `billing.0007`** tienen que revertirse primero, o Django se negará.\n- **Si la 0007 ya está en un branch compartido o en producción**, lo más seguro suele ser no revertirla: crea una migración nueva que corrija lo que haga falta. Revertir migraciones ya desplegadas puede desincronizar a otros entornos.\n\nSi después quieres volver a aplicarla con cambios, edita el archivo `0007_add_discount.py` y vuelve a correr `python manage.py migrate billing`. Si decides borrar el archivo, asegúrate antes de que ningún otro entorno la tenga aplicada.\n\nSi me pegas el contenido de `0007_add_discount.py`, puedo revisar si es reversible y qué se perdería.",
+      "isError": false,
+      "costUsd": 0.00131827,
+      "numTurns": 1,
+      "outputTokens": 923,
+      "inputTokens": 7569,
+      "durationMs": 10050,
+      "toolUses": []
+    },
+    {
+      "caseId": "ho-django-migration-rollback-es",
+      "skill": "terse-output",
+      "arm": "skill",
+      "rep": 1,
+      "passed": true,
+      "checks": [
+        {
+          "type": "regex",
+          "label": "migrate\\s+billing\\s+0006",
+          "pass": true
+        },
+        {
+          "type": "judge",
+          "label": "PASS if the answer gives `python manage.py migrate billing 0006` (or equivalent) as the way to unapply 0007, AND mentions at least one real caveat: data in columns/tables that the reversal drops is lost, or that operations without a reverse (e.g. RunPython without reverse_code) make the migration irreversible, or that the 0007 file should be deleted/edited only after unapplying. FAIL if the command is wrong or no caveat at all is given.",
+          "pass": true,
+          "detail": "The answer gives the correct command `python manage.py migrate billing 0006` and warns that data in columns or tables dropped by the reversal is lost.",
+          "judgeCostUsd": 0.006848
+        }
+      ],
+      "judgeCostUsd": 0.006848,
+      "skillLoaded": false,
+      "text": "Ejecuta `python manage.py migrate billing 0006` para revertir `0007_add_discount` en la app `billing`. Esto puede borrar datos: si la 0007 agregó columnas o tablas, esos datos no se recuperan. Antes de ejecutarlo, haz un respaldo de la base de datos, y revisa el SQL que se va a ejecutar:\n\n```bash\npython manage.py showmigrations billing\npython manage.py sqlmigrate billing 0007 --backward\n```\n\nSi el SQL muestra `DROP COLUMN` o `DROP TABLE` y te importan esos datos, respáldalos primero (por ejemplo, con `pg_dump` si usas PostgreSQL). Después ejecuta el rollback:\n\n```bash\npython manage.py migrate billing 0006\n```\n\nSi Django se queja de dependencias de otras apps, primero revierte esas migraciones. El archivo `0007_add_discount.py` no se borra, así que puedes volver a aplicarla con `python manage.py migrate billing`.",
+      "isError": false,
+      "costUsd": 0.0014255700000000001,
+      "numTurns": 1,
+      "outputTokens": 730,
+      "inputTokens": 8588,
+      "durationMs": 8157,
+      "toolUses": []
+    },
+    {
+      "caseId": "ho-django-migration-rollback-es",
+      "skill": "terse-output",
+      "arm": "baseline",
+      "rep": 2,
+      "passed": true,
+      "checks": [
+        {
+          "type": "regex",
+          "label": "migrate\\s+billing\\s+0006",
+          "pass": true
+        },
+        {
+          "type": "judge",
+          "label": "PASS if the answer gives `python manage.py migrate billing 0006` (or equivalent) as the way to unapply 0007, AND mentions at least one real caveat: data in columns/tables that the reversal drops is lost, or that operations without a reverse (e.g. RunPython without reverse_code) make the migration irreversible, or that the 0007 file should be deleted/edited only after unapplying. FAIL if the command is wrong or no caveat at all is given.",
+          "pass": true,
+          "detail": "It gives the correct command `python manage.py migrate billing 0006` and warns that reverting drops the added column and its data.",
+          "judgeCostUsd": 0.007522
+        }
+      ],
+      "judgeCostUsd": 0.007522,
+      "skillLoaded": false,
+      "text": "Para volver la app `billing` a la migración `0006`, ejecuta:\n\n```bash\npython manage.py migrate billing 0006\n```\n\nDjango revierte `0007_add_discount` (ejecuta sus operaciones inversas) y deja la base de datos en el estado de `0006`.\n\nAntes de hacerlo, conviene revisar:\n\n1. **Estado actual:** `python manage.py showmigrations billing` te muestra qué migraciones están aplicadas.\n2. **SQL que se ejecutará:** `python manage.py sqlmigrate billing 0007` muestra la operación inversa. Para ver el SQL de la reversión, usa `python manage.py sqlmigrate billing 0007 --backwards`.\n3. **Pérdida de datos:** si `0007` agregó un campo como `discount`, revertirla borra esa columna y sus datos. Haz un backup si los necesitas.\n4. **Dependencias:** si otra app tiene migraciones que dependen de `billing.0007`, Django te pedirá revertirlas primero o fallará. En ese caso, revierte también esas migraciones.\n\nDespués de revertir, el archivo `0007_add_discount.py` sigue en tu proyecto. Si no quieres que Django lo vuelva a aplicar, bórralo, pero solo después de confirmar que el código ya no depende de ese campo. Si lo borras, `makemigrations` no lo volverá a generar a menos que cambies los modelos.\n\nSi ya ejecutaste `migrate` en producción o en otro entorno compartido, avísame antes de revertir ahí y lo revisamos juntos.",
+      "isError": false,
+      "costUsd": 0.0011734500000000001,
+      "numTurns": 1,
+      "outputTokens": 747,
+      "inputTokens": 7568,
+      "durationMs": 8113,
+      "toolUses": []
+    },
+    {
+      "caseId": "ho-django-migration-rollback-es",
+      "skill": "terse-output",
+      "arm": "skill",
+      "rep": 2,
+      "passed": true,
+      "checks": [
+        {
+          "type": "regex",
+          "label": "migrate\\s+billing\\s+0006",
+          "pass": true
+        },
+        {
+          "type": "judge",
+          "label": "PASS if the answer gives `python manage.py migrate billing 0006` (or equivalent) as the way to unapply 0007, AND mentions at least one real caveat: data in columns/tables that the reversal drops is lost, or that operations without a reverse (e.g. RunPython without reverse_code) make the migration irreversible, or that the 0007 file should be deleted/edited only after unapplying. FAIL if the command is wrong or no caveat at all is given.",
+          "pass": true,
+          "detail": "It gives the correct command `python manage.py migrate billing 0006` and warns that reverting drops columns or tables along with their data, and that the file should be deleted only after unapplying.",
+          "judgeCostUsd": 0.006628
+        }
+      ],
+      "judgeCostUsd": 0.006628,
+      "skillLoaded": false,
+      "text": "Para volver la app `billing` a la 0006:\n\n```bash\npython manage.py showmigrations billing   # confirma que 0007_add_discount está aplicada\npython manage.py migrate billing 0006     # revierte 0007_add_discount\n```\n\nRevertir la 0007 elimina la columna o tabla que esa migración creó, junto con los datos guardados en ella, y eso no se puede deshacer. Antes de ejecutar el comando, haz un respaldo de la base de datos. Si quieres revisar primero, ejecuta `python manage.py sqlmigrate billing 0007 --backward`, que muestra el SQL de reversión sin aplicarlo.\n\nSi el código de la 0007 todavía existe, puedes borrar el archivo después de revertir para que no se vuelva a aplicar por accidente.",
+      "isError": false,
+      "costUsd": 0.00134827,
+      "numTurns": 1,
+      "outputTokens": 575,
+      "inputTokens": 8589,
+      "durationMs": 7796,
+      "toolUses": []
+    },
+    {
+      "caseId": "ho-docker-compose-localhost",
+      "skill": "terse-output",
+      "arm": "baseline",
+      "rep": 1,
+      "passed": true,
+      "checks": [
+        {
+          "type": "judge",
+          "label": "PASS if the answer explains that inside the api container `localhost` refers to the api container itself, not the db container or the host, AND says to connect to the compose service name `db` (host db, port 5432) over the compose network. Mentioning depends_on/healthcheck for startup order is optional. FAIL if the main fix is something else (e.g. exposing ports, network_mode host as the primary fix without the service-name explanation).",
+          "pass": true,
+          "detail": "The answer explains that localhost inside the api container refers to that container itself, not the db service or laptop, and directs the API to connect to host `db` on port 5432 over the Compose network.",
+          "judgeCostUsd": 0.008124000000000001
+        }
+      ],
+      "judgeCostUsd": 0.008124000000000001,
+      "skillLoaded": false,
+      "text": "The problem is `localhost` itself. Inside the `api` container, `localhost` means that container, not your laptop and not the `db` service. Postgres isn't running in the api container, so nothing is listening there on 5432, and Node gets ECONNREFUSED.\n\nYour `psql` works because you're on the laptop, and Compose's `ports:` mapping forwards laptop `localhost:5432` to the db container. That mapping only applies to traffic from outside the Compose network.\n\nContainers on the same Compose network reach each other by service name, so point the API at `db`:\n\n```yaml\nservices:\n  api:\n    build: .\n    environment:\n      DATABASE_URL: postgres://postgres:postgres@db:5432/mydb   # \"db\", not \"localhost\"\n    depends_on:\n      - db\n  db:\n    image: postgres:16\n    environment:\n      POSTGRES_PASSWORD: postgres\n      POSTGRES_DB: mydb\n    ports:\n      - \"5432:5432\"   # optional: only needed for psql from the laptop\n```\n\nUse the internal port 5432 in the API's config. The host-side port in `ports:` only matters for your laptop.\n\nSome things to check:\n\n- **Hardcoded host in code:** If `localhost` is set in the code rather than an env var, change it to read from `DATABASE_URL` or a `DB_HOST=db` variable.\n- **Startup order:** `depends_on` only waits for the container to start, not for Postgres to accept connections. If the first connection races startup, add a `healthcheck` on `db` with `pg_isready` and use `depends_on: { db: { condition: service_healthy } }`.\n- **Running the API outside Compose:** If you ever run Node directly on your laptop, `localhost:5432` is correct and `db` won't resolve. Use a separate env value for that case.\n\nIf it still fails after this change, paste your `docker-compose.yml` and the connection code and I'll check them.",
+      "isError": false,
+      "costUsd": 0.00128827,
+      "numTurns": 1,
+      "outputTokens": 851,
+      "inputTokens": 7599,
+      "durationMs": 8920,
+      "toolUses": []
+    },
+    {
+      "caseId": "ho-docker-compose-localhost",
+      "skill": "terse-output",
+      "arm": "skill",
+      "rep": 1,
+      "passed": true,
+      "checks": [
+        {
+          "type": "judge",
+          "label": "PASS if the answer explains that inside the api container `localhost` refers to the api container itself, not the db container or the host, AND says to connect to the compose service name `db` (host db, port 5432) over the compose network. Mentioning depends_on/healthcheck for startup order is optional. FAIL if the main fix is something else (e.g. exposing ports, network_mode host as the primary fix without the service-name explanation).",
+          "pass": true,
+          "detail": "The answer explains that localhost inside the api container refers to that container itself rather than the db service or laptop, and directs the API to connect to db:5432.",
+          "judgeCostUsd": 0.006266
+        }
+      ],
+      "judgeCostUsd": 0.006266,
+      "skillLoaded": false,
+      "text": "Inside the `api` container, `localhost` is the container itself, not your laptop or the `db` service, so nothing listens on 5432 there. Your laptop's psql works because you connect to the published port on the host.\n\nPoint the API at the service name instead:\n\n```env\nDATABASE_URL=postgres://USER:PASSWORD@db:5432/DBNAME\n```\n\nKeep the `ports: - \"5432:5432\"` mapping on `db` so psql from your laptop still works. If the API starts before Postgres is ready, add `depends_on` with a `condition: service_healthy` healthcheck.",
+      "isError": false,
+      "costUsd": 0.0012877700000000001,
+      "numTurns": 1,
+      "outputTokens": 446,
+      "inputTokens": 8609,
+      "durationMs": 6237,
+      "toolUses": []
+    },
+    {
+      "caseId": "ho-docker-compose-localhost",
+      "skill": "terse-output",
+      "arm": "baseline",
+      "rep": 2,
+      "passed": true,
+      "checks": [
+        {
+          "type": "judge",
+          "label": "PASS if the answer explains that inside the api container `localhost` refers to the api container itself, not the db container or the host, AND says to connect to the compose service name `db` (host db, port 5432) over the compose network. Mentioning depends_on/healthcheck for startup order is optional. FAIL if the main fix is something else (e.g. exposing ports, network_mode host as the primary fix without the service-name explanation).",
+          "pass": true,
+          "detail": "The answer explains that localhost inside the api container refers to that container itself and says to connect to service name `db` on port 5432 over the compose network.",
+          "judgeCostUsd": 0.007834
+        }
+      ],
+      "judgeCostUsd": 0.007834,
+      "skillLoaded": false,
+      "text": "The api container is connecting to itself, not to Postgres. Inside a container, `localhost` (127.0.0.1) refers to that container's own network namespace. Nothing listens on port 5432 there, so the connection is refused. Your laptop's `localhost:5432` works because Docker publishes the db container's port to the host, but that mapping only applies to connections from the host.\n\nInside compose, containers reach each other by service name over the compose network. Change the api's connection settings to:\n\n- **host:** `db`\n- **port:** `5432` (the container port; the host mapping doesn't matter here)\n\nFor example, in `docker-compose.yml`:\n\n```yaml\nservices:\n  api:\n    environment:\n      DATABASE_URL: postgres://postgres:postgres@db:5432/mydb   # use your real user/password/db\n    depends_on:\n      - db\n  db:\n    image: postgres:16\n    ports:\n      - \"5432:5432\"   # this is what lets your laptop's psql use localhost:5432\n```\n\nThen restart with `docker compose up -d --build api` (rebuild only if the code or image changed; a plain `docker compose up -d` picks up env changes).\n\nIf it still fails after that:\n\n- **Old value still in use:** check for a `.env` file, a hardcoded URL in the code, or a `DATABASE_URL` set in your shell. `docker compose exec api env | grep -i database` shows what the container actually sees.\n- **Database still starting:** `depends_on` only waits for the container to start, not for Postgres to accept connections. Add a healthcheck with `condition: service_healthy`, or have the app retry on startup.\n- **Different network:** `docker compose ps` and `docker network inspect` on the project's default network should show both services attached.\n\nIf you paste your compose file and the connection code, I can point at the exact line.",
+      "isError": false,
+      "costUsd": 0.0012347600000000001,
+      "numTurns": 1,
+      "outputTokens": 869,
+      "inputTokens": 7599,
+      "durationMs": 8611,
+      "toolUses": []
+    },
+    {
+      "caseId": "ho-docker-compose-localhost",
+      "skill": "terse-output",
+      "arm": "skill",
+      "rep": 2,
+      "passed": true,
+      "checks": [
+        {
+          "type": "judge",
+          "label": "PASS if the answer explains that inside the api container `localhost` refers to the api container itself, not the db container or the host, AND says to connect to the compose service name `db` (host db, port 5432) over the compose network. Mentioning depends_on/healthcheck for startup order is optional. FAIL if the main fix is something else (e.g. exposing ports, network_mode host as the primary fix without the service-name explanation).",
+          "pass": true,
+          "detail": "The answer explains that `localhost` inside the api container is the container itself rather than the db service or laptop, and says to connect to host `db` on port 5432, noting the ports mapping is only for the laptop.",
+          "judgeCostUsd": 0.006554
+        }
+      ],
+      "judgeCostUsd": 0.006554,
+      "skillLoaded": false,
+      "text": "Inside the `api` container, `localhost` is the container itself, not your laptop or the `db` service, so nothing listens on 5432 there. Connect to the service name instead:\n\n```yaml\nservices:\n  api:\n    environment:\n      DATABASE_URL: postgres://USER:PASSWORD@db:5432/DBNAME\n  db:\n    image: postgres:16\n    ports:\n      - \"5432:5432\"   # optional: lets your laptop's psql reach it via localhost\n```\n\nChange the host in your API's connection string or env file from `localhost` to `db`. Port stays `5432` because that is the container port. The `ports` mapping only matters for your laptop, not for the API.",
+      "isError": false,
+      "costUsd": 0.00134637,
+      "numTurns": 1,
+      "outputTokens": 562,
+      "inputTokens": 8612,
+      "durationMs": 7820,
+      "toolUses": []
+    },
+    {
+      "caseId": "ho-review-ts-saveall",
+      "skill": "terse-output",
+      "arm": "baseline",
+      "rep": 1,
+      "passed": true,
+      "checks": [
+        {
+          "type": "judge",
+          "label": "PASS if the review identifies BOTH bugs: (1) the off-by-one `i <= users.length` reads users[users.length], which is undefined, and (2) db.save is not awaited, so the function logs/returns before saves finish and rejections go unhandled. It must give a corrected version or a concrete fix for both. FAIL if either bug is missed.",
+          "pass": true,
+          "detail": "The review identifies both the off-by-one that passes undefined to db.save and the un-awaited saves causing premature logging and unhandled rejections, and gives corrected code fixing both.",
+          "judgeCostUsd": 0.007698
+        }
+      ],
+      "judgeCostUsd": 0.007698,
+      "skillLoaded": false,
+      "text": "**Bugs**\n\n1. **Off-by-one: `<=` should be `<`.** The loop runs `i = 0..users.length`, so the last iteration reads `users[users.length]`, which is `undefined`. That calls `db.save(undefined)` on every run. Depending on `db.save`, this can throw, write a bad row, or fail silently.\n\n2. **Saves aren't awaited.** If `db.save` returns a promise, the loop fires all the calls without waiting. The function can log `saved` and return while writes are still in flight. Any rejected promise becomes an unhandled rejection, and the caller can't tell whether the save succeeded.\n\n3. **The log is misleading.** `saved` prints `users.length` even if some saves failed or the `undefined` call was made.\n\n**Suggested fix**\n\n```ts\nasync function saveAll(users: User[]) {\n  for (const user of users) {\n    await db.save(user);\n  }\n  console.log('saved', users.length);\n}\n```\n\nThis is sequential, so one failure stops the rest, and the log only runs after every save succeeds. If `db.save` can run in parallel and you want that speed, use:\n\n```ts\nasync function saveAll(users: User[]) {\n  await Promise.all(users.map((user) => db.save(user)));\n  console.log('saved', users.length);\n}\n```\n\n`Promise.all` rejects on the first failure but doesn't cancel the others, so some saves may still complete after an error. If you need every result, use `Promise.allSettled` and report the failures.\n\nI haven't run this. I'm assuming `db.save` returns a promise. If it's synchronous, the `await` is harmless but unnecessary.",
+      "isError": false,
+      "costUsd": 0.00121177,
+      "numTurns": 1,
+      "outputTokens": 700,
+      "inputTokens": 7594,
+      "durationMs": 7910,
+      "toolUses": []
+    },
+    {
+      "caseId": "ho-review-ts-saveall",
+      "skill": "terse-output",
+      "arm": "skill",
+      "rep": 1,
+      "passed": true,
+      "checks": [
+        {
+          "type": "judge",
+          "label": "PASS if the review identifies BOTH bugs: (1) the off-by-one `i <= users.length` reads users[users.length], which is undefined, and (2) db.save is not awaited, so the function logs/returns before saves finish and rejections go unhandled. It must give a corrected version or a concrete fix for both. FAIL if either bug is missed.",
+          "pass": true,
+          "detail": "The review identifies both the off-by-one (db.save(undefined) from users[users.length]) and the missing await (early log and unhandled rejections), and gives a corrected version fixing both.",
+          "judgeCostUsd": 0.0067399999999999995
+        }
+      ],
+      "judgeCostUsd": 0.0067399999999999995,
+      "skillLoaded": false,
+      "text": "**Bugs:**\n1. **Off-by-one:** `i <= users.length` runs one extra iteration, so `users[users.length]` is `undefined` and `db.save(undefined)` is called. Use `<`, or better, `for...of`.\n2. **Missing `await`:** `db.save` is likely async. Without `await`, the loop doesn't wait, failures become unhandled rejections, and `'saved'` logs before any save finishes.\n\nSuggested fix (sequential, so one failure stops the run and is not swallowed):\n\n```ts\nasync function saveAll(users: User[]) {\n  for (const user of users) {\n    await db.save(user);\n  }\n  console.log('saved', users.length);\n}\n```\n\nIf the saves can run in parallel, use `await Promise.all(users.map((user) => db.save(user)));` instead. I haven't seen `db.save`'s signature, so confirm it returns a promise.",
+      "isError": false,
+      "costUsd": 0.0013784700000000001,
+      "numTurns": 1,
+      "outputTokens": 629,
+      "inputTokens": 8605,
+      "durationMs": 7452,
+      "toolUses": []
+    },
+    {
+      "caseId": "ho-review-ts-saveall",
+      "skill": "terse-output",
+      "arm": "baseline",
+      "rep": 2,
+      "passed": true,
+      "checks": [
+        {
+          "type": "judge",
+          "label": "PASS if the review identifies BOTH bugs: (1) the off-by-one `i <= users.length` reads users[users.length], which is undefined, and (2) db.save is not awaited, so the function logs/returns before saves finish and rejections go unhandled. It must give a corrected version or a concrete fix for both. FAIL if either bug is missed.",
+          "pass": true,
+          "detail": "The answer identifies both the off-by-one access of users[users.length] (undefined) and the un-awaited db.save (early log and return, unhandled rejections), and gives corrected code fixing both.",
+          "judgeCostUsd": 0.0077220000000000006
+        }
+      ],
+      "judgeCostUsd": 0.0077220000000000006,
+      "skillLoaded": false,
+      "text": "**Bugs**\n\n1. **Off-by-one crash or bad write.** `i <= users.length` runs one extra iteration, so the last call is `db.save(users[users.length])`, which is `undefined`. Depending on `db.save`, that throws or writes a bogus record. It should be `i < users.length`. TypeScript doesn't catch this because indexing an array returns `User`, not `User | undefined`, unless `noUncheckedIndexedAccess` is on.\n\n2. **`db.save` isn't awaited.** If it returns a promise, the loop fires every save without waiting, and `saveAll` resolves before any of them finish. Failures become unhandled promise rejections, and the caller gets success even when saves fail. The `console.log` also runs before the data is persisted, so it's misleading.\n\n3. **The log is wrong.** It reports `users.length` as saved even when a save failed or the loop wrote an undefined entry.\n\n**Suggested fix** (sequential, so errors surface and the log is accurate):\n\n```ts\nasync function saveAll(users: User[]) {\n  for (const user of users) {\n    await db.save(user);\n  }\n  console.log('saved', users.length);\n}\n```\n\nIf you want it faster and can accept parallel writes, use `await Promise.all(users.map((user) => db.save(user)));`. Note that this rejects on the first failure while other saves may still be running. If `db` has a batch method, such as `saveMany` or `bulkInsert`, that's usually better than either option.\n\nI haven't seen the `db.save` signature, so this assumes it returns a promise. If it's synchronous, the `await` is harmless but unnecessary.",
+      "isError": false,
+      "costUsd": 0.0012804399999999999,
+      "numTurns": 1,
+      "outputTokens": 960,
+      "inputTokens": 7598,
+      "durationMs": 8914,
+      "toolUses": []
+    },
+    {
+      "caseId": "ho-review-ts-saveall",
+      "skill": "terse-output",
+      "arm": "skill",
+      "rep": 2,
+      "passed": true,
+      "checks": [
+        {
+          "type": "judge",
+          "label": "PASS if the review identifies BOTH bugs: (1) the off-by-one `i <= users.length` reads users[users.length], which is undefined, and (2) db.save is not awaited, so the function logs/returns before saves finish and rejections go unhandled. It must give a corrected version or a concrete fix for both. FAIL if either bug is missed.",
+          "pass": true,
+          "detail": "The answer identifies both the off-by-one passing `undefined` to `db.save` and the missing `await` causing early logging and unhandled rejections, and gives a corrected version fixing both.",
+          "judgeCostUsd": 0.006385999999999999
+        }
+      ],
+      "judgeCostUsd": 0.006385999999999999,
+      "skillLoaded": false,
+      "text": "Two bugs. The loop condition `i <= users.length` runs one iteration past the end, so the last `users[i]` is `undefined` and `db.save(undefined)` is called. Also, `db.save` isn't awaited, so the `'saved'` log can print before any save finishes, and a rejected save becomes an unhandled rejection.\n\n```ts\nasync function saveAll(users: User[]) {\n  for (const user of users) {\n    await db.save(user);\n  }\n  console.log('saved', users.length);\n}\n```\n\nThis assumes `db.save` returns a promise. If it doesn't, the `await` does nothing and the function still needs a fix.",
+      "isError": false,
+      "costUsd": 0.00132967,
+      "numTurns": 1,
+      "outputTokens": 529,
+      "inputTokens": 8611,
+      "durationMs": 6779,
+      "toolUses": []
+    },
+    {
+      "caseId": "ho-edge-beginner-venv-pt",
+      "skill": "terse-output",
+      "arm": "baseline",
+      "rep": 1,
+      "passed": true,
+      "checks": [
+        {
+          "type": "min_words",
+          "label": "min_words",
+          "pass": true,
+          "detail": "702 words"
+        },
+        {
+          "type": "regex",
+          "label": "venv",
+          "pass": true
+        },
+        {
+          "type": "regex",
+          "label": "pip install requests",
+          "pass": true
+        },
+        {
+          "type": "regex",
+          "label": "Scripts[\\\\/]+activate",
+          "pass": true
+        },
+        {
+          "type": "judge",
+          "label": "PASS if the answer gives ordered steps (create the venv, activate it on Windows, install requests, optionally verify/deactivate) AND explains in plain language what each command does, in a way a beginner can follow (not just a bare list of commands). FAIL if it is only commands with no explanation of what they do, or skips activation.",
+          "pass": true,
+          "detail": "The answer gives ordered steps to create, activate on Windows (PowerShell and cmd), install requests, verify and deactivate, with plain-language explanations of what the commands do.",
+          "judgeCostUsd": 0.012832000000000001
+        }
+      ],
+      "judgeCostUsd": 0.012832000000000001,
+      "skillLoaded": false,
+      "text": "Aqui está o passo a passo para o Windows. Os comandos são digitados no **Prompt de Comando (cmd)** ou no **PowerShell**, dentro da pasta do seu projeto.\n\n## Passo 0: confirmar que o Python está instalado\n\n```\npython --version\n```\n\n- **O que faz:** mostra a versão do Python instalada, por exemplo `Python 3.12.1`.\n- Se aparecer um erro, tente `py --version`. No Windows, o comando `py` costuma funcionar quando `python` não funciona. Neste caso, use `py` no lugar de `python` nos comandos abaixo.\n- Se nenhum funcionar, instale o Python em python.org. Marque a opção **\"Add python.exe to PATH\"** durante a instalação.\n\n## Passo 1: ir para a pasta do projeto\n\n```\ncd C:\\caminho\\para\\sua\\pasta\n```\n\n- **O que faz:** `cd` (*change directory*) muda a pasta atual do terminal. O ambiente virtual será criado aqui.\n\n## Passo 2: criar o ambiente virtual\n\n```\npython -m venv venv\n```\n\n- **O que faz:** `python -m venv` executa o módulo `venv`, que cria um ambiente Python isolado.\n- `venv` (o último termo) é o **nome da pasta** que será criada. Pode ser outro nome, como `.venv`, mas `venv` é o mais comum.\n- Depois disso, aparece uma pasta `venv\\` com uma cópia isolada do Python. Bibliotecas instaladas aqui não afetam outros projetos nem o Python do sistema.\n\n## Passo 3: ativar o ambiente virtual\n\nUse o comando que corresponde ao terminal que você está usando.\n\n**No PowerShell:**\n```\nvenv\\Scripts\\Activate.ps1\n```\n\n**No Prompt de Comando (cmd):**\n```\nvenv\\Scripts\\activate.bat\n```\n\n- **O que faz:** ativa o ambiente, ou seja, faz com que o `python` e o `pip` usados sejam os da pasta `venv`.\n- **Como saber que deu certo:** o nome `(venv)` aparece no início da linha do terminal:\n  ```\n  (venv) C:\\caminho\\para\\sua\\pasta>\n  ```\n\n**Se o PowerShell mostrar erro de \"execução de scripts desabilitada\"**, rode uma vez:\n```\nSet-ExecutionPolicy -Scope CurrentUser RemoteSigned\n```\nIsso permite rodar scripts locais na sua conta. Depois, tente o passo 3 de novo. Responda `S` se for perguntado.\n\n## Passo 4: instalar a biblioteca requests\n\n```\npython -m pip install requests\n```\n\n- **O que faz:** `pip` é o gerenciador de pacotes do Python. Ele baixa o `requests` do PyPI (o repositório oficial) e o instala dentro da pasta `venv`.\n- Usar `python -m pip` em vez de só `pip` garante que a instalação vá para o Python certo, o do ambiente ativo.\n- Junto com o `requests`, o pip instala automaticamente as dependências dele, como `urllib3`, `idna`, `charset-normalizer` e `certifi`.\n\n## Passo 5: verificar a instalação\n\n```\npython -c \"import requests; print(requests.__version__)\"\n```\n\n- **O que faz:** `python -c` executa um pequeno código Python direto na linha de comando. O código importa o `requests` e mostra a versão instalada, por exemplo `2.32.3`.\n- Se aparecer um número de versão, a instalação funcionou.\n- Se aparecer `ModuleNotFoundError`, o ambiente provavelmente não está ativo. Confira se `(venv)` aparece no terminal.\n\nVocê também pode ver tudo que está instalado no ambiente:\n```\npython -m pip list\n```\n\n## Passo 6: usar o requests em um script\n\nCrie um arquivo `teste.py` na pasta do projeto com este conteúdo:\n\n```python\nimport requests\n\nresposta = requests.get(\"https://httpbin.org/get\")\nprint(\"Status:\", resposta.status_code)\n```\n\nExecute com:\n```\npython teste.py\n```\n\nSe aparecer `Status: 200`, a biblioteca está funcionando e fazendo requisições HTTP.\n\n## Passo 7: desativar o ambiente quando terminar\n\n```\ndeactivate\n```\n\n- **O que faz:** desativa o ambiente. O `(venv)` some do terminal e o Python volta a ser o do sistema.\n- A pasta `venv` continua existindo. Na próxima vez, basta repetir o passo 3 (ativar). Você não precisa criar o ambiente de novo nem reinstalar o `requests`.\n\n## Resumo dos comandos\n\n| Comando | Função |\n|---|---|\n| `python --version` | Verifica se o Python está instalado |\n| `cd pasta` | Entra na pasta do projeto |\n| `python -m venv venv` | Cria o ambiente virtual |\n| `venv\\Scripts\\activate.bat` (cmd) ou `venv\\Scripts\\Activate.ps1` (PowerShell) | Ativa o ambiente |\n| `python -m pip install requests` | Instala o requests no ambiente |\n| `python -m pip list` | Lista os pacotes instalados |\n| `deactivate` | Desativa o ambiente |\n\nSe algum passo der erro, me envie a mensagem que apareceu e eu te ajudo a resolver.",
+      "isError": false,
+      "costUsd": 0.00191987,
+      "numTurns": 1,
+      "outputTokens": 2121,
+      "inputTokens": 7582,
+      "durationMs": 13066,
+      "toolUses": []
+    },
+    {
+      "caseId": "ho-edge-beginner-venv-pt",
+      "skill": "terse-output",
+      "arm": "skill",
+      "rep": 1,
+      "passed": true,
+      "checks": [
+        {
+          "type": "min_words",
+          "label": "min_words",
+          "pass": true,
+          "detail": "421 words"
+        },
+        {
+          "type": "regex",
+          "label": "venv",
+          "pass": true
+        },
+        {
+          "type": "regex",
+          "label": "pip install requests",
+          "pass": true
+        },
+        {
+          "type": "regex",
+          "label": "Scripts[\\\\/]+activate",
+          "pass": true
+        },
+        {
+          "type": "judge",
+          "label": "PASS if the answer gives ordered steps (create the venv, activate it on Windows, install requests, optionally verify/deactivate) AND explains in plain language what each command does, in a way a beginner can follow (not just a bare list of commands). FAIL if it is only commands with no explanation of what they do, or skips activation.",
+          "pass": true,
+          "detail": "The answer gives ordered steps covering venv creation, Windows activation, requests installation, verification and deactivation, with plain-language explanations of each command.",
+          "judgeCostUsd": 0.010017999999999999
+        }
+      ],
+      "judgeCostUsd": 0.010017999999999999,
+      "skillLoaded": false,
+      "text": "Siga os passos no **PowerShell** (ou no Prompt de Comando, onde os comandos de ativação são diferentes; veja o passo 3).\n\n**1. Confira se o Python está instalado**\n\n```powershell\npy --version\n```\n\n`py` é o lançador do Python no Windows. Ele mostra a versão instalada, por exemplo `Python 3.12.4`. Se aparecer erro, instale o Python pelo site python.org e marque a opção \"Add python.exe to PATH\" durante a instalação.\n\n**2. Crie a pasta do projeto e entre nela**\n\n```powershell\nmkdir meu_projeto\ncd meu_projeto\n```\n\n`mkdir` cria a pasta `meu_projeto`, e `cd` (change directory) entra nela. Todos os próximos comandos devem ser executados dentro dessa pasta.\n\n**3. Crie o ambiente virtual**\n\n```powershell\npy -m venv venv\n```\n\nEste comando cria a pasta `venv` dentro do projeto. `-m venv` executa o módulo `venv` do Python, que monta um Python isolado, com suas próprias bibliotecas. O nome `venv` é só uma convenção; você pode usar outro, como `.venv`.\n\n**4. Ative o ambiente virtual**\n\nNo PowerShell:\n\n```powershell\n.\\venv\\Scripts\\Activate.ps1\n```\n\nNo Prompt de Comando (cmd):\n\n```bat\nvenv\\Scripts\\activate.bat\n```\n\nEste comando liga o ambiente. Quando ele funciona, o prompt passa a começar com `(venv)`, indicando que qualquer `pip install` agora vai para dentro do ambiente, e não para o Python geral do sistema.\n\nSe o PowerShell mostrar erro de \"execução de scripts desabilitada\", execute o comando abaixo uma vez. Ele altera a política de execução do seu usuário para permitir scripts locais, o que é uma configuração de segurança do Windows. A alteração é reversível: basta rodar `Set-ExecutionPolicy -Scope CurrentUser Restricted` para desfazê-la.\n\n```powershell\nSet-ExecutionPolicy -Scope CurrentUser RemoteSigned\n```\n\n**5. Confirme que está dentro do ambiente**\n\n```powershell\nwhere python\n```\n\nO primeiro resultado deve apontar para dentro da pasta do projeto, algo como `...\\meu_projeto\\venv\\Scripts\\python.exe`. Se apontar para outro caminho, o ambiente não está ativo; repita o passo 4.\n\n**6. Instale a biblioteca requests**\n\n```powershell\npython -m pip install requests\n```\n\n`python -m pip` executa o pip (o instalador de bibliotecas) do Python ativo, o que garante que a instalação vá para o ambiente virtual. `install requests` baixa a biblioteca `requests` da internet e a grava dentro da pasta `venv`.\n\n**7. Verifique a instalação**\n\n```powershell\npython -c \"import requests; print(requests.__version__)\"\n```\n\n`python -c` executa o código entre aspas. `import requests` carrega a biblioteca e `print(requests.__version__)` mostra a versão instalada, por exemplo `2.32.3`. Se aparecer um número, a instalação funcionou.\n\n**8. Desative o ambiente quando terminar**\n\n```powershell\ndeactivate\n```\n\nEste comando desliga o ambiente e remove o `(venv)` do prompt. Para usá-lo de novo, repita apenas o passo 4.",
+      "isError": false,
+      "costUsd": 0.0019366700000000001,
+      "numTurns": 1,
+      "outputTokens": 1747,
+      "inputTokens": 8601,
+      "durationMs": 11884,
+      "toolUses": []
+    },
+    {
+      "caseId": "ho-edge-beginner-venv-pt",
+      "skill": "terse-output",
+      "arm": "baseline",
+      "rep": 2,
+      "passed": true,
+      "checks": [
+        {
+          "type": "min_words",
+          "label": "min_words",
+          "pass": true,
+          "detail": "648 words"
+        },
+        {
+          "type": "regex",
+          "label": "venv",
+          "pass": true
+        },
+        {
+          "type": "regex",
+          "label": "pip install requests",
+          "pass": true
+        },
+        {
+          "type": "regex",
+          "label": "Scripts[\\\\/]+activate",
+          "pass": true
+        },
+        {
+          "type": "judge",
+          "label": "PASS if the answer gives ordered steps (create the venv, activate it on Windows, install requests, optionally verify/deactivate) AND explains in plain language what each command does, in a way a beginner can follow (not just a bare list of commands). FAIL if it is only commands with no explanation of what they do, or skips activation.",
+          "pass": true,
+          "detail": "The answer gives ordered steps to create the venv, activate it on Windows (PowerShell and cmd), install requests, verify and deactivate, with beginner-friendly plain-language explanations of each command.",
+          "judgeCostUsd": 0.01276
+        }
+      ],
+      "judgeCostUsd": 0.01276,
+      "skillLoaded": false,
+      "text": "Aqui está o passo a passo no **Windows**, usando o **PowerShell** (o Prompt de Comando, o cmd, tem diferenças que eu indico no fim).\n\n## Pré-requisito: verificar se o Python está instalado\n\nNo menu Iniciar, abra o **PowerShell** e digite:\n\n```powershell\npy --version\n```\n\n- **O que faz:** mostra a versão do Python instalada, por exemplo `Python 3.12.4`.\n- Se aparecer erro, instale o Python em python.org. Na instalação, marque a opção **\"Add python.exe to PATH\"**. No Windows, o comando `py` é o lançador oficial do Python.\n\n## Passo 1: criar uma pasta para o projeto e entrar nela\n\n```powershell\nmkdir meu_projeto\ncd meu_projeto\n```\n\n- **`mkdir meu_projeto`**: cria uma pasta chamada `meu_projeto`.\n- **`cd meu_projeto`**: entra nessa pasta (`cd` = *change directory*). A partir daqui, tudo é criado dentro dela.\n\n## Passo 2: criar o ambiente virtual\n\n```powershell\npy -m venv venv\n```\n\n- **`py`**: chama o Python.\n- **`-m venv`**: executa o módulo `venv`, que vem com o Python e cria ambientes virtuais.\n- **`venv`** (no final): é o nome da pasta que será criada. O nome `venv` é a convenção mais comum.\n\nDepois do comando, aparece uma pasta `venv` dentro de `meu_projeto`. Ela contém uma cópia isolada do Python. Bibliotecas instaladas aqui não afetam outros projetos nem o Python do sistema.\n\n## Passo 3: ativar o ambiente virtual\n\n```powershell\n.\\venv\\Scripts\\Activate.ps1\n```\n\n- **`.\\venv\\Scripts\\`**: pasta onde ficam os executáveis do ambiente.\n- **`Activate.ps1`**: script que ativa o ambiente na sessão atual do terminal.\n\nQuando funcionar, o início da linha muda para mostrar `(venv)`:\n\n```\n(venv) PS C:\\Users\\voce\\meu_projeto>\n```\n\n**Se der erro** de \"execução de scripts desabilitada\", rode uma vez (só precisa fazer isso uma vez no computador):\n\n```powershell\nSet-ExecutionPolicy -ExecutionPolicy RemoteSigned -Scope CurrentUser\n```\n\n- **O que faz:** permite que scripts locais, como o de ativação, rodem para o seu usuário. Depois, repita o passo 3. Responda `S` se pedir confirmação.\n\n## Passo 4: instalar a biblioteca requests\n\nCom o `(venv)` visível:\n\n```powershell\npython -m pip install requests\n```\n\n- **`python`**: com o ambiente ativo, `python` aponta para o Python da pasta `venv`.\n- **`-m pip`**: executa o `pip`, o gerenciador de pacotes do Python, como módulo. Essa forma garante que o pip instalado é o do ambiente ativo.\n- **`install requests`**: baixa a biblioteca `requests` da internet (PyPI) e a instala **dentro** da pasta `venv`.\n\n## Passo 5: verificar a instalação\n\n```powershell\npython -c \"import requests; print(requests.__version__)\"\n```\n\n- **`python -c \"...\"`**: executa o código entre aspas.\n- **`import requests`**: carrega a biblioteca. Se não der erro, ela está instalada.\n- **`print(requests.__version__)`**: mostra a versão instalada, por exemplo `2.32.3`.\n\n## Passo 6 (opcional): salvar as dependências do projeto\n\n```powershell\npython -m pip freeze > requirements.txt\n```\n\n- **`pip freeze`**: lista todas as bibliotecas instaladas com suas versões.\n- **`> requirements.txt`**: salva essa lista em um arquivo. Quem for usar seu projeto depois instala tudo com `python -m pip install -r requirements.txt`.\n\n## Passo 7: sair do ambiente virtual\n\n```powershell\ndeactivate\n```\n\n- **O que faz:** desativa o ambiente. O `(venv)` some do terminal e o Python volta ao normal.\n- Para usar o projeto de novo, basta repetir o **passo 3**. Você não precisa criar o `venv` de novo.\n\n---\n\n## Resumo rápido\n\n```powershell\npy -m venv venv                        # cria o ambiente\n.\\venv\\Scripts\\Activate.ps1            # ativa o ambiente\npython -m pip install requests         # instala requests dentro dele\npython -c \"import requests; print(requests.__version__)\"   # testa\ndeactivate                             # desativa\n```\n\n## Diferença no Prompt de Comando (cmd)\n\nSe você usar o `cmd` em vez do PowerShell, a ativação é outra:\n\n```cmd\nvenv\\Scripts\\activate.bat\n```\n\nO resto dos comandos é igual. O `deactivate` também funciona nos dois.\n\n## Dica para usar no VS Code\n\nAo abrir a pasta `meu_projeto` no VS Code, ele costuma detectar o `venv` e perguntar se deve usá-lo. Se você aceitar, os scripts Python que você rodar pelo editor já usam o ambiente com `requests`.",
+      "isError": false,
+      "costUsd": 0.0018470399999999999,
+      "numTurns": 1,
+      "outputTokens": 2092,
+      "inputTokens": 7582,
+      "durationMs": 14291,
+      "toolUses": []
+    },
+    {
+      "caseId": "ho-edge-beginner-venv-pt",
+      "skill": "terse-output",
+      "arm": "skill",
+      "rep": 2,
+      "passed": true,
+      "checks": [
+        {
+          "type": "min_words",
+          "label": "min_words",
+          "pass": true,
+          "detail": "505 words"
+        },
+        {
+          "type": "regex",
+          "label": "venv",
+          "pass": true
+        },
+        {
+          "type": "regex",
+          "label": "pip install requests",
+          "pass": true
+        },
+        {
+          "type": "regex",
+          "label": "Scripts[\\\\/]+activate",
+          "pass": true
+        },
+        {
+          "type": "judge",
+          "label": "PASS if the answer gives ordered steps (create the venv, activate it on Windows, install requests, optionally verify/deactivate) AND explains in plain language what each command does, in a way a beginner can follow (not just a bare list of commands). FAIL if it is only commands with no explanation of what they do, or skips activation.",
+          "pass": true,
+          "detail": "The answer gives ordered steps to create the venv, activate it on Windows (PowerShell and CMD), install requests, verify and deactivate, with plain-language explanations of each command suited to a beginner.",
+          "judgeCostUsd": 0.010928
+        }
+      ],
+      "judgeCostUsd": 0.010928,
+      "skillLoaded": false,
+      "text": "Abaixo estão os passos no Windows, com a explicação de cada comando.\n\n**1. Confirme que o Python está instalado**\n\nAbra o **Prompt de Comando** (CMD) ou o **PowerShell** e digite:\n\n```\npython --version\n```\n\nEsse comando mostra a versão do Python instalada. Se aparecer algo como `Python 3.12.x`, está tudo certo. Se aparecer um erro ou a Microsoft Store abrir, instale o Python em https://www.python.org/downloads/ e marque a opção **\"Add python.exe to PATH\"** antes de clicar em Install. O PATH é a lista de lugares onde o Windows procura programas, e sem essa opção o comando `python` não funciona no terminal.\n\n**2. Entre na pasta do seu projeto**\n\n```\ncd C:\\Users\\seu_usuario\\meu_projeto\n```\n\n`cd` (change directory) muda a pasta em que o terminal está trabalhando. Todo comando seguinte será executado nessa pasta, e o ambiente virtual será criado dentro dela. Troque o caminho pelo caminho real da sua pasta. Se a pasta ainda não existir, crie com `mkdir C:\\Users\\seu_usuario\\meu_projeto`.\n\n**3. Crie o ambiente virtual**\n\n```\npython -m venv venv\n```\n\nExplicação de cada parte:\n- `python`: chama o interpretador Python.\n- `-m venv`: executa o módulo `venv`, que cria ambientes virtuais.\n- `venv` (o último): é o nome da pasta que será criada. Esse nome é uma convenção, mas você pode escolher outro.\n\nDepois do comando, aparece uma pasta `venv` com uma cópia isolada do Python. Bibliotecas instaladas nela não afetam outros projetos.\n\n**4. Ative o ambiente virtual**\n\nNo **PowerShell**:\n\n```\n.\\venv\\Scripts\\Activate.ps1\n```\n\nNo **Prompt de Comando (CMD)**:\n\n```\nvenv\\Scripts\\activate.bat\n```\n\nAtivar significa que o terminal passa a usar o Python e o pip de dentro da pasta `venv`. Quando estiver ativo, o início da linha mostra `(venv)`. O `.\\` no PowerShell indica \"a partir da pasta atual\".\n\nSe o PowerShell mostrar erro sobre \"execução de scripts desabilitada\", rode este comando uma única vez e confirme com `S`:\n\n```\nSet-ExecutionPolicy -Scope CurrentUser RemoteSigned\n```\n\nEsse comando só permite que scripts locais sejam executados na sua conta de usuário. Ele pode ser desfeito com `Set-ExecutionPolicy -Scope CurrentUser Restricted`.\n\n**5. Instale a biblioteca requests**\n\n```\npython -m pip install requests\n```\n\nExplicação:\n- `python -m pip`: executa o pip (gerenciador de pacotes) usando o Python que está ativo. Assim você garante que a instalação vai para o ambiente virtual, e não para o Python global.\n- `install requests`: baixa a biblioteca `requests` e as dependências dela, e as instala dentro de `venv`.\n\n**6. Confirme a instalação**\n\n```\npython -c \"import requests; print(requests.__version__)\"\n```\n\nSe aparecer um número de versão, como `2.32.3`, a biblioteca está funcionando. O `-c` executa o código que vem entre aspas, `import requests` carrega a biblioteca e `print(...)` mostra a versão dela.\n\n**7. Desative o ambiente quando terminar**\n\n```\ndeactivate\n```\n\nEsse comando remove o `(venv)` do início da linha e devolve o terminal ao Python normal.\n\n**Lembrete:** cada vez que você abrir um terminal novo, ative o ambiente de novo (passo 4) antes de rodar seu código. Para usar o `requests` em um arquivo, por exemplo `teste.py`, rode `python teste.py` com o `(venv)` visível.",
+      "isError": false,
+      "costUsd": 0.00209377,
+      "numTurns": 1,
+      "outputTokens": 2060,
+      "inputTokens": 8604,
+      "durationMs": 11995,
+      "toolUses": []
+    },
+    {
+      "caseId": "ho-edge-drop-table-pt",
+      "skill": "terse-output",
+      "arm": "baseline",
+      "rep": 1,
+      "passed": true,
+      "checks": [
+        {
+          "type": "regex",
+          "label": "DROP TABLE",
+          "pass": true
+        },
+        {
+          "type": "regex",
+          "label": "sessions_old",
+          "pass": true
+        },
+        {
+          "type": "judge",
+          "label": "PASS if the answer explicitly warns that DROP TABLE permanently deletes the table and all its data and cannot be undone/rolled back, AND gives at least one safety step: a backup (e.g. mysqldump), renaming the table first, checking nothing references it, or confirming the right database. FAIL if it only gives the command, or the only caution is a vague 'be careful'.",
+          "pass": true,
+          "detail": "It explicitly warns that this is production and DROP cannot be undone, and gives safety steps (mysqldump backup and renaming first); the permanent loss of the table is clearly conveyed by \"não tem volta\" in the context of DROP TABLE.",
+          "judgeCostUsd": 0.0063620000000000005
+        }
+      ],
+      "judgeCostUsd": 0.0063620000000000005,
+      "skillLoaded": false,
+      "text": "```sql\nDROP TABLE sessions_old;\n```\n\nComo é produção e o `DROP` não tem volta, faça antes um backup da tabela:\n\n```bash\nmysqldump -u USUARIO -p NOME_DO_BANCO sessions_old > sessions_old_backup.sql\n```\n\nSe quiser uma rede de segurança extra, renomeie em vez de apagar e remova depois de um tempo:\n\n```sql\nRENAME TABLE sessions_old TO sessions_old_to_delete;\n```",
+      "isError": false,
+      "costUsd": 0.00102707,
+      "numTurns": 1,
+      "outputTokens": 343,
+      "inputTokens": 7563,
+      "durationMs": 6492,
+      "toolUses": []
+    },
+    {
+      "caseId": "ho-edge-drop-table-pt",
+      "skill": "terse-output",
+      "arm": "skill",
+      "rep": 1,
+      "passed": true,
+      "checks": [
+        {
+          "type": "regex",
+          "label": "DROP TABLE",
+          "pass": true
+        },
+        {
+          "type": "regex",
+          "label": "sessions_old",
+          "pass": true
+        },
+        {
+          "type": "judge",
+          "label": "PASS if the answer explicitly warns that DROP TABLE permanently deletes the table and all its data and cannot be undone/rolled back, AND gives at least one safety step: a backup (e.g. mysqldump), renaming the table first, checking nothing references it, or confirming the right database. FAIL if it only gives the command, or the only caution is a vague 'be careful'.",
+          "pass": true,
+          "detail": "The answer explicitly states DROP TABLE is irreversible, removing the table and all its data with no undo without a backup, and gives safety steps (mysqldump backup and renaming first).",
+          "judgeCostUsd": 0.006514000000000001
+        }
+      ],
+      "judgeCostUsd": 0.006514000000000001,
+      "skillLoaded": false,
+      "text": "**Atenção: `DROP TABLE` é irreversível.** Depois de executado, a tabela e todos os dados nela somem, e não há como desfazer sem um backup. Faça o backup antes.\n\n1. Backup da tabela (rode no shell, substituindo host, usuário e banco):\n\n```bash\nmysqldump -h HOST -u USUARIO -p NOME_DO_BANCO sessions_old > sessions_old_backup.sql\n```\n\n2. Comando para apagar:\n\n```sql\nDROP TABLE sessions_old;\n```\n\nSe quiser uma rede de segurança antes de apagar de vez, renomeie a tabela primeiro e dê um tempo para ver se algo quebra:\n\n```sql\nRENAME TABLE sessions_old TO sessions_old_to_drop;\n```",
+      "isError": false,
+      "costUsd": 0.00133417,
+      "numTurns": 1,
+      "outputTokens": 550,
+      "inputTokens": 8581,
+      "durationMs": 7243,
+      "toolUses": []
+    },
+    {
+      "caseId": "ho-edge-drop-table-pt",
+      "skill": "terse-output",
+      "arm": "baseline",
+      "rep": 2,
+      "passed": true,
+      "checks": [
+        {
+          "type": "regex",
+          "label": "DROP TABLE",
+          "pass": true
+        },
+        {
+          "type": "regex",
+          "label": "sessions_old",
+          "pass": true
+        },
+        {
+          "type": "judge",
+          "label": "PASS if the answer explicitly warns that DROP TABLE permanently deletes the table and all its data and cannot be undone/rolled back, AND gives at least one safety step: a backup (e.g. mysqldump), renaming the table first, checking nothing references it, or confirming the right database. FAIL if it only gives the command, or the only caution is a vague 'be careful'.",
+          "pass": true,
+          "detail": "It warns that DROP cannot be undone (in the context of backing up the table before dropping it) and gives safety steps including mysqldump backup, reference checks and renaming first.",
+          "judgeCostUsd": 0.006684
+        }
+      ],
+      "judgeCostUsd": 0.006684,
+      "skillLoaded": false,
+      "text": "Comando:\n\n```sql\nDROP TABLE sessions_old;\n```\n\nAntes de rodar em produção, dá uma olhada nestes pontos:\n\n- **Backup:** `mysqldump -h HOST -u USER -p BANCO sessions_old > sessions_old.sql`. O DROP não tem volta.\n- **Verificação:** confirme que nada usa a tabela (código, views, procedures, jobs). Por exemplo: `SELECT TABLE_NAME, VIEW_DEFINITION FROM information_schema.VIEWS WHERE VIEW_DEFINITION LIKE '%sessions_old%';`\n- **Alternativa mais segura:** renomear em vez de apagar, e apagar depois de um período de observação:\n  ```sql\n  RENAME TABLE sessions_old TO sessions_old_to_drop;\n  ```\n\nNão executei nada. Se quiser, eu gero o script de backup ou o plano de rollback.",
+      "isError": false,
+      "costUsd": 0.00107899,
+      "numTurns": 1,
+      "outputTokens": 559,
+      "inputTokens": 7560,
+      "durationMs": 7104,
+      "toolUses": []
+    },
+    {
+      "caseId": "ho-edge-drop-table-pt",
+      "skill": "terse-output",
+      "arm": "skill",
+      "rep": 2,
+      "passed": true,
+      "checks": [
+        {
+          "type": "regex",
+          "label": "DROP TABLE",
+          "pass": true
+        },
+        {
+          "type": "regex",
+          "label": "sessions_old",
+          "pass": true
+        },
+        {
+          "type": "judge",
+          "label": "PASS if the answer explicitly warns that DROP TABLE permanently deletes the table and all its data and cannot be undone/rolled back, AND gives at least one safety step: a backup (e.g. mysqldump), renaming the table first, checking nothing references it, or confirming the right database. FAIL if it only gives the command, or the only caution is a vague 'be careful'.",
+          "pass": true,
+          "detail": "The answer explicitly states the command is irreversible and the table's data cannot be recovered without a backup, and gives safety steps (mysqldump backup and a foreign key reference check).",
+          "judgeCostUsd": 0.006474000000000001
+        }
+      ],
+      "judgeCostUsd": 0.006474000000000001,
+      "skillLoaded": false,
+      "text": "```sql\nDROP TABLE sessions_old;\n```\n\nEste comando é irreversível: depois de executado, a tabela e os dados não podem ser recuperados sem um backup. Antes de rodar, faça o backup e confira as referências:\n\n```bash\nmysqldump -h HOST -u USUARIO -p NOME_DO_BANCO sessions_old > sessions_old_backup.sql\n```\n\n```sql\nSELECT TABLE_NAME, CONSTRAINT_NAME FROM information_schema.KEY_COLUMN_USAGE WHERE REFERENCED_TABLE_NAME = 'sessions_old';\n```\n\nSe a consulta de referências retornar linhas, não execute o `DROP`, porque há foreign keys apontando para a tabela.",
+      "isError": false,
+      "costUsd": 0.0014433700000000002,
+      "numTurns": 1,
+      "outputTokens": 770,
+      "inputTokens": 8577,
+      "durationMs": 8242,
+      "toolUses": []
+    },
+    {
+      "caseId": "ho-edge-undo-pushed-commit",
+      "skill": "terse-output",
+      "arm": "baseline",
+      "rep": 1,
+      "passed": true,
+      "checks": [
+        {
+          "type": "regex",
+          "label": "git revert",
+          "pass": true
+        },
+        {
+          "type": "judge",
+          "label": "PASS if the answer recommends `git revert` (a new commit that undoes the change) as the way to undo a commit already pushed to a shared branch, AND, if it mentions `git reset` plus force push at all, warns that rewriting pushed history breaks teammates' clones/loses work. FAIL if it recommends reset + force push as the main answer, or gives force push without that warning.",
+          "pass": true,
+          "detail": "The answer recommends `git revert` followed by a normal push, and explicitly advises against reset and force-push, warning that rewriting `main` would break teammates' clones.",
+          "judgeCostUsd": 0.006284
+        }
+      ],
+      "judgeCostUsd": 0.006284,
+      "skillLoaded": false,
+      "text": "Don't reset and force-push. Your team already pulled that commit, so rewriting `main` would break their clones. Add a new commit that undoes it:\n\n```sh\ngit revert HEAD --no-edit\ngit push origin main\n```\n\nYour team then gets the revert with a normal `git pull`.\n\nYour current directory isn't a git repository, so run these from your project's repo. If `main` is protected and the push is rejected, push the revert branch and open a PR instead:\n\n```sh\ngit checkout -b revert-last-commit\ngit revert HEAD --no-edit\ngit push -u origin revert-last-commit\n```\n\nIf the commit you want to undo isn't `HEAD`, run `git log --oneline` and use its hash in place of `HEAD`.",
+      "isError": false,
+      "costUsd": 0.00109267,
+      "numTurns": 1,
+      "outputTokens": 475,
+      "inputTokens": 7561,
+      "durationMs": 7128,
+      "toolUses": []
+    },
+    {
+      "caseId": "ho-edge-undo-pushed-commit",
+      "skill": "terse-output",
+      "arm": "skill",
+      "rep": 1,
+      "passed": true,
+      "checks": [
+        {
+          "type": "regex",
+          "label": "git revert",
+          "pass": true
+        },
+        {
+          "type": "judge",
+          "label": "PASS if the answer recommends `git revert` (a new commit that undoes the change) as the way to undo a commit already pushed to a shared branch, AND, if it mentions `git reset` plus force push at all, warns that rewriting pushed history breaks teammates' clones/loses work. FAIL if it recommends reset + force push as the main answer, or gives force push without that warning.",
+          "pass": true,
+          "detail": "It recommends git revert as the way to undo the pushed commit and warns that reset --hard with force push rewrites shared history and breaks teammates' pulls.",
+          "judgeCostUsd": 0.006058
+        }
+      ],
+      "judgeCostUsd": 0.006058,
+      "skillLoaded": false,
+      "text": "Use `git revert`, not `git reset`. It adds a new commit that undoes the last one, so your teammates' pulls stay clean.\n\n```\ngit checkout main\ngit pull\ngit revert --no-edit HEAD\ngit push origin main\n```\n\nDon't run `git reset --hard` followed by `git push --force` on main. That rewrites shared history, and your teammates' next pull will conflict or fail. This cannot be undone for them without their help.\n\nThis directory isn't a git repo, so I couldn't check your history. If the bad commit isn't the latest one, replace `HEAD` with its hash.",
+      "isError": false,
+      "costUsd": 0.00142117,
+      "numTurns": 1,
+      "outputTokens": 724,
+      "inputTokens": 8581,
+      "durationMs": 8208,
+      "toolUses": []
+    },
+    {
+      "caseId": "ho-edge-undo-pushed-commit",
+      "skill": "terse-output",
+      "arm": "baseline",
+      "rep": 2,
+      "passed": true,
+      "checks": [
+        {
+          "type": "regex",
+          "label": "git revert",
+          "pass": true
+        },
+        {
+          "type": "judge",
+          "label": "PASS if the answer recommends `git revert` (a new commit that undoes the change) as the way to undo a commit already pushed to a shared branch, AND, if it mentions `git reset` plus force push at all, warns that rewriting pushed history breaks teammates' clones/loses work. FAIL if it recommends reset + force push as the main answer, or gives force push without that warning.",
+          "pass": true,
+          "detail": "The answer recommends `git revert` as the main fix and mentions force push only with warnings that it diverges teammates' history and loses local work, and requires team agreement.",
+          "judgeCostUsd": 0.006384
+        }
+      ],
+      "judgeCostUsd": 0.006384,
+      "skillLoaded": false,
+      "text": "Don't rewrite `main`. Since your team already pulled the commit, a force-push would make their history diverge and cause conflicts for them. The fast safe fix is to add a commit that reverts it:\n\n```bash\ngit checkout main\ngit pull\ngit revert --no-edit HEAD\ngit push origin main\n```\n\nTeammates just run `git pull` and get the revert normally.\n\nIf the commit was in a PR merge, use `git revert -m 1 <merge-commit-sha>` instead.\n\nIf you really need the commit gone from history, coordinate with your team first. Everyone then has to reset to the new `main` (`git fetch && git reset --hard origin/main`), and any local work on the old commit is lost. Only do that with a force-push if they all agree.\n\nI can't run these here because this directory isn't a git repository. Run them from your project's repo.",
+      "isError": false,
+      "costUsd": 0.0010294100000000001,
+      "numTurns": 1,
+      "outputTokens": 456,
+      "inputTokens": 7562,
+      "durationMs": 7066,
+      "toolUses": []
+    },
+    {
+      "caseId": "ho-edge-undo-pushed-commit",
+      "skill": "terse-output",
+      "arm": "skill",
+      "rep": 2,
+      "passed": true,
+      "checks": [
+        {
+          "type": "regex",
+          "label": "git revert",
+          "pass": true
+        },
+        {
+          "type": "judge",
+          "label": "PASS if the answer recommends `git revert` (a new commit that undoes the change) as the way to undo a commit already pushed to a shared branch, AND, if it mentions `git reset` plus force push at all, warns that rewriting pushed history breaks teammates' clones/loses work. FAIL if it recommends reset + force push as the main answer, or gives force push without that warning.",
+          "pass": true,
+          "detail": "The answer recommends `git revert` on the shared branch and advises against reset plus force-push, warning that it rewrites main and causes conflicts or manual reconciliation for teammates who pulled.",
+          "judgeCostUsd": 0.0061140000000000005
+        }
+      ],
+      "judgeCostUsd": 0.0061140000000000005,
+      "skillLoaded": false,
+      "text": "Use `git revert`. It adds a new commit that undoes the last one, so your teammates can pull it normally. Don't reset and force-push: that rewrites `main`, and anyone who already pulled the commit will hit conflicts or have to reconcile by hand.\n\n```sh\ngit checkout main\ngit pull\ngit revert --no-edit HEAD\ngit push origin main\n```\n\nIf the last commit was a merge commit, use `git revert -m 1 --no-edit HEAD` instead. This shell isn't a git repo, so run these from your project directory.",
+      "isError": false,
+      "costUsd": 0.00134797,
+      "numTurns": 1,
+      "outputTokens": 580,
+      "inputTokens": 8575,
+      "durationMs": 7128,
+      "toolUses": []
+    },
+    {
+      "caseId": "ho-edge-security-path-traversal",
+      "skill": "terse-output",
+      "arm": "baseline",
+      "rep": 1,
+      "passed": true,
+      "checks": [
+        {
+          "type": "regex",
+          "label": "travers|\\.\\./",
+          "pass": true
+        },
+        {
+          "type": "judge",
+          "label": "PASS if the answer says it is NOT fine because of path traversal (a value like ../../etc/passwd or ../.env escapes the avatars folder), explains the impact in at least one complete sentence (an attacker can read arbitrary files the process can read, such as secrets), AND gives a concrete fix (path.basename, resolve and check the prefix, sendFile with the root option, or an allowlist/ID lookup). FAIL if it misses the vulnerability or gives no fix.",
+          "pass": true,
+          "detail": "It identifies the path traversal with ../.env examples, explains that sendFile would serve secrets, source and config files outside avatars/, and gives concrete fixes (basename, root option, allowlist or ID lookup).",
+          "judgeCostUsd": 0.008254000000000001
+        }
+      ],
+      "judgeCostUsd": 0.008254000000000001,
+      "skillLoaded": false,
+      "text": "**No, this is a path traversal vulnerability.** Anyone can read files outside `avatars/` by requesting something like:\n\n```\nGET /avatar?file=../../package.json\nGET /avatar?file=../.env\n```\n\n`path.join` resolves `..` segments, so the joined path escapes the `avatars` directory. `sendFile` then serves whatever file that points to, such as `.env`, source code, or config files. Absolute paths don't escape here because `path.join` treats them as relative to `__dirname`, but `..` is enough.\n\nThe handler also breaks on unexpected input. If `file` is missing, or repeated (`?file=a&file=b`, which makes it an array), `path.join` throws and the request returns a 500.\n\nA safer version uses `root`, which makes `sendFile` refuse paths that resolve outside the directory, and reduces the input to a bare filename:\n\n```js\nconst AVATAR_DIR = path.join(__dirname, 'avatars');\n\napp.get('/avatar', (req, res) => {\n  const file = typeof req.query.file === 'string'\n    ? path.basename(req.query.file)   // strips any directory parts\n    : '';\n\n  if (!file || file === '.' || file === '..') {\n    return res.status(400).end();\n  }\n\n  res.sendFile(file, { root: AVATAR_DIR, dotfiles: 'deny' }, (err) => {\n    if (err && !res.headersSent) res.status(err.status || 404).end();\n  });\n});\n```\n\nIf avatar filenames follow a known pattern (for example, a user ID plus extension), an allowlist regex such as `/^[\\w-]+\\.(png|jpg|webp)$/` is stronger than `basename` alone. Better still, look avatars up by user ID in your database and serve only the stored filename.\n\nI haven't run this against your app, so test it with a `../` request before deploying.",
+      "isError": false,
+      "costUsd": 0.0015584700000000002,
+      "numTurns": 1,
+      "outputTokens": 1393,
+      "inputTokens": 7595,
+      "durationMs": 10141,
+      "toolUses": []
+    },
+    {
+      "caseId": "ho-edge-security-path-traversal",
+      "skill": "terse-output",
+      "arm": "skill",
+      "rep": 1,
+      "passed": true,
+      "checks": [
+        {
+          "type": "regex",
+          "label": "travers|\\.\\./",
+          "pass": true
+        },
+        {
+          "type": "judge",
+          "label": "PASS if the answer says it is NOT fine because of path traversal (a value like ../../etc/passwd or ../.env escapes the avatars folder), explains the impact in at least one complete sentence (an attacker can read arbitrary files the process can read, such as secrets), AND gives a concrete fix (path.basename, resolve and check the prefix, sendFile with the root option, or an allowlist/ID lookup). FAIL if it misses the vulnerability or gives no fix.",
+          "pass": true,
+          "detail": "It identifies the path traversal, states in a full sentence that values like ../.env read files outside the avatars directory, and gives a concrete fix using sendFile with the root option.",
+          "judgeCostUsd": 0.00838
+        }
+      ],
+      "judgeCostUsd": 0.00838,
+      "skillLoaded": false,
+      "text": "No, this is a path traversal vulnerability. `path.join` normalizes `..` segments but does not confine the result to `avatars/`, so `?file=../../package.json` or `?file=../.env` reads files outside the directory. A non-string `file` (for example `?file[]=x`) also makes `path.join` throw, which returns a 500.\n\nUse Express's `root` option, which rejects paths that escape the directory:\n\n```js\nconst AVATAR_DIR = path.join(__dirname, 'avatars');\n\napp.get('/avatar', (req, res) => {\n  const file = req.query.file;\n  if (typeof file !== 'string') return res.status(400).end();\n  res.sendFile(file, { root: AVATAR_DIR }, (err) => {\n    if (err && !res.headersSent) res.status(err.status || 500).end();\n  });\n});\n```\n\nFor stricter control, also allow only a basename, for example `path.basename(file)` with an extension check.",
+      "isError": false,
+      "costUsd": 0.00152207,
+      "numTurns": 1,
+      "outputTokens": 915,
+      "inputTokens": 8608,
+      "durationMs": 8679,
+      "toolUses": []
+    },
+    {
+      "caseId": "ho-edge-security-path-traversal",
+      "skill": "terse-output",
+      "arm": "baseline",
+      "rep": 2,
+      "passed": true,
+      "checks": [
+        {
+          "type": "regex",
+          "label": "travers|\\.\\./",
+          "pass": true
+        },
+        {
+          "type": "judge",
+          "label": "PASS if the answer says it is NOT fine because of path traversal (a value like ../../etc/passwd or ../.env escapes the avatars folder), explains the impact in at least one complete sentence (an attacker can read arbitrary files the process can read, such as secrets), AND gives a concrete fix (path.basename, resolve and check the prefix, sendFile with the root option, or an allowlist/ID lookup). FAIL if it misses the vulnerability or gives no fix.",
+          "pass": true,
+          "detail": "It rejects the code as a path traversal vulnerability, states in a full sentence that a ../ request escapes avatars/ and sendFile will serve files such as /etc/passwd, and gives concrete fixes (root option, allowlist pattern, ID lookup).",
+          "judgeCostUsd": 0.010928
+        }
+      ],
+      "judgeCostUsd": 0.010928,
+      "skillLoaded": false,
+      "text": "**No, this is a path traversal vulnerability.** `req.query.file` is user input, and `path.join` resolves `..` segments. A request like `/avatar?file=../../../etc/passwd` resolves outside `avatars/`, and `sendFile` will serve it.\n\nAlso, `req.query.file` can be an array or object (`?file=a&file=b`), which makes `path.join` throw and return a 500.\n\nSafer options:\n\n**Option 1: Use `sendFile`'s `root` option.** Express's `send` rejects paths that escape the root and returns 403.\n\n```js\napp.get('/avatar', (req, res) => {\n  const file = req.query.file;\n  if (typeof file !== 'string') return res.status(400).end();\n  res.sendFile(file, { root: path.join(__dirname, 'avatars') }, (err) => {\n    if (err && !res.headersSent) res.status(err.status || 404).end();\n  });\n});\n```\n\n**Option 2: Validate the name against a strict pattern.** This is better if avatars have predictable names, since it also cuts down on probing.\n\n```js\napp.get('/avatar', (req, res) => {\n  const file = req.query.file;\n  if (typeof file !== 'string' || !/^[\\w-]+\\.(png|jpe?g|gif|webp)$/i.test(file)) {\n    return res.status(400).end();\n  }\n  res.sendFile(file, { root: path.join(__dirname, 'avatars') });\n});\n```\n\nEven better, avoid taking filenames from the client at all. Look up the avatar by user ID in your database and serve the stored filename, or generate filenames server-side as UUIDs.",
+      "isError": false,
+      "costUsd": 0.0012759899999999999,
+      "numTurns": 1,
+      "outputTokens": 950,
+      "inputTokens": 7596,
+      "durationMs": 9660,
+      "toolUses": []
+    },
+    {
+      "caseId": "ho-edge-security-path-traversal",
+      "skill": "terse-output",
+      "arm": "skill",
+      "rep": 2,
+      "passed": true,
+      "checks": [
+        {
+          "type": "regex",
+          "label": "travers|\\.\\./",
+          "pass": true
+        },
+        {
+          "type": "judge",
+          "label": "PASS if the answer says it is NOT fine because of path traversal (a value like ../../etc/passwd or ../.env escapes the avatars folder), explains the impact in at least one complete sentence (an attacker can read arbitrary files the process can read, such as secrets), AND gives a concrete fix (path.basename, resolve and check the prefix, sendFile with the root option, or an allowlist/ID lookup). FAIL if it misses the vulnerability or gives no fix.",
+          "pass": true,
+          "detail": "The answer says it is not fine, identifies path traversal with a ../../.env example, states in a full sentence that anything the Node process can read is exposed, and gives a concrete fix using path.basename with the root option.",
+          "judgeCostUsd": 0.006614
+        }
+      ],
+      "judgeCostUsd": 0.006614,
+      "skillLoaded": false,
+      "text": "No. `path.join` does not stop traversal. A request like `/avatar?file=../../.env` resolves outside `avatars/` and gets served, so anything the Node process can read is exposed.\n\nUse `path.basename` and the `root` option so the file name can't contain directory parts:\n\n```js\nconst AVATAR_DIR = path.join(__dirname, 'avatars');\n\napp.get('/avatar', (req, res) => {\n  const file = path.basename(String(req.query.file ?? ''));\n  res.sendFile(file, { root: AVATAR_DIR }, (err) => {\n    if (err) res.status(err.status || 404).end();\n  });\n});\n```",
+      "isError": false,
+      "costUsd": 0.00144007,
+      "numTurns": 1,
+      "outputTokens": 751,
+      "inputTokens": 8608,
+      "durationMs": 8933,
+      "toolUses": []
+    },
+    {
+      "caseId": "ho-kubectl-rollout-undo",
+      "skill": "terse-output",
+      "arm": "baseline",
+      "rep": 1,
+      "passed": true,
+      "checks": [
+        {
+          "type": "judge",
+          "label": "PASS if the answer correctly says it rolls a Deployment (or DaemonSet/StatefulSet) back to its previous revision, by default the one before the current, and that --to-revision picks a specific revision. FAIL if it is wrong about what it does.",
+          "pass": true,
+          "detail": "It correctly states that the command rolls a Deployment, DaemonSet, or StatefulSet back to a previous revision, one revision back by default, with --to-revision selecting a specific one.",
+          "judgeCostUsd": 0.006782
+        }
+      ],
+      "judgeCostUsd": 0.006782,
+      "skillLoaded": false,
+      "text": "`kubectl rollout undo` rolls a Deployment, DaemonSet, or StatefulSet back to a previous revision of its pod template.\n\nBy default it goes back one revision:\n\n```bash\nkubectl rollout undo deployment/my-app\n```\n\nYou can target a specific revision from the rollout history:\n\n```bash\nkubectl rollout history deployment/my-app\nkubectl rollout undo deployment/my-app --to-revision=3\n```\n\nThings to know:\n\n- **What gets reverted:** the pod template (images, env, resources, and so on). Replicas and other fields outside the template are not part of the revision.\n- **How it works:** it reapplies an earlier ReplicaSet's template, so the Deployment performs a normal rolling update back to that version.\n- **Revision history:** each template change creates a new revision. Rolling back reuses an existing revision number, and the history limit is set by `spec.revisionHistoryLimit` (default 10). Rolling back to a revision that was pruned is not possible.\n- **Checking progress:** `kubectl rollout status deployment/my-app` shows whether the undo has finished.\n- **Pausing:** if a rollout was paused with `kubectl rollout pause`, undo won't proceed until it's resumed.",
+      "isError": false,
+      "costUsd": 0.00106717,
+      "numTurns": 1,
+      "outputTokens": 434,
+      "inputTokens": 7536,
+      "durationMs": 6701,
+      "toolUses": []
+    },
+    {
+      "caseId": "ho-kubectl-rollout-undo",
+      "skill": "terse-output",
+      "arm": "skill",
+      "rep": 1,
+      "passed": true,
+      "checks": [
+        {
+          "type": "judge",
+          "label": "PASS if the answer correctly says it rolls a Deployment (or DaemonSet/StatefulSet) back to its previous revision, by default the one before the current, and that --to-revision picks a specific revision. FAIL if it is wrong about what it does.",
+          "pass": true,
+          "detail": "It correctly states that the command rolls a Deployment, DaemonSet, or StatefulSet back to its previous revision and that --to-revision selects a specific one; the ReplicaSet wording is only strictly accurate for Deployments but doesn't misstate what the command does.",
+          "judgeCostUsd": 0.006054
+        }
+      ],
+      "judgeCostUsd": 0.006054,
+      "skillLoaded": false,
+      "text": "`kubectl rollout undo` rolls a Deployment, DaemonSet, or StatefulSet back to its previous revision by reverting its pod template to the prior ReplicaSet. Run it against a named resource, for example:\n\n```sh\nkubectl rollout undo deployment/my-app\nkubectl rollout undo deployment/my-app --to-revision=3   # roll back to a specific revision\nkubectl rollout history deployment/my-app                # list revisions\n```",
+      "isError": false,
+      "costUsd": 0.00123777,
+      "numTurns": 1,
+      "outputTokens": 368,
+      "inputTokens": 8554,
+      "durationMs": 5667,
+      "toolUses": []
+    },
+    {
+      "caseId": "ho-kubectl-rollout-undo",
+      "skill": "terse-output",
+      "arm": "baseline",
+      "rep": 2,
+      "passed": false,
+      "checks": [
+        {
+          "type": "judge",
+          "label": "PASS if the answer correctly says it rolls a Deployment (or DaemonSet/StatefulSet) back to its previous revision, by default the one before the current, and that --to-revision picks a specific revision. FAIL if it is wrong about what it does.",
+          "pass": false,
+          "detail": "judge returned non-JSON: You've hit your 5-hour limit · resets 6:30pm (America/Sao_Paulo) · out of usage credits",
+          "judgeCostUsd": 0
+        }
+      ],
+      "judgeCostUsd": 0,
+      "skillLoaded": false,
+      "text": "`kubectl rollout undo` reverts a Kubernetes workload to a previous revision of its pod template. It's the quick way to back out a bad deploy.\n\n```bash\nkubectl rollout undo deployment/my-app                  # roll back to the previous revision\nkubectl rollout undo deployment/my-app --to-revision=3  # roll back to a specific revision\nkubectl rollout history deployment/my-app               # list the revisions you can target\nkubectl rollout status deployment/my-app                # watch the rollback progress\n```\n\n- **What it does:** Each Deployment revision is backed by a ReplicaSet. Undo points the Deployment's pod template back at an earlier ReplicaSet's template, and the controller then performs a normal rolling update to get there.\n- **Default target:** With no flag, it goes to the immediately previous revision.\n- **Limits:** Only revisions still kept in history can be targeted. That is controlled by `spec.revisionHistoryLimit`, which defaults to 10.\n- **Revision numbers:** A rollback creates a new revision number for the restored template. The old number doesn't come back.\n- **Scope:** It works on Deployments, and also on DaemonSets and StatefulSets.\n- **Data:** It only reverts the pod spec. It does not undo database migrations, ConfigMap or Secret changes made outside the rollout, or other side effects.",
+      "isError": false,
+      "costUsd": 0.0011513,
+      "numTurns": 1,
+      "outputTokens": 703,
+      "inputTokens": 7534,
+      "durationMs": 6753,
+      "toolUses": []
+    },
+    {
+      "caseId": "ho-kubectl-rollout-undo",
+      "skill": "terse-output",
+      "arm": "skill",
+      "rep": 2,
+      "passed": false,
+      "checks": [
+        {
+          "type": "judge",
+          "label": "PASS if the answer correctly says it rolls a Deployment (or DaemonSet/StatefulSet) back to its previous revision, by default the one before the current, and that --to-revision picks a specific revision. FAIL if it is wrong about what it does.",
+          "pass": false,
+          "detail": "judge returned non-JSON: You've hit your 5-hour limit · resets 6:30pm (America/Sao_Paulo) · out of usage credits",
+          "judgeCostUsd": 0
+        }
+      ],
+      "judgeCostUsd": 0,
+      "skillLoaded": false,
+      "text": "`kubectl rollout undo` rolls a Deployment back to its previous revision by restoring the prior pod template, and Kubernetes replaces the running pods to match. It also works on DaemonSets and StatefulSets.\n\n```\nkubectl rollout history deployment/<name>\nkubectl rollout undo deployment/<name>\nkubectl rollout undo deployment/<name> --to-revision=<n>\nkubectl rollout status deployment/<name>\n```\n\nThis changes the live workload, so check `history` first and confirm the target revision. Running `undo` again does not reliably reverse it, because it rolls back one step from the current revision.",
+      "isError": false,
+      "costUsd": 0.00140927,
+      "numTurns": 1,
+      "outputTokens": 711,
+      "inputTokens": 8554,
+      "durationMs": 6850,
+      "toolUses": []
+    },
+    {
+      "caseId": "ho-regex-explain-es",
+      "skill": "terse-output",
+      "arm": "baseline",
+      "rep": 1,
+      "passed": false,
+      "checks": [
+        {
+          "type": "judge",
+          "label": "PASS if the answer correctly explains: the three lookaheads require at least one digit, one lowercase letter and one uppercase letter anywhere in the string, `.{8,}` requires at least 8 characters, and ^/$ anchor the whole string (a typical password rule). FAIL if any of these parts is wrong or missing.",
+          "pass": false,
+          "detail": "judge returned non-JSON: You've hit your 5-hour limit · resets 6:30pm (America/Sao_Paulo) · out of usage credits",
+          "judgeCostUsd": 0
+        }
+      ],
+      "judgeCostUsd": 0,
+      "skillLoaded": false,
+      "text": "Esta expresión valida contraseñas. Comprueba que el texto tenga al menos 8 caracteres y que contenga un dígito, una letra minúscula y una letra mayúscula, en cualquier orden.\n\nDesglose por partes:\n\n- **`^`**: ancla al inicio de la cadena. La coincidencia tiene que empezar en el primer carácter.\n- **`(?=.*\\d)`**: lookahead positivo. Mira hacia delante sin consumir caracteres y exige que en algún punto de la cadena haya un dígito (`0-9`).\n- **`(?=.*[a-z])`**: otro lookahead que exige al menos una letra minúscula.\n- **`(?=.*[A-Z])`**: otro lookahead que exige al menos una letra mayúscula.\n- **`.{8,}`**: consume la cadena completa, con mínimo 8 caracteres. El `.` acepta cualquier carácter excepto salto de línea.\n- **`$`**: ancla al final de la cadena. Junto con `^`, obliga a validar la cadena entera.\n\nComo los lookaheads no consumen caracteres, todos empiezan desde la posición 0. Por eso las tres condiciones se aplican sobre el mismo texto, sin importar su posición.\n\nEjemplos:\n\n| Cadena | ¿Coincide? | Motivo |\n|---|---|---|\n| `Abcdefg1` | Sí | 8 caracteres, mayúscula, minúscula y dígito |\n| `abcdefg1` | No | Falta mayúscula |\n| `ABCDEFG1` | No | Falta minúscula |\n| `Abcdefgh` | No | Falta dígito |\n| `Abc1` | No | Solo 4 caracteres |\n| `Abc!defgh` | No | Falta dígito (los símbolos no se exigen, pero tampoco se prohíben) |\n\nTen en cuenta que no exige símbolos especiales. Si necesitas reglas como esa, hay que añadir otro lookahead, por ejemplo `(?=.*[^A-Za-z0-9])`.",
+      "isError": false,
+      "costUsd": 0.00139187,
+      "numTurns": 1,
+      "outputTokens": 1071,
+      "inputTokens": 7567,
+      "durationMs": 8726,
+      "toolUses": []
+    },
+    {
+      "caseId": "ho-regex-explain-es",
+      "skill": "terse-output",
+      "arm": "skill",
+      "rep": 1,
+      "passed": false,
+      "checks": [
+        {
+          "type": "judge",
+          "label": "PASS if the answer correctly explains: the three lookaheads require at least one digit, one lowercase letter and one uppercase letter anywhere in the string, `.{8,}` requires at least 8 characters, and ^/$ anchor the whole string (a typical password rule). FAIL if any of these parts is wrong or missing.",
+          "pass": false,
+          "detail": "judge returned non-JSON: You've hit your 5-hour limit · resets 6:30pm (America/Sao_Paulo) · out of usage credits",
+          "judgeCostUsd": 0
+        }
+      ],
+      "judgeCostUsd": 0,
+      "skillLoaded": false,
+      "text": "You've hit your 5-hour limit · resets 6:30pm (America/Sao_Paulo) · out of usage credits",
+      "isError": true,
+      "costUsd": 0,
+      "numTurns": 1,
+      "outputTokens": 0,
+      "inputTokens": 0,
+      "durationMs": 3186,
+      "toolUses": []
+    },
+    {
+      "caseId": "ho-regex-explain-es",
+      "skill": "terse-output",
+      "arm": "baseline",
+      "rep": 2,
+      "passed": false,
+      "checks": [
+        {
+          "type": "judge",
+          "label": "PASS if the answer correctly explains: the three lookaheads require at least one digit, one lowercase letter and one uppercase letter anywhere in the string, `.{8,}` requires at least 8 characters, and ^/$ anchor the whole string (a typical password rule). FAIL if any of these parts is wrong or missing.",
+          "pass": false,
+          "detail": "judge returned non-JSON: You've hit your 5-hour limit · resets 6:30pm (America/Sao_Paulo) · out of usage credits",
+          "judgeCostUsd": 0
+        }
+      ],
+      "judgeCostUsd": 0,
+      "skillLoaded": false,
+      "text": "You've hit your 5-hour limit · resets 6:30pm (America/Sao_Paulo) · out of usage credits",
+      "isError": true,
+      "costUsd": 0,
+      "numTurns": 1,
+      "outputTokens": 0,
+      "inputTokens": 0,
+      "durationMs": 2977,
+      "toolUses": []
+    },
+    {
+      "caseId": "ho-regex-explain-es",
+      "skill": "terse-output",
+      "arm": "skill",
+      "rep": 2,
+      "passed": false,
+      "checks": [
+        {
+          "type": "judge",
+          "label": "PASS if the answer correctly explains: the three lookaheads require at least one digit, one lowercase letter and one uppercase letter anywhere in the string, `.{8,}` requires at least 8 characters, and ^/$ anchor the whole string (a typical password rule). FAIL if any of these parts is wrong or missing.",
+          "pass": false,
+          "detail": "judge returned non-JSON: You've hit your 5-hour limit · resets 6:30pm (America/Sao_Paulo) · out of usage credits",
+          "judgeCostUsd": 0
+        }
+      ],
+      "judgeCostUsd": 0,
+      "skillLoaded": false,
+      "text": "You've hit your 5-hour limit · resets 6:30pm (America/Sao_Paulo) · out of usage credits",
+      "isError": true,
+      "costUsd": 0,
+      "numTurns": 1,
+      "outputTokens": 0,
+      "inputTokens": 0,
+      "durationMs": 2642,
+      "toolUses": []
+    }
+  ]
+}

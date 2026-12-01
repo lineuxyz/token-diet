@@ -7,8 +7,18 @@ the save-then-search pattern from SKILL.md instead of retrying variants.
 Save-then-search, the pattern that works for any command:
 
 ```bash
-CMD > /tmp/out.log 2>&1; echo "exit=$?"; grep -n -E 'error|fail|warn' -i /tmp/out.log | head -40
+CMD > /tmp/out.log 2>&1; echo "exit=$?"; grep -n -i -E 'error|fail|warn' /tmp/out.log | head -40
 ```
+
+Two rules for every row below:
+
+- **A failure must stay visible.** A pipe into `head`, `tail` or `grep` hides the command's exit
+  code, and a filter can print nothing when the run failed. Use save-then-search with
+  `echo "exit=$?"`, or run `set -o pipefail` first, and keep `error|Error|FAIL` in any grep.
+  Never read "no output" as "no problems" without the exit code.
+- **Quiet flags hide information.** `--no-audit` hides vulnerability notices and `--quiet` hides
+  warnings. Use them only for routine runs; when the user asks about security, warnings or
+  upgrades, run without them and report what they show.
 
 ## git
 
@@ -27,14 +37,14 @@ CMD > /tmp/out.log 2>&1; echo "exit=$?"; grep -n -E 'error|fail|warn' -i /tmp/ou
 
 | Instead of | Run | Keeps |
 |---|---|---|
-| `npm install` | `npm ci --no-audit --no-fund --loglevel=error` | errors only |
+| `npm install` | `npm install --no-audit --no-fund --loglevel=error` (keeps `npm install` semantics; `npm ci` is a different command that needs a lockfile) | errors only; vulnerability notices hidden, see the rule above |
 | `pnpm install` | `pnpm install --reporter=silent` | errors only |
 | `yarn install` | `yarn install --silent` (Yarn 1) | errors only |
 | `npm test` | `npm test --silent` (hides npm's own banner) plus save-then-search | runner output |
 | `npx vitest` | `npx vitest run --reporter=dot` | a dot per test, full detail for failures |
 | `npx jest` | `npx jest --silent` (hides `console.*` from tests), one file: `npx jest path/to/file.test.ts` | failures and summary |
-| `npx tsc` | `npx tsc --noEmit --pretty false \| head -50` | one line per type error |
-| `npx eslint .` | `npx eslint . --quiet` | errors only, no warnings |
+| `npx tsc` | `npx tsc --noEmit --pretty false > /tmp/tsc.log 2>&1; echo "exit=$?"; head -50 /tmp/tsc.log` | exit code, then one line per type error |
+| `npx eslint .` | `npx eslint . --quiet` | errors only; warnings hidden, see the rule above |
 | `npm ls` | `npm ls <pkg>` | why one package is installed |
 | `npm outdated` | `npm outdated --json \| jq 'keys'` | names only |
 
@@ -46,13 +56,13 @@ CMD > /tmp/out.log 2>&1; echo "exit=$?"; grep -n -E 'error|fail|warn' -i /tmp/ou
 | `pytest` | `pytest -q --tb=short --no-header -rf` | failures with short tracebacks, one-line summary per failure |
 | `pytest` (first failure only) | `pytest -x -q --tb=short` | stops at the first failure; use only when one failure is enough |
 | `ruff check .` | `ruff check . --output-format=concise` or `ruff check . --statistics` | one line per issue, or counts per rule |
-| `mypy .` | `mypy . \| tail -n 40` | last errors and the summary line |
+| `mypy .` | `mypy . > /tmp/mypy.log 2>&1; echo "exit=$?"; tail -n 40 /tmp/mypy.log` | exit code, last errors and the summary line |
 
 ## Go, Rust, JVM, .NET
 
 | Instead of | Run | Keeps |
 |---|---|---|
-| `go test ./...` | `go test ./... 2>&1 \| grep -v '^ok'` | failing packages and their output |
+| `go test ./...` | `go test ./... > /tmp/go.log 2>&1; echo "exit=$?"; grep -v '^ok' /tmp/go.log \| head -80` | exit code, failing packages and their output |
 | `go test` one test | `go test ./pkg/... -run 'TestName$'` | only that test |
 | `cargo build` / `cargo test` | `cargo build -q` / `cargo test -q` | errors, failures, summary |
 | `cargo clippy` | `cargo clippy --message-format=short` | one line per lint |
@@ -65,13 +75,13 @@ CMD > /tmp/out.log 2>&1; echo "exit=$?"; grep -n -E 'error|fail|warn' -i /tmp/ou
 | Instead of | Run | Keeps |
 |---|---|---|
 | `make` | `make -s` | recipe output without the echoed commands |
-| `docker build .` | `docker build -q .` (image id only) or `docker build --progress=plain . 2>&1 \| tail -n 40` | the result or the failing step |
+| `docker build .` | `docker build -q .` (image id only, errors still print) or `docker build --progress=plain . > /tmp/build.log 2>&1; echo "exit=$?"; tail -n 40 /tmp/build.log` | exit code, the result or the failing step |
 | `docker logs app` | `docker logs --tail 100 app` | recent lines |
 | `docker compose logs` | `docker compose logs --tail=100 service` | one service, recent lines |
 | `docker ps` | `docker ps --format '{{.Names}}\t{{.Status}}'` | name and status |
 | `kubectl logs pod` | `kubectl logs pod --tail=100` | recent lines |
 | `kubectl get pods -o yaml` | `kubectl get pods --no-headers` or `-o jsonpath=...` | the field you need |
-| `terraform plan` | `terraform plan -no-color > /tmp/plan.txt; grep -E '^\s+[-+~]\|Plan:' /tmp/plan.txt` | resource changes and the summary |
+| `terraform plan` | `terraform plan -no-color > /tmp/plan.txt 2>&1; echo "exit=$?"; grep -E '^\s+[-+~]\|Plan:\|No changes\|Error\|Warning' /tmp/plan.txt` | exit code, resource changes, the summary, and any error (a failed plan is never read as "no changes") |
 | `curl url` | `curl -sS -o /tmp/body -w '%{http_code}\n' url`, then inspect `/tmp/body` with `head -c 500` or `jq` | status code, then only the part of the body you need |
 
 ## Files and search
@@ -79,8 +89,8 @@ CMD > /tmp/out.log 2>&1; echo "exit=$?"; grep -n -E 'error|fail|warn' -i /tmp/ou
 | Instead of | Run | Keeps |
 |---|---|---|
 | `cat big.log` | `wc -l big.log`, then `grep -n`, `tail -n 100`, `sed -n 'a,bp'` | the relevant lines |
-| `ls -laR` / `find .` | `git ls-files \| head -100`, `tree -L 2 -I node_modules` | project shape without vendored trees |
-| `grep -r pattern .` | `rg -n --max-columns 200 pattern src \| head -50` | matches, long lines trimmed, vendored dirs skipped by `.gitignore` |
+| `ls -laR` / `find .` | `git ls-files \| head -100` (add `git ls-files \| wc -l` for the total), `tree -L 2 -I node_modules` | project shape without vendored trees |
+| `grep -r pattern .` | `rg -n --max-columns 200 pattern src \| head -50` | matches, long lines trimmed, vendored dirs skipped by `.gitignore`; no output can also mean a wrong path, so check with `rg -c` before concluding |
 | `grep -r` (which files?) | `rg -l pattern` or `rg -c pattern` | file names or counts |
 | `cat data.json` | `jq 'keys'`, `jq '.items \| length'`, `jq '.items[0]'` | structure, then one sample |
 | `cat file.min.js` | `head -c 400 file.min.js`, or `rg -o '.{60}needle.{60}' file.min.js` | a window around what you need |

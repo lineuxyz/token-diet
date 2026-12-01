@@ -14,7 +14,13 @@
   that every fixture file is byte-for-byte unchanged after an audit.
 - **install.sh / install.ps1** copy the `skills/` folders into your agent's skills folder. No
   network, no sudo. They only remove folders they installed (marked with `.installed-by`) and move
-  any other folder with the same name to a timestamped backup instead of deleting it.
+  any other folder with the same name to `~/.claude/skill-backups/<skill>.<timestamp>` (or the
+  matching `~/.codex/` and `~/.agents/` folder) instead of deleting it.
+- **lean-tool-use** tells the agent to prefer the third-party `rtk` binary when it is already on
+  your PATH. The pack never installs or runs rtk itself.
+- **context-audit** prints MCP server names from your config after stripping control and invisible
+  characters and capping them at 80 characters. Files over 4 MiB are not read and are listed as
+  skipped.
 - **evals/** is for maintainers. `run.mjs` calls the `claude` CLI and spends API credit. Every
   run passes sandbox settings: Bash runs in the OS sandbox, file edits are accepted only inside
   a throwaway temp folder (`acceptEdits`), writes elsewhere are denied, and auto memory is off.

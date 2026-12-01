@@ -15,14 +15,37 @@ export const LIMITS = Object.freeze({
 });
 
 // ---------- small file helpers ----------
+// Files over the size cap are not read; discovery collects them so the report can say so.
+let skippedSink = null;
+
 export function readText(path) {
   try {
     const st = statSync(path);
-    if (!st.isFile() || st.size > LIMITS.skipFileBytes) return null;
+    if (!st.isFile()) return null;
+    if (st.size > LIMITS.skipFileBytes) {
+      if (skippedSink) skippedSink.push({ path, bytes: st.size });
+      return null;
+    }
     return readFileSync(path, 'utf8');
   } catch {
     return null;
   }
+}
+
+function collectSkipped(fn) {
+  skippedSink = [];
+  try {
+    const result = fn();
+    return { ...result, skipped: skippedSink };
+  } finally {
+    skippedSink = null;
+  }
+}
+
+// Names come from user config files: strip control and invisible characters, cap the length.
+export function cleanName(name) {
+  const text = String(name).replace(/[\u0000-\u001F\u007F-\u009F\u200B-\u200F\u202A-\u202E\u2060-\u2069\uFEFF]/g, '');
+  return text.length > 80 ? `${text.slice(0, 77)}...` : text;
 }
 
 function isDir(path) {
@@ -220,7 +243,7 @@ function collectListings(items, root, origin, home) {
 function mcpServers(home, project) {
   const servers = [];
   const add = (obj, source) => {
-    if (obj && typeof obj === 'object') for (const name of Object.keys(obj)) servers.push({ name, source });
+    if (obj && typeof obj === 'object') for (const name of Object.keys(obj)) servers.push({ name: cleanName(name), source });
   };
   add(readJson(join(project, '.mcp.json'))?.mcpServers, './.mcp.json');
   const userConfig = readJson(join(home, '.claude.json'));
@@ -234,7 +257,11 @@ function gitRoot(project, stopAt) {
   return project;
 }
 
-export function discoverClaude({ home, project, stopAt }) {
+export function discoverClaude(ctx) {
+  return collectSkipped(() => discoverClaudeFiles(ctx));
+}
+
+function discoverClaudeFiles({ home, project, stopAt }) {
   const items = [];
   const seen = new Map();
   addWithImports(items, seen, join(home, '.claude', 'CLAUDE.md'), { kind: 'memory', origin: 'user' }, home);
@@ -272,7 +299,11 @@ export function discoverClaude({ home, project, stopAt }) {
 }
 
 // ---------- OpenAI Codex ----------
-export function discoverCodex({ home, project, stopAt, codexHome }) {
+export function discoverCodex(ctx) {
+  return collectSkipped(() => discoverCodexFiles(ctx));
+}
+
+function discoverCodexFiles({ home, project, stopAt, codexHome }) {
   const items = [];
   const cHome = codexHome ?? join(home, '.codex');
   const pick = (dir) => ['AGENTS.override.md', 'AGENTS.md'].map((n) => join(dir, n)).find((p) => existsSync(p));
@@ -292,7 +323,7 @@ export function discoverCodex({ home, project, stopAt, codexHome }) {
   const names = new Set();
   const configPath = join(cHome, 'config.toml');
   for (const m of (readText(configPath) ?? '').matchAll(/^\[mcp_servers\.(?:"([^"\n]{1,200})"|([A-Za-z0-9_-]{1,200}))(?:\.[^\]\n]{1,200})?\]/gm)) names.add(m[1] ?? m[2]);
-  const mcp = [...names].map((name) => ({ name, source: 'codex config.toml' }));
+  const mcp = [...names].map((name) => ({ name: cleanName(name), source: 'codex config.toml' }));
   return { host: 'codex', items, mcp, plugins: [] };
 }
 

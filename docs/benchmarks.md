@@ -20,7 +20,11 @@ file next to each JSON.
   down 3.9%. With two or three repetitions, the run-to-run noise on these cases is as large as the
   effect; treat the agentic results as weak evidence.
 - Installed as plain skills, neither skill was loaded by the agent on its own (0 of 38 trials).
-  The compact always-on snippet in `snippets/always-on.md` is how the rules reach every session.
+  The compact always-on snippet in `snippets/always-on.md` is how the rules reach every session,
+  and it is what does the work in the recommended setup.
+- On 12 held-out cases written by an independent reviewer, in that recommended setup: dev-question
+  output -35.6% with the same correctness, tool-using input -33.5%, but one held-out log task
+  graded 1/3 -> 0/3. See [Independent held-out test](#independent-held-out-test).
 - The **context-audit** estimator had a median error of 4.3% against real token counts on ten held-out
   files; chars/4 was 34% low. See [how-it-works.md](how-it-works.md#token-estimate).
 
@@ -28,7 +32,7 @@ file next to each JSON.
 
 | | |
 |---|---|
-| Runner | `evals/run.mjs` (kit runner extended for multi-skill packs), `token-diet-run 1.1 (sandboxed)` |
+| Runner | `evals/run.mjs` (kit runner extended for multi-skill packs): `token-diet-run 1.1 (sandboxed)` for the final runs, 1.2 (CLI and judge errors recorded as errors) for the held-out re-runs. None of the final runs contains an error trial. |
 | Host | Claude Code CLI 2.1.330, `claude -p`, no user settings (`--setting-sources project`), no MCP |
 | Models | the `haiku` and `sonnet` aliases of Claude Code on 2026-12-01 |
 | Judge | Sonnet, strict rubric per check, JSON verdict |
@@ -149,6 +153,40 @@ for a migration; without that case the gap shrinks to 9% (6,558 -> 7,180 tokens)
 control's favor. If you only want
 shorter answers and can live without the guard rails, one line in your CLAUDE.md does that.
 
+## Independent held-out test
+
+After the final runs, an independent reviewer wrote 12 new cases we had not seen:
+[`evals/heldout-terse-output.json`](../evals/heldout-terse-output.json) (10 questions in English,
+Portuguese and Spanish, 4 of them edge cases) and
+[`evals/heldout-lean-tool-use.json`](../evals/heldout-lean-tool-use.json) (a 5,000-line worker log and
+a repo with a 340 KB generated file), with fixtures in `evals/fixtures/heldout/`. They ran in the
+recommended setup: installed + snippet, Haiku, Sonnet judge.
+
+Files: [`heldout/2026-12-01T1900`](../evals/results/heldout/2026-12-01T1900-haiku-installed-always-on.md)
+(reviewer's run, 2 repetitions), [`heldout/2026-12-01T2134`](../evals/results/heldout/2026-12-01T2134-haiku-installed-always-on.md)
+(our re-run of the two cases the usage limit cut off) and
+[`heldout/2026-12-01T2135`](../evals/results/heldout/2026-12-01T2135-haiku-installed-always-on.md)
+(tool-using cases, 3 repetitions). Group totals: `node evals/group-stats.mjs --merge` on the first
+two, plain `group-stats` on the third.
+
+| Group | Pass baseline -> skill | Output tokens | Input tokens | Agent cost (USD) |
+|---|---|---|---|---|
+| Held-out dev questions (12 trials per arm) | 12/12 -> 12/12 | 10,391 -> 6,693 (-35.6%) | 90,866 -> 103,053 (+13.4%) | 0.0156 -> 0.0164 (+5.6%) |
+| Held-out edge cases (8) | 8/8 -> 8/8 | 8,389 -> 8,097 (-3.5%) | 60,601 -> 68,735 (+13.4%) | 0.0108 -> 0.0125 (+15.8%) |
+| Held-out tool-using (6) | 4/6 -> 3/6 | 11,027 -> 8,463 (-23.3%) | 527,451 -> 350,760 (-33.5%) | 0.0328 -> 0.0257 (-21.6%) |
+
+- The skills themselves were loaded in 0 of these trials. The snippet did the work.
+- Dev questions: -35.6% output with the same correctness, in line with our own cases (-26.9%).
+- Edge cases: Haiku kept the warnings in both arms on these four; no difference to report.
+- Tool-using: median input on the log task fell from 120k to 60k and the skill arm used 3 turns
+  instead of 4 to 9. But the graded pass rate fell, 1/3 -> 0/3 on that task. In all six trials both
+  arms found the cause (`ENOSPC` on `/data/exports`); the failures gave the job's start time
+  (01:00:00) where the rubric wanted the time the failure began (02:57:32). The baseline's one pass
+  came from a 9-turn run. The generated-file task passed 3/3 in both arms with input 66k -> 57k.
+- The reviewer's run hit the account's usage limit: 3 trials returned the limit message as their
+  answer and 3 more lost their judge call. Runner 1.2 now records both as errors instead of scores,
+  `group-stats` excludes them, and we re-ran those two cases (file `2134`).
+
 ## Iterations before the final runs
 
 Earlier runs are kept in [`evals/results/pilots/`](../evals/results/pilots). They were made with
@@ -185,8 +223,9 @@ the same machine ($0.44, no result file) are not in the repository.
 | Final runs (5 files) | 4.39 |
 | Round 1 and pilots (10 files) | 5.75 |
 | Token calibration and hold-out | 0.47 |
+| Held-out re-runs (2 files; the reviewer's own run is not counted) | 0.21 |
 | Not committed (see above), plus a 4-trial sandbox check | about 0.80 |
-| **Total** | **about 11.4** |
+| **Total** | **about 11.6** |
 
 Costs are what the CLI reported (`total_cost_usd`), judge calls included.
 

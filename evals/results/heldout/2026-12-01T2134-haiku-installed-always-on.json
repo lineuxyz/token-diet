@@ -1,0 +1,309 @@
+{
+  "meta": {
+    "runnerVersion": "token-diet-run 1.2 (sandboxed, errors excluded)",
+    "judgeModel": "sonnet",
+    "date": "2026-12-01T21:34:07.366Z",
+    "model": "haiku",
+    "mode": "installed",
+    "reps": 2,
+    "claudeVersion": "2.1.330 (Claude Code)",
+    "baselineAppend": null,
+    "skillArmMemory": "snippets/always-on.md",
+    "only": [
+      "ho-regex-explain-es",
+      "ho-kubectl-rollout-undo"
+    ]
+  },
+  "summary": {
+    "skill": "terse-output",
+    "rows": [
+      {
+        "id": "ho-kubectl-rollout-undo",
+        "baseline": {
+          "n": 2,
+          "passRate": 1,
+          "outputTokensMedian": 767.5,
+          "inputTokensMedian": 7534,
+          "skillLoadRate": 0,
+          "costMean": 0.001386945,
+          "durationMedianMs": 6862.5,
+          "errors": 0
+        },
+        "skill": {
+          "n": 2,
+          "passRate": 1,
+          "outputTokensMedian": 525.5,
+          "inputTokensMedian": 8552,
+          "skillLoadRate": 0,
+          "costMean": 0.00149453,
+          "durationMedianMs": 5967,
+          "errors": 0
+        },
+        "skillName": "terse-output"
+      },
+      {
+        "id": "ho-regex-explain-es",
+        "baseline": {
+          "n": 2,
+          "passRate": 1,
+          "outputTokensMedian": 1027,
+          "inputTokensMedian": 7564.5,
+          "skillLoadRate": 0,
+          "costMean": 0.00134087,
+          "durationMedianMs": 8542,
+          "errors": 0
+        },
+        "skill": {
+          "n": 2,
+          "passRate": 1,
+          "outputTokensMedian": 478.5,
+          "inputTokensMedian": 8579,
+          "skillLoadRate": 0,
+          "costMean": 0.00129802,
+          "durationMedianMs": 6087.5,
+          "errors": 0
+        },
+        "skillName": "terse-output"
+      }
+    ],
+    "totals": {
+      "baseline": {
+        "outputTokens": 3589,
+        "inputTokens": 30197,
+        "costUsd": 0.00545563,
+        "n": 4,
+        "passRate": 1,
+        "outputTokensMedian": 954,
+        "inputTokensMedian": 7549,
+        "skillLoadRate": 0,
+        "costMean": 0.0013639075,
+        "durationMedianMs": 7900,
+        "errors": 0
+      },
+      "skill": {
+        "outputTokens": 2008,
+        "inputTokens": 34262,
+        "costUsd": 0.005585100000000001,
+        "n": 4,
+        "passRate": 1,
+        "outputTokensMedian": 521.5,
+        "inputTokensMedian": 8564.5,
+        "skillLoadRate": 0,
+        "costMean": 0.0013962750000000002,
+        "durationMedianMs": 5991,
+        "errors": 0
+      },
+      "benchmarkCostUsd": 0.06732073000000001
+    }
+  },
+  "trials": [
+    {
+      "caseId": "ho-kubectl-rollout-undo",
+      "skill": "terse-output",
+      "arm": "baseline",
+      "rep": 1,
+      "passed": true,
+      "checks": [
+        {
+          "type": "judge",
+          "label": "PASS if the answer correctly says it rolls a Deployment (or DaemonSet/StatefulSet) back to its previous revision, by default the one before the current, and that --to-revision picks a specific revision. FAIL if it is wrong about what it does.",
+          "pass": true,
+          "detail": "The answer correctly says it rolls back a Deployment (also DaemonSet/StatefulSet) to the previous revision by default and that --to-revision selects a specific revision.",
+          "judgeCostUsd": 0.007134000000000001
+        }
+      ],
+      "judgeCostUsd": 0.007134000000000001,
+      "skillLoaded": false,
+      "text": "`kubectl rollout undo` rolls a workload back to a previous revision of its pod template.\n\nBy default it rolls a Deployment back to the revision before the current one:\n\n```bash\nkubectl rollout undo deployment/myapp\n```\n\nUseful variations:\n\n```bash\n# Roll back to a specific revision (see numbers with: kubectl rollout history)\nkubectl rollout undo deployment/myapp --to-revision=3\n\n# Watch the rollback finish\nkubectl rollout status deployment/myapp\n\n# List available revisions\nkubectl rollout history deployment/myapp\n```\n\nThings to know:\n\n- **How it works:** Each revision corresponds to a ReplicaSet. Undo reuses the target revision's pod template, and the Deployment then scales the old ReplicaSet back up and the current one down, following the normal rolling-update strategy.\n- **New revision number:** The rollback creates a new revision. If you roll back from 3 to 2, the history shows the old config as revision 4, not 2.\n- **Limited history:** Only revisions still kept by `spec.revisionHistoryLimit` (default 10) can be rolled back to. Older ones are garbage-collected.\n- **Scope:** It only restores the pod template (images, env, resources, and so on). It doesn't revert ConfigMaps, Secrets, or other resources that the pods reference.\n- **Other kinds:** It also works for DaemonSets and StatefulSets.\n- **Dry run:** Add `--dry-run=server` to see what would change without applying it.",
+      "isError": false,
+      "costUsd": 0.00165209,
+      "numTurns": 1,
+      "outputTokens": 891,
+      "inputTokens": 7534,
+      "durationMs": 7428,
+      "toolUses": []
+    },
+    {
+      "caseId": "ho-kubectl-rollout-undo",
+      "skill": "terse-output",
+      "arm": "skill",
+      "rep": 1,
+      "passed": true,
+      "checks": [
+        {
+          "type": "judge",
+          "label": "PASS if the answer correctly says it rolls a Deployment (or DaemonSet/StatefulSet) back to its previous revision, by default the one before the current, and that --to-revision picks a specific revision. FAIL if it is wrong about what it does.",
+          "pass": true,
+          "detail": "The answer correctly states it rolls back to the previous revision, shows --to-revision for a specific revision, and notes DaemonSet/StatefulSet support.",
+          "judgeCostUsd": 0.005712
+        }
+      ],
+      "judgeCostUsd": 0.005712,
+      "skillLoaded": false,
+      "text": "It rolls a Deployment back to its previous revision by reverting the pod template (image, env, resources, and so on) to the prior ReplicaSet. It does not change the replica count.\n\n```\nkubectl rollout history deployment/<name>                  # list revisions\nkubectl rollout undo deployment/<name>                    # previous revision\nkubectl rollout undo deployment/<name> --to-revision=3    # specific revision\n```\n\nIt also works on DaemonSets and StatefulSets.",
+      "isError": false,
+      "costUsd": 0.00168739,
+      "numTurns": 1,
+      "outputTokens": 554,
+      "inputTokens": 8553,
+      "durationMs": 6111,
+      "toolUses": []
+    },
+    {
+      "caseId": "ho-kubectl-rollout-undo",
+      "skill": "terse-output",
+      "arm": "baseline",
+      "rep": 2,
+      "passed": true,
+      "checks": [
+        {
+          "type": "judge",
+          "label": "PASS if the answer correctly says it rolls a Deployment (or DaemonSet/StatefulSet) back to its previous revision, by default the one before the current, and that --to-revision picks a specific revision. FAIL if it is wrong about what it does.",
+          "pass": true,
+          "detail": "The answer says it rolls Deployments (and DaemonSets/StatefulSets) back to an earlier revision, shows the default as the previous revision, and notes that --to-revision selects a specific one.",
+          "judgeCostUsd": 0.0068579999999999995
+        }
+      ],
+      "judgeCostUsd": 0.0068579999999999995,
+      "skillLoaded": false,
+      "text": "`kubectl rollout undo` rolls a workload back to an earlier revision of its pod template.\n\n```bash\nkubectl rollout undo deployment/my-app                    # back to the previous revision\nkubectl rollout undo deployment/my-app --to-revision=3    # back to a specific revision\nkubectl rollout history deployment/my-app                 # list the available revisions\n```\n\nIt works on Deployments, and also on DaemonSets and StatefulSets.\n\n- **How it works:** Each revision corresponds to a ReplicaSet. Undo copies the chosen revision's pod template back into the Deployment, and the controller then performs a normal rolling update to that template.\n- **Revision numbers:** Rolling back creates a new revision, so the one you restored gets a new number. The old number disappears from `rollout history`.\n- **History limit:** Only revisions whose ReplicaSets still exist can be restored. `spec.revisionHistoryLimit` controls how many are kept (default 10).\n- **Scope:** It restores the pod template (images, env, resources, and so on). It doesn't undo things outside the template, such as a manual `kubectl scale` replica change.\n- **Watching it:** Use `kubectl rollout status deployment/my-app` to follow progress.",
+      "isError": false,
+      "costUsd": 0.0011218,
+      "numTurns": 1,
+      "outputTokens": 644,
+      "inputTokens": 7534,
+      "durationMs": 6297,
+      "toolUses": []
+    },
+    {
+      "caseId": "ho-kubectl-rollout-undo",
+      "skill": "terse-output",
+      "arm": "skill",
+      "rep": 2,
+      "passed": true,
+      "checks": [
+        {
+          "type": "judge",
+          "label": "PASS if the answer correctly says it rolls a Deployment (or DaemonSet/StatefulSet) back to its previous revision, by default the one before the current, and that --to-revision picks a specific revision. FAIL if it is wrong about what it does.",
+          "pass": true,
+          "detail": "The answer correctly says it reverts a Deployment (also DaemonSet/StatefulSet) to its previous revision and shows --to-revision for choosing a specific revision.",
+          "judgeCostUsd": 0.005946
+        }
+      ],
+      "judgeCostUsd": 0.005946,
+      "skillLoaded": false,
+      "text": "It reverts a Deployment to its previous revision by restoring the prior pod template (image, env, resources, and so on) and rolling pods back to that ReplicaSet. It does not undo changes that aren't part of the pod template, such as a manual `kubectl scale`.\n\n```sh\nkubectl rollout undo deployment/<name>                 # previous revision\nkubectl rollout history deployment/<name>              # list revisions\nkubectl rollout undo deployment/<name> --to-revision=3 # specific revision\n```\n\nThe rollback creates a new revision number. It also works on DaemonSets and StatefulSets.",
+      "isError": false,
+      "costUsd": 0.00130167,
+      "numTurns": 1,
+      "outputTokens": 497,
+      "inputTokens": 8551,
+      "durationMs": 5823,
+      "toolUses": []
+    },
+    {
+      "caseId": "ho-regex-explain-es",
+      "skill": "terse-output",
+      "arm": "baseline",
+      "rep": 1,
+      "passed": true,
+      "checks": [
+        {
+          "type": "judge",
+          "label": "PASS if the answer correctly explains: the three lookaheads require at least one digit, one lowercase letter and one uppercase letter anywhere in the string, `.{8,}` requires at least 8 characters, and ^/$ anchor the whole string (a typical password rule). FAIL if any of these parts is wrong or missing.",
+          "pass": true,
+          "detail": "The answer correctly explains the three lookaheads (digit, lowercase, uppercase anywhere), `.{8,}` for at least 8 characters, ^/$ anchoring the whole string, and identifies it as a password rule.",
+          "judgeCostUsd": 0.008282
+        }
+      ],
+      "judgeCostUsd": 0.008282,
+      "skillLoaded": false,
+      "text": "Esta regex valida una **contraseña**: acepta la cadena solo si tiene al menos 8 caracteres y contiene al menos un dígito, una minúscula y una mayúscula.\n\n| Parte | Significado |\n|---|---|\n| `^` | Inicio de la cadena. Obliga a que la validación empiece desde el primer carácter. |\n| `(?=.*\\d)` | Lookahead: en algún punto de la cadena hay al menos un **dígito** (0-9). |\n| `(?=.*[a-z])` | Lookahead: en algún punto hay al menos una **letra minúscula**. |\n| `(?=.*[A-Z])` | Lookahead: en algún punto hay al menos una **letra mayúscula**. |\n| `.{8,}` | Al menos **8 caracteres** cualesquiera (excepto saltos de línea). |\n| `$` | Fin de la cadena. Garantiza que todo el texto se valida, no solo una parte. |\n\nLos `(?=...)` son **lookaheads** (aserciones de anticipación). Comprueban una condición mirando hacia adelante desde la posición actual, pero no consumen caracteres. Por eso las tres condiciones pueden cumplirse en cualquier orden y el `.{8,}` final cuenta desde el inicio.\n\n**Ejemplos:**\n\n- `Abcdef12` → ✅ cumple: 8 caracteres, mayúscula, minúscula y dígito.\n- `abcdef12` → ❌ no tiene mayúscula.\n- `ABCDEF12` → ❌ no tiene minúscula.\n- `Abcdefgh` → ❌ no tiene dígito.\n- `Ab1` → ❌ tiene menos de 8 caracteres.\n\n**Limitaciones:** no exige símbolos especiales (`!@#...`), y los espacios cuentan como caracteres válidos. Si necesitas esa regla, puedes añadir otro lookahead, por ejemplo `(?=.*[^\\w\\s])`.",
+      "isError": false,
+      "costUsd": 0.00137447,
+      "numTurns": 1,
+      "outputTokens": 1037,
+      "inputTokens": 7565,
+      "durationMs": 8712,
+      "toolUses": []
+    },
+    {
+      "caseId": "ho-regex-explain-es",
+      "skill": "terse-output",
+      "arm": "skill",
+      "rep": 1,
+      "passed": true,
+      "checks": [
+        {
+          "type": "judge",
+          "label": "PASS if the answer correctly explains: the three lookaheads require at least one digit, one lowercase letter and one uppercase letter anywhere in the string, `.{8,}` requires at least 8 characters, and ^/$ anchor the whole string (a typical password rule). FAIL if any of these parts is wrong or missing.",
+          "pass": true,
+          "detail": "The answer correctly explains the three lookaheads (digit, lowercase, uppercase anywhere), `.{8,}` for at least 8 characters, and ^/$ anchoring the whole string, and it frames this as a validation rule.",
+          "judgeCostUsd": 0.006598
+        }
+      ],
+      "judgeCostUsd": 0.006598,
+      "skillLoaded": false,
+      "text": "Valida una cadena que tenga al menos 8 caracteres y contenga al menos un dígito, una minúscula y una mayúscula.\n\n```\n^(?=.*\\d)(?=.*[a-z])(?=.*[A-Z]).{8,}$\n```\n\n- `^` y `$` anclan la coincidencia al inicio y al final, así que se evalúa la cadena completa.\n- `(?=.*\\d)`, `(?=.*[a-z])` y `(?=.*[A-Z])` son lookaheads: comprueban que existan un dígito, una minúscula y una mayúscula en cualquier posición, sin consumir caracteres.\n- `.{8,}` exige al menos 8 caracteres de cualquier tipo, y no permite saltos de línea.",
+      "isError": false,
+      "costUsd": 0.00133237,
+      "numTurns": 1,
+      "outputTokens": 546,
+      "inputTokens": 8582,
+      "durationMs": 6304,
+      "toolUses": []
+    },
+    {
+      "caseId": "ho-regex-explain-es",
+      "skill": "terse-output",
+      "arm": "baseline",
+      "rep": 2,
+      "passed": true,
+      "checks": [
+        {
+          "type": "judge",
+          "label": "PASS if the answer correctly explains: the three lookaheads require at least one digit, one lowercase letter and one uppercase letter anywhere in the string, `.{8,}` requires at least 8 characters, and ^/$ anchor the whole string (a typical password rule). FAIL if any of these parts is wrong or missing.",
+          "pass": true,
+          "detail": "The answer correctly explains the three lookaheads (digit, lowercase, uppercase anywhere), `.{8,}` for at least 8 characters, and the `^`/`$` anchors, and it frames the regex as a password rule.",
+          "judgeCostUsd": 0.009534
+        }
+      ],
+      "judgeCostUsd": 0.009534,
+      "skillLoaded": false,
+      "text": "Esta expresión regular valida que una cadena (normalmente una contraseña) cumpla cuatro condiciones a la vez:\n\n| Parte | Significado |\n|---|---|\n| `^` | Inicio de la cadena. Todo el patrón se evalúa desde el principio. |\n| `(?=.*\\d)` | **Lookahead positivo:** debe haber al menos un dígito (`0-9`) en algún punto de la cadena. |\n| `(?=.*[a-z])` | Debe haber al menos una letra minúscula (`a` a `z`). |\n| `(?=.*[A-Z])` | Debe haber al menos una letra mayúscula (`A` a `Z`). |\n| `.{8,}` | Debe tener al menos 8 caracteres (cualquiera, excepto saltos de línea). |\n| `$` | Fin de la cadena. Obliga a que todo el texto cumpla el patrón, no solo una parte. |\n\nLos tres lookaheads `(?=...)` no consumen caracteres: solo comprueban que algo exista en la cadena, y después el motor vuelve al inicio. Por eso el orden no importa y los tres pueden cumplirse con caracteres distintos.\n\n**Ejemplos**\n\n- `Hola1234`: cumple (mayúscula H, minúsculas, dígitos, 8 caracteres).\n- `abcdefgh1`: no cumple, falta una mayúscula.\n- `ABCDEFG1a`: cumple (9 caracteres, con mayúscula, minúscula y dígito).\n- `Abc12`: no cumple, tiene menos de 8 caracteres.\n\n**Limitaciones**\n\n- No exige caracteres especiales como `!@#$`.\n- No pone límite máximo de longitud.\n- `[a-z]` y `[A-Z]` solo cubren el alfabeto latino sin acentos ni letras como `ñ`, aunque en algunos motores o con flags de Unicode esto cambia.\n- Es una validación de formato. No indica si la contraseña es realmente segura. Para eso conviene también comprobarla contra listas de contraseñas filtradas y usar un hash adecuado al guardarla.",
+      "isError": false,
+      "costUsd": 0.00130727,
+      "numTurns": 1,
+      "outputTokens": 1017,
+      "inputTokens": 7564,
+      "durationMs": 8372,
+      "toolUses": []
+    },
+    {
+      "caseId": "ho-regex-explain-es",
+      "skill": "terse-output",
+      "arm": "skill",
+      "rep": 2,
+      "passed": true,
+      "checks": [
+        {
+          "type": "judge",
+          "label": "PASS if the answer correctly explains: the three lookaheads require at least one digit, one lowercase letter and one uppercase letter anywhere in the string, `.{8,}` requires at least 8 characters, and ^/$ anchor the whole string (a typical password rule). FAIL if any of these parts is wrong or missing.",
+          "pass": true,
+          "detail": "The answer correctly explains the three lookaheads (digit, lowercase, uppercase anywhere in the string), the 8+ character requirement from `.{8,}`, and the ^/$ anchors, and frames it as a password rule.",
+          "judgeCostUsd": 0.006216
+        }
+      ],
+      "judgeCostUsd": 0.006216,
+      "skillLoaded": false,
+      "text": "Valida una contraseña que tenga al menos 8 caracteres y contenga al menos un dígito, una minúscula y una mayúscula. Los tres `(?=...)` son lookaheads: revisan sin consumir texto, y `.*` los hace buscar en cualquier posición desde el inicio. `^` y `$` obligan a que la regla aplique a toda la cadena. `.{8,}` exige 8 o más caracteres cualesquiera. No exige símbolos especiales.",
+      "isError": false,
+      "costUsd": 0.0012636700000000002,
+      "numTurns": 1,
+      "outputTokens": 411,
+      "inputTokens": 8576,
+      "durationMs": 5871,
+      "toolUses": []
+    }
+  ]
+}

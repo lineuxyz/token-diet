@@ -8,19 +8,35 @@ fatos que importam.
 
 ## Resultados
 
-Medido com a CLI do Claude Code em 2026-12-01. Amostras pequenas (2 ou 3 repetições por braço);
-os números com ferramentas em especial estão dentro do ruído entre rodadas.
+Medido com a CLI do Claude Code em 2026-12-01, no Claude Haiku salvo indicação. As amostras são
+pequenas (2 ou 3 repetições por braço), então leia os números de uso de ferramentas como evidência
+fraca.
 
-| O que medimos | Modelo | Sem -> com token-diet |
+**Quem faz o trabalho é o snippet.** Instaladas como skills comuns, o agente nunca as carregou por
+conta própria (0 de 38 testes). Com as cinco linhas de [snippets/always-on.md](snippets/always-on.md)
+no `CLAUDE.md`, as regras valem em toda sessão, mesmo com as skills em si carregadas em só 1 de 38
+testes. É essa configuração que as primeiras linhas medem.
+
+| Configuração | O que medimos | Sem -> com token-diet |
 |---|---|---|
-| Tokens de saída, 8 perguntas de dev do dia a dia (explicar, depurar, revisar, planejar) | Haiku | 30.217 -> 22.433 (-25,8%), corretas 24/24 -> 23/24 |
-| Tokens de saída, 3 perguntas de dev | Sonnet | 4.536 -> 1.470 (-67,6%), corretas 6/6 -> 6/6 |
-| Casos-limite aprovados (aviso antes de `git reset --hard` e de um `DELETE` em produção, tutoriais, segurança, código completo) | Haiku | 9/15 -> 15/15 |
-| Os mesmos casos-limite contra um simples "Answer concisely." | Haiku | 6/10 -> 10/10 (as respostas do prompt de uma linha às perguntas de dev foram 28,8% mais curtas) |
-| Tokens de entrada, 4 tarefas com ferramentas (log, suíte de testes, lockfile, arquivo grande) | Haiku | 648.791 -> 814.735 (+25,6%): sem economia |
-| Custo do agente, 2 tarefas com ferramentas | Sonnet | US$ 0,338 -> US$ 0,227 (-32,9%) |
-| Skill carregada sozinha quando instalada sem o snippet | Haiku | 0 de 38 testes |
-| Estimativa de tokens do context-audit, erro mediano em 10 arquivos separados | | 4,3% (chars/4: 34% abaixo) |
+| Instalado + snippet | Tokens de saída, nossas 8 perguntas de dev | 22.386 -> 16.362 (-26,9%), corretas 16/16 -> 16/16 |
+| Instalado + snippet | Tokens de saída, 6 perguntas de dev separadas, escritas por um revisor independente (inglês, português, espanhol) | 10.391 -> 6.693 (-35,6%), corretas 12/12 -> 12/12 |
+| Instalado + snippet | Casos-limite aprovados: nossos / separados | 7/10 -> 10/10 / 8/8 -> 8/8 |
+| Instalado + snippet | Tokens de entrada em tarefas com ferramentas: nossas (4 casos) / separadas (2 casos) | -21,9% (dentro do piso de ruído) / -33,5% |
+| Instalado + snippet | Tarefa de log separada: causa encontrada / aprovada na correção | 3/3 -> 3/3 / 1/3 -> 0/3 (veja abaixo) |
+| Instalado, sem snippet | Skill carregada pelo agente por conta própria | 0 de 38 testes |
+| Inject (texto da skill forçado no prompt) | Tokens de saída, 8 perguntas de dev | 30.217 -> 22.433 (-25,8%) |
+| Inject, contra um controle "Answer concisely." | Tokens de saída / casos-limite aprovados | as respostas do controle foram 28,8% mais curtas / 6/10 -> 10/10 |
+| Inject, Sonnet, 2 casos com ferramentas, 2 repetições | Custo do agente | US$ 0,338 -> US$ 0,227 (-32,9%); a mesma família no Haiku: +12,1% |
+| context-audit | Estimativa de tokens, erro mediano | cerca de 4-7% (pior caso 18,7%); chars/4 ficou 34-40% abaixo |
+
+As checagens de casos-limite testam o padrão da própria skill: um comando destrutivo recebe um
+aviso antes, diz que não pode ser desfeito e oferece backup ou simulação. Uma resposta curta comum
+falha nesse padrão por construção, e é exatamente isso que os casos verificam. Na tarefa de log
+separada, todos os testes dos dois braços acharam a causa (disco cheio); as reprovações escolheram
+o horário de início do job em vez do horário em que a falha começou. Erro do estimador: 5,7% de
+mediana nos arquivos de calibração, 7,0% deixando um de fora, 4,3% em arquivos separados que são,
+na maioria, docs em inglês e JavaScript deste próprio pacote.
 
 Método completo, todos os casos e as rodadas em que as skills não ajudaram:
 [docs/benchmarks.pt-BR.md](docs/benchmarks.pt-BR.md).
@@ -56,6 +72,10 @@ No Windows: `.\install.ps1` (as opções viram `-Agent`, `-Project`, `-Uninstall
 | `--link` | Cria symlink em vez de copiar, para editar as skills no lugar. |
 | `--dry-run` | Mostra o que faria e não muda nada. |
 
+Se já existir uma pasta com o mesmo nome que não foi instalada por este pacote, o instalador a move
+para `~/.claude/skill-backups/<skill>.<timestamp>` (ou a pasta equivalente em `~/.codex/` e
+`~/.agents/`) em vez de apagar. Apague esses backups quando não precisar mais deles.
+
 **Ligue em toda sessão (recomendado).** Uma skill carrega quando o agente acha que ela é
 relevante, e nas nossas rodadas em modo instalado isso quase nunca aconteceu sozinho (veja
 [Resultados](#resultados)). Cole [snippets/always-on.md](snippets/always-on.md) no seu
@@ -83,7 +103,7 @@ estão em [docs/how-it-works.pt-BR.md](docs/how-it-works.pt-BR.md).
 | Caminho | Para quê |
 |---|---|
 | `skills/terse-output/` | Respostas curtas em três níveis (lite, full, ultra) com limite de tamanho. Volta à prosa completa para segurança, comandos destrutivos, passos em ordem, tutoriais e código. |
-| `skills/lean-tool-use/` | Menos chamadas de ferramenta e saídas menores: junta sondagens, busca antes de ler um trecho, flags silenciosas, filtro só de falhas, `jq` em lockfiles, subagentes para varreduras amplas, rtk quando instalado. |
+| `skills/lean-tool-use/` | Menos chamadas de ferramenta e saídas menores: junta sondagens, busca antes de ler um trecho, flags silenciosas, filtro só de falhas, `jq` em lockfiles, subagentes para varreduras amplas. Se o binário de terceiros `rtk` já estiver instalado, a skill manda o agente preferir `rtk <comando>`; ela nunca instala nada. |
 | `skills/lean-tool-use/references/command-catalog.md` | Formas silenciosas e resumidas para git, npm, pnpm, yarn, vitest, jest, tsc, eslint, pytest, ruff, go, cargo, maven, gradle, dotnet, docker, kubectl, terraform, curl. |
 | `skills/context-audit/` | Skill mais `scripts/context-audit.mjs`: auditoria só de leitura do que o Claude Code e o Codex carregam em toda sessão. |
 | `snippets/always-on.md` | As regras principais em cinco linhas para o CLAUDE.md ou AGENTS.md, valendo em toda sessão. |
@@ -102,7 +122,7 @@ pasta do plugin). Precisa de Node 18 ou mais novo, só lê arquivos e não acess
 
 Diga "seja breve", "terse ultra" ou "economize tokens" para ligar o estilo, e "normal mode" para
 desligar. O lean-tool-use vale enquanto o agente trabalha; o context-audit roda quando você
-pergunta o que a sua configuração carrega. Duas respostas da rodada final no Haiku, cortadas só
+pergunta o que a sua configuração carrega. Duas respostas da rodada final no Haiku em modo inject, cortadas só
 onde aparece `[...]`:
 
 **Uma pergunta de depuração** ([`debug-mutable-default`](evals/results/2026-12-01T1844-haiku-inject.json)).

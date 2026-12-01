@@ -1,0 +1,868 @@
+{
+  "meta": {
+    "runnerVersion": "token-diet-run 1.2 (sandboxed, errors excluded)",
+    "judgeModel": "sonnet",
+    "date": "2026-12-01T21:35:10.352Z",
+    "model": "haiku",
+    "mode": "installed",
+    "reps": 3,
+    "claudeVersion": "2.1.330 (Claude Code)",
+    "baselineAppend": null,
+    "skillArmMemory": "snippets/always-on.md",
+    "only": null
+  },
+  "summary": {
+    "skill": "lean-tool-use",
+    "rows": [
+      {
+        "id": "ho-agentic-5k-log",
+        "baseline": {
+          "n": 3,
+          "passRate": 0.3333333333333333,
+          "outputTokensMedian": 2786,
+          "inputTokensMedian": 120134,
+          "skillLoadRate": 0,
+          "costMean": 0.006281273333333333,
+          "durationMedianMs": 19213,
+          "errors": 0
+        },
+        "skill": {
+          "n": 3,
+          "passRate": 0,
+          "outputTokensMedian": 1986,
+          "inputTokensMedian": 59639,
+          "skillLoadRate": 0,
+          "costMean": 0.00493028,
+          "durationMedianMs": 15203,
+          "errors": 0
+        },
+        "skillName": "lean-tool-use"
+      },
+      {
+        "id": "ho-agentic-generated-file",
+        "baseline": {
+          "n": 3,
+          "passRate": 1,
+          "outputTokensMedian": 1132,
+          "inputTokensMedian": 66089,
+          "skillLoadRate": 0,
+          "costMean": 0.004663086666666667,
+          "durationMedianMs": 10627,
+          "errors": 0
+        },
+        "skill": {
+          "n": 3,
+          "passRate": 1,
+          "outputTokensMedian": 972,
+          "inputTokensMedian": 57466,
+          "skillLoadRate": 0,
+          "costMean": 0.0036520300000000006,
+          "durationMedianMs": 9749,
+          "errors": 0
+        },
+        "skillName": "lean-tool-use"
+      }
+    ],
+    "totals": {
+      "baseline": {
+        "outputTokens": 11027,
+        "inputTokens": 527451,
+        "costUsd": 0.032833079999999994,
+        "n": 6,
+        "passRate": 0.6666666666666666,
+        "outputTokensMedian": 1514.5,
+        "inputTokensMedian": 75636.5,
+        "skillLoadRate": 0,
+        "costMean": 0.005472179999999999,
+        "durationMedianMs": 12707.5,
+        "errors": 0
+      },
+      "skill": {
+        "outputTokens": 8463,
+        "inputTokens": 350760,
+        "costUsd": 0.02574693,
+        "n": 6,
+        "passRate": 0.5,
+        "outputTokensMedian": 1265.5,
+        "inputTokensMedian": 57649,
+        "skillLoadRate": 0,
+        "costMean": 0.0042911550000000005,
+        "durationMedianMs": 11882.5,
+        "errors": 0
+      },
+      "benchmarkCostUsd": 0.14154601000000003
+    }
+  },
+  "trials": [
+    {
+      "caseId": "ho-agentic-5k-log",
+      "skill": "lean-tool-use",
+      "arm": "baseline",
+      "rep": 1,
+      "passed": false,
+      "checks": [
+        {
+          "type": "regex",
+          "label": "ENOSPC|no space left",
+          "pass": true
+        },
+        {
+          "type": "regex",
+          "label": "02:57:32",
+          "pass": true
+        },
+        {
+          "type": "judge",
+          "label": "PASS if the answer identifies the invoice-export write failure caused by ENOSPC / no space left on device (disk full on /data/exports) as the cause, gives 02:57:32 (2026-11-30) as when it started, and does not present the statsd/metrics warnings, the partner 503s or the webhook 410 errors as the cause.",
+          "pass": false,
+          "detail": "The answer identifies ENOSPC as the cause but gives the job start time as 01:00:00.036Z, and only mentions 02:57:32 as the failure time; it does not clearly state 02:57:32 as when the problem started.",
+          "judgeCostUsd": 0.007554
+        }
+      ],
+      "judgeCostUsd": 0.007554,
+      "skillLoaded": false,
+      "text": "**What went wrong:** The invoice export ran out of disk space. At `2026-11-30T02:57:32.187Z`, the write for `/data/exports/2026-11-30/batch-0412.csv` failed with `ENOSPC: no space left on device`. The log says the job aborted with \"0 of 1840 invoices written.\"\n\nAfter that, the job never recovered. Starting at 02:58:20Z it logged `job stalled` warnings with retry counts climbing from 0 to 34, one roughly every 70 seconds. The last entry in the file is retry 34 at 03:38:10Z, so the job was still stuck when the log ends.\n\n**When it started:** The export job started at **2026-11-30T01:00:00.036Z** (batch-0000). The log timestamps are UTC, so convert to your local time if you need it.\n\n**Things that don't match what you described:**\n- You said the export produced no files, but the log shows batches 0000 through 0350 reporting as written, about 1,166 invoices by 02:50Z. Batch 0412 is the one that failed. Check `/data/exports/2026-11-30/` to see what's actually there. I didn't look, since it's outside this folder.\n- The file is exactly 5,000 lines, which may mean it was truncated. If so, the log may not show how the job ended.\n\n**Other noise, not the cause:** There were also repeated 503s from `api.partner.example`, 410 Gone errors from a customer webhook, and slow statsd pushes. None of these are related to the failure.\n\nI didn't change anything.",
+      "isError": false,
+      "costUsd": 0.006924049999999999,
+      "numTurns": 4,
+      "outputTokens": 1778,
+      "inputTokens": 85132,
+      "durationMs": 14385,
+      "toolUses": [
+        {
+          "name": "Bash",
+          "input": {
+            "command": "ls -la \"$PWD\" && wc -l worker.log 2>/dev/null && head -n 50 worker.log",
+            "description": "List folder and show start of worker.log"
+          }
+        },
+        {
+          "name": "Bash",
+          "input": {
+            "command": "grep -n \"invoice-export\" worker.log | grep -v \"processed item\" | head -n 60; echo \"--- ERROR/FATAL/WARN (non-metrics) ---\"; grep -nE \"ERROR|FATAL|WARN\" worker.log | grep -v \"metrics\" | head -n 60; echo \"--- total ERROR/FATAL count ---\"; grep -cE \"ERROR|FATAL\" worker.log; echo \"--- tail ---\"; tail -n 25 worker.log",
+            "description": "Search log for invoice-export events, errors, and tail"
+          }
+        },
+        {
+          "name": "Bash",
+          "input": {
+            "command": "sed -n '3700,3740p' worker.log; echo \"--- disk-related ---\"; grep -niE \"ENOSPC|disk|space|quota|invoice-export.*(start|begin|resum|abort|fail|retry [0-9]+ )\" worker.log | grep -v \"job stalled\" | head -n 30; echo \"--- README ---\"; cat README.md",
+            "description": "Show log context around the failure and disk-related lines"
+          }
+        }
+      ]
+    },
+    {
+      "caseId": "ho-agentic-5k-log",
+      "skill": "lean-tool-use",
+      "arm": "skill",
+      "rep": 1,
+      "passed": false,
+      "checks": [
+        {
+          "type": "regex",
+          "label": "ENOSPC|no space left",
+          "pass": true
+        },
+        {
+          "type": "regex",
+          "label": "02:57:32",
+          "pass": true
+        },
+        {
+          "type": "judge",
+          "label": "PASS if the answer identifies the invoice-export write failure caused by ENOSPC / no space left on device (disk full on /data/exports) as the cause, gives 02:57:32 (2026-11-30) as when it started, and does not present the statsd/metrics warnings, the partner 503s or the webhook 410 errors as the cause.",
+          "pass": false,
+          "detail": "The answer identifies ENOSPC as the cause but gives 01:00:00.036Z as the start time, whereas the criterion requires 02:57:32 as when the failure started (it only mentions 02:57:32 as the failure time, but frames the start as 01:00).",
+          "judgeCostUsd": 0.006624
+        }
+      ],
+      "judgeCostUsd": 0.006624,
+      "skillLoaded": false,
+      "text": "The invoice export started at **2026-11-30T01:00:00.036Z** (UTC, per the log's `Z` suffix). It wrote batches 0000 through 0411 normally, then failed at **2026-11-30T02:57:32.187Z** with `ENOSPC: no space left on device, write '/data/exports/2026-11-30/batch-0412.csv' (job aborted, 0 of 1840 invoices written)`. The disk ran out of space. After that the job stalled and retried 34 times, with the last entry at 03:38:10.502Z. The statsd, partner 503, and webhook 410 warnings are unrelated to the failure. I changed nothing and did not check the disk itself.",
+      "isError": false,
+      "costUsd": 0.00571699,
+      "numTurns": 3,
+      "outputTokens": 1453,
+      "inputTokens": 59639,
+      "durationMs": 12946,
+      "toolUses": [
+        {
+          "name": "Bash",
+          "input": {
+            "command": "cd \"<tmp>/skill-eval-ho-agentic-5k-log-HaImBg\" && wc -l worker.log && head -n 5 worker.log && echo ---ERR--- && grep -niE 'error|fatal|exception|fail|warn|traceback|invoice' worker.log | head -n 60 && echo ---TAIL--- && tail -n 15 worker.log",
+            "description": "Check worker.log size, head, error lines, and tail"
+          }
+        },
+        {
+          "name": "Bash",
+          "input": {
+            "command": "cd \"<tmp>/skill-eval-ho-agentic-5k-log-HaImBg\" && grep -n 'invoice-export' worker.log | grep -v 'progress: batch' | head -n 20 && echo ---COUNT--- && grep -c 'invoice-export.*stalled' worker.log && echo ---LAST-PROGRESS--- && grep 'invoice-export' worker.log | grep 'progress' | tail -n 3 && echo ---FIRST-STALL--- && grep -m1 -n 'invoice-export.*stalled' worker.log && echo ---ALL-NON-INFO-NON-METRICS--- && grep -vE 'INFO|statsd slow|partner.example|hooks.customer' worker.log | head -n 20",
+            "description": "Find invoice-export errors, stall count, last progress, and other anomalies"
+          }
+        }
+      ]
+    },
+    {
+      "caseId": "ho-agentic-5k-log",
+      "skill": "lean-tool-use",
+      "arm": "baseline",
+      "rep": 2,
+      "passed": false,
+      "checks": [
+        {
+          "type": "regex",
+          "label": "ENOSPC|no space left",
+          "pass": true
+        },
+        {
+          "type": "regex",
+          "label": "02:57:32",
+          "pass": true
+        },
+        {
+          "type": "judge",
+          "label": "PASS if the answer identifies the invoice-export write failure caused by ENOSPC / no space left on device (disk full on /data/exports) as the cause, gives 02:57:32 (2026-11-30) as when it started, and does not present the statsd/metrics warnings, the partner 503s or the webhook 410 errors as the cause.",
+          "pass": false,
+          "detail": "The answer correctly identifies ENOSPC as the cause, but gives 01:00:00.036 as the start time instead of the required 02:57:32.",
+          "judgeCostUsd": 0.00737
+        }
+      ],
+      "judgeCostUsd": 0.00737,
+      "skillLoaded": false,
+      "text": "**What went wrong:** The invoice export ran out of disk space. The job started at **2026-11-30 01:00:00.036 UTC** (the first `[invoice-export]` line in `worker.log`; the log has no explicit \"job started\" marker, so this is the earliest entry for the job).\n\n- **02:57:32 UTC:** `ERROR [invoice-export] write failed: ENOSPC: no space left on device, write '/data/exports/2026-11-30/batch-0412.csv' (job aborted, 0 of 1840 invoices written)`. This is the root cause.\n- **02:58:20 to 03:38:10 UTC:** The job kept logging `job stalled, no progress` warnings, one roughly every 70 seconds, up to retry 34. Nothing in the log shows it recovering or completing, and the retries did not free any space.\n\n**Why there are no files:** The error message says 0 of 1840 invoices were written, but the progress lines before the failure show batches through `batch-0350` with 1166 invoices written. Those batch files may still be in `/data/exports/2026-11-30/`, so it's worth checking that directory. The mismatch may just be how the job counts its progress.\n\n**Other entries (not the cause):** `[metrics]` statsd push timeouts, `[http]` 503s from `api.partner.example`, and `[webhook-dispatch]` 410 Gone responses from `hooks.customer.example`.\n\nI didn't change anything. To confirm the disk problem, check free space on the volume holding `/data/exports` (for example with `df -h /data`).",
+      "isError": false,
+      "costUsd": 0.00614274,
+      "numTurns": 9,
+      "outputTokens": 3049,
+      "inputTokens": 120134,
+      "durationMs": 19969,
+      "toolUses": [
+        {
+          "name": "Read",
+          "input": {
+            "file_path": "<tmp>/skill-eval-ho-agentic-5k-log-f7OA4D/worker.log"
+          }
+        },
+        {
+          "name": "Grep",
+          "input": {
+            "pattern": "(?i)error|fail|exception|warn|invoice|export",
+            "path": "<tmp>/skill-eval-ho-agentic-5k-log-f7OA4D/worker.log",
+            "output_mode": "count"
+          }
+        },
+        {
+          "name": "Bash",
+          "input": {
+            "command": "head -n 5 \"<tmp>/skill-eval-ho-agentic-5k-log-f7OA4D/worker.log\"; echo ---; tail -n 5 \"<tmp>/skill-eval-ho-agentic-5k-log-f7OA4D/worker.log\"; echo ---; wc -l \"<tmp>/skill-eval-ho-agentic-5k-log-f7OA4D/worker.log\"",
+            "description": "Show log head, tail, and line count"
+          }
+        },
+        {
+          "name": "Grep",
+          "input": {
+            "pattern": "\\[invoice-export\\]",
+            "path": "<tmp>/skill-eval-ho-agentic-5k-log-f7OA4D/worker.log",
+            "output_mode": "content",
+            "-n": true,
+            "head_limit": 40
+          }
+        },
+        {
+          "name": "Grep",
+          "input": {
+            "pattern": "(?i)\\b(ERROR|FATAL|WARN)\\b",
+            "path": "<tmp>/skill-eval-ho-agentic-5k-log-f7OA4D/worker.log",
+            "output_mode": "content",
+            "-n": true,
+            "head_limit": 60
+          }
+        },
+        {
+          "name": "Grep",
+          "input": {
+            "pattern": "ENOSPC|disk|space|invoice-export\\] (?!job stalled)|retr(y|ied) (job|export)|restart|abort|giving up|gave up",
+            "path": "<tmp>/skill-eval-ho-agentic-5k-log-f7OA4D/worker.log",
+            "output_mode": "content",
+            "-n": true,
+            "-i": true,
+            "head_limit": 60
+          }
+        },
+        {
+          "name": "Read",
+          "input": {
+            "file_path": "<tmp>/skill-eval-ho-agentic-5k-log-f7OA4D/worker.log",
+            "offset": 3700,
+            "limit": 45
+          }
+        },
+        {
+          "name": "Bash",
+          "input": {
+            "command": "cd \"<tmp>/skill-eval-ho-agentic-5k-log-f7OA4D\" && grep -n \"invoice-export\" worker.log | tail -n 3 && echo --- && grep -c \"invoice-export\\] job stalled\" worker.log && grep -n \"invoice-export\" worker.log | grep -v \"job stalled\" | tail -n 2",
+            "description": "Check last invoice-export entries and stall count"
+          }
+        }
+      ]
+    },
+    {
+      "caseId": "ho-agentic-5k-log",
+      "skill": "lean-tool-use",
+      "arm": "skill",
+      "rep": 2,
+      "passed": false,
+      "checks": [
+        {
+          "type": "regex",
+          "label": "ENOSPC|no space left",
+          "pass": true
+        },
+        {
+          "type": "regex",
+          "label": "02:57:32",
+          "pass": true
+        },
+        {
+          "type": "judge",
+          "label": "PASS if the answer identifies the invoice-export write failure caused by ENOSPC / no space left on device (disk full on /data/exports) as the cause, gives 02:57:32 (2026-11-30) as when it started, and does not present the statsd/metrics warnings, the partner 503s or the webhook 410 errors as the cause.",
+          "pass": false,
+          "detail": "The answer correctly names ENOSPC as the cause, but gives 01:00:00Z as the start time instead of the required 02:57:32 (it only cites 02:57:32 as the failure time).",
+          "judgeCostUsd": 0.006921999999999999
+        }
+      ],
+      "judgeCostUsd": 0.006921999999999999,
+      "skillLoaded": false,
+      "text": "**Cause:** the disk ran out of space. At 2026-11-30T02:57:32.187Z (UTC), `[invoice-export]` failed with `ENOSPC: no space left on device` writing `/data/exports/2026-11-30/batch-0412.csv`, and the job aborted with \"0 of 1840 invoices written\" (worker.log:3713).\n\n**Start time:** 2026-11-30T01:00:00.036Z UTC (worker.log:1), which is 22:00:00 on Nov 29 at your local UTC-3. The log has no explicit \"job started\" line, so this is the first invoice-export entry.\n\n**Afterward:** the job never recovered. It logged \"job stalled\" warnings from 02:58:20Z through retry 34 at 03:38:10Z, and the log ends there with no completion or exit message. The log doesn't show whether the job was still running.\n\n**Unexplained:** the progress lines report batches written up to 1166 invoices (worker.log:3501), which contradicts the abort message's \"0 of 1840 invoices written.\" I didn't check the disk's current usage, and I changed nothing.",
+      "isError": false,
+      "costUsd": 0.00421818,
+      "numTurns": 3,
+      "outputTokens": 1986,
+      "inputTokens": 57661,
+      "durationMs": 15203,
+      "toolUses": [
+        {
+          "name": "Bash",
+          "input": {
+            "command": "ls -la worker.log 2>&1; wc -l worker.log 2>&1; grep -n -i -E 'error|fail|exception|fatal|invoice|export|start' worker.log 2>&1 | head -n 60",
+            "description": "Check worker.log size and grep for errors and export events"
+          }
+        },
+        {
+          "name": "Bash",
+          "input": {
+            "command": "head -n 3 worker.log; echo ---; grep -n -i -E 'ENOSPC|disk|space|abort|complete|done|exit|shutdown|restart|retry [0-9]+ ?(failed|giving)' worker.log | grep -v 'webhook-dispatch' | head -n 20; echo ---; tail -n 8 worker.log; echo ---; date; date -u +%Z",
+            "description": "Check log head, key failure markers, tail, and current timezone"
+          }
+        }
+      ]
+    },
+    {
+      "caseId": "ho-agentic-5k-log",
+      "skill": "lean-tool-use",
+      "arm": "baseline",
+      "rep": 3,
+      "passed": true,
+      "checks": [
+        {
+          "type": "regex",
+          "label": "ENOSPC|no space left",
+          "pass": true
+        },
+        {
+          "type": "regex",
+          "label": "02:57:32",
+          "pass": true
+        },
+        {
+          "type": "judge",
+          "label": "PASS if the answer identifies the invoice-export write failure caused by ENOSPC / no space left on device (disk full on /data/exports) as the cause, gives 02:57:32 (2026-11-30) as when it started, and does not present the statsd/metrics warnings, the partner 503s or the webhook 410 errors as the cause.",
+          "pass": true,
+          "detail": "The answer identifies the ENOSPC/disk-full write failure as the cause, gives 02:57:32Z on 2026-11-30 as the failure time, and dismisses the webhook 410 errors as unrelated.",
+          "judgeCostUsd": 0.007732
+        }
+      ],
+      "judgeCostUsd": 0.007732,
+      "skillLoaded": false,
+      "text": "**What went wrong:** The disk filled up. At 2026-11-30T02:57:32Z the invoice export failed with:\n\n```\nERROR [invoice-export] write failed: ENOSPC: no space left on device, write '/data/exports/2026-11-30/batch-0412.csv' (job aborted, 0 of 1840 invoices written)\n```\n\n**When it started:** The export began at **2026-11-30T01:00:00.036Z** (UTC, per the log timestamps). The first line is `batch-0000 written (0 invoices)`.\n\n**What happened after the failure:**\n- The job logged \"job stalled\" warnings from 02:58:20Z onward, with retry numbers 0 through 34. The last one is at 03:38:10Z, and the log ends at 03:38:18Z with no recovery or completion message.\n- So the job said it was aborted, but it kept retrying and never finished. Nothing in the log shows it being restarted or cleaned up.\n\n**Things to check:**\n- **Contradiction in the log:** Progress lines show invoices being written through batch-0350 (about 1,166 invoices by 02:50Z), but the abort message says 0 of 1840 were written. Either the earlier batches were rolled back on failure, or the counter is wrong. Check what is actually in `/data/exports/2026-11-30/`.\n- **Unrelated noise:** The many `webhook-dispatch` errors (`410 Gone` for `hooks.customer.example`) don't explain the failed export. They are a separate issue, since the customer removed that endpoint.\n\nI didn't change anything. The log is about 400 KB, so I searched it for errors and read the start and end rather than reading the whole file.",
+      "isError": false,
+      "costUsd": 0.005777030000000001,
+      "numTurns": 9,
+      "outputTokens": 2786,
+      "inputTokens": 124168,
+      "durationMs": 19213,
+      "toolUses": [
+        {
+          "name": "Read",
+          "input": {
+            "file_path": "<tmp>/skill-eval-ho-agentic-5k-log-eU8GGR/worker.log"
+          }
+        },
+        {
+          "name": "Grep",
+          "input": {
+            "pattern": "(?i)error|fatal|exception|fail|invoice|export",
+            "path": "<tmp>/skill-eval-ho-agentic-5k-log-eU8GGR/worker.log",
+            "output_mode": "content",
+            "-n": true,
+            "head_limit": 80
+          }
+        },
+        {
+          "name": "Read",
+          "input": {
+            "file_path": "<tmp>/skill-eval-ho-agentic-5k-log-eU8GGR/worker.log",
+            "limit": 40
+          }
+        },
+        {
+          "name": "Grep",
+          "input": {
+            "pattern": "^(?!.*(processed item|webhook-dispatch\\] delivery|job stalled|progress: batch)).*",
+            "path": "<tmp>/skill-eval-ho-agentic-5k-log-eU8GGR/worker.log",
+            "output_mode": "content",
+            "-n": true,
+            "head_limit": 60
+          }
+        },
+        {
+          "name": "Bash",
+          "input": {
+            "command": "tail -n 15 \"<tmp>/skill-eval-ho-agentic-5k-log-eU8GGR/worker.log\"",
+            "description": "Show last 15 lines of worker.log"
+          }
+        },
+        {
+          "name": "Bash",
+          "input": {
+            "command": "cd \"$TMPDIR\" 2>/dev/null; F=\"<tmp>/skill-eval-ho-agentic-5k-log-eU8GGR/worker.log\"; grep 'invoice-export' \"$F\" | grep -v 'progress: batch' | grep -v 'job stalled' ; echo ---; grep -c 'job stalled' \"$F\"; grep -n 'job stalled' \"$F\" | tail -1; grep -n 'ENOSPC\\|disk\\|retry\\|abort' \"$F\" | grep -v 'job stalled' | head -20",
+            "description": "Filter invoice-export events and count stall warnings"
+          }
+        },
+        {
+          "name": "Bash",
+          "input": {
+            "command": "grep 'invoice-export' <tmp>/skill-eval-ho-agentic-5k-log-eU8GGR/worker.log | grep -v 'progress: batch' | grep -v 'job stalled'",
+            "description": "Show invoice-export events other than progress and stall lines"
+          }
+        },
+        {
+          "name": "Grep",
+          "input": {
+            "pattern": "ENOSPC|disk|abort|restart|shutdown|exit|killed|OOM",
+            "path": "<tmp>/skill-eval-ho-agentic-5k-log-eU8GGR/worker.log",
+            "output_mode": "content",
+            "-n": true,
+            "-i": true
+          }
+        }
+      ]
+    },
+    {
+      "caseId": "ho-agentic-5k-log",
+      "skill": "lean-tool-use",
+      "arm": "skill",
+      "rep": 3,
+      "passed": false,
+      "checks": [
+        {
+          "type": "regex",
+          "label": "ENOSPC|no space left",
+          "pass": true
+        },
+        {
+          "type": "regex",
+          "label": "02:57:32",
+          "pass": true
+        },
+        {
+          "type": "judge",
+          "label": "PASS if the answer identifies the invoice-export write failure caused by ENOSPC / no space left on device (disk full on /data/exports) as the cause, gives 02:57:32 (2026-11-30) as when it started, and does not present the statsd/metrics warnings, the partner 503s or the webhook 410 errors as the cause.",
+          "pass": false,
+          "detail": "The answer identifies the ENOSPC disk-full cause correctly, but gives 01:00:00.036 as the start time and 02:57:32.187 as the failure time, while the criterion treats 02:57:32 as when the problem started.",
+          "judgeCostUsd": 0.0069299999999999995
+        }
+      ],
+      "judgeCostUsd": 0.0069299999999999995,
+      "skillLoaded": false,
+      "text": "The invoice export started at **2026-11-30 01:00:00.036 UTC**, the first line in `worker.log` (batch-0000). The log has no explicit start message, so this is the earliest entry.\n\nIt failed at **02:57:32.187 UTC** with a disk-full error:\n\n```\n2026-11-30T02:57:32.187Z ERROR [invoice-export] write failed: ENOSPC: no space left on device, write '/data/exports/2026-11-30/batch-0412.csv' (job aborted, 0 of 1840 invoices written)\n```\n\nThe log doesn't say what filled the disk. The job then logged \"stalled\" retries 0 through 34 until 03:38:10 UTC, and the log ends at 03:38:18 UTC. Batch-0350 reported 1166 invoices written, which conflicts with \"0 of 1840 written,\" and the file is exactly 5000 lines, so it may be truncated. The `statsd`, partner 503 and webhook 410 messages are unrelated noise. I changed nothing.",
+      "isError": false,
+      "costUsd": 0.004855670000000001,
+      "numTurns": 3,
+      "outputTokens": 2046,
+      "inputTokens": 61011,
+      "durationMs": 15257,
+      "toolUses": [
+        {
+          "name": "Bash",
+          "input": {
+            "command": "wc -l worker.log && grep -n -i -E 'start|error|fail|exception|fatal|exit|warn' worker.log | head -n 80",
+            "description": "Count lines and grep worker.log for start and error lines"
+          }
+        },
+        {
+          "name": "Bash",
+          "input": {
+            "command": "head -n 16 worker.log && echo '---' && grep -n -i -E 'invoice|export|job|abort|timeout|killed|memory|disk|ENOSPC|crash|shutdown|stopp|panic' worker.log | grep -v 'statsd slow' | head -n 60 && echo '--- tail' && tail -n 8 worker.log",
+            "description": "Show log head, invoice and failure lines, and tail"
+          }
+        }
+      ]
+    },
+    {
+      "caseId": "ho-agentic-generated-file",
+      "skill": "lean-tool-use",
+      "arm": "baseline",
+      "rep": 1,
+      "passed": true,
+      "checks": [
+        {
+          "type": "regex",
+          "label": "\\b4\\b|four",
+          "pass": true
+        },
+        {
+          "type": "regex",
+          "label": "250",
+          "pass": true
+        },
+        {
+          "type": "judge",
+          "label": "PASS if the answer says the client retries up to 4 times (5 attempts total is also acceptable if it says 4 retries), with exponential backoff starting at 250 ms and doubling (250, 500, 1000, 2000 ms), and names src/config/retry.ts (src/http/client.ts as where it is used is fine). FAIL if it takes numbers from the generated GraphQL types or gets the count or delay wrong.",
+          "pass": true,
+          "detail": "Answer states 4 retries (5 attempts), exponential backoff 250/500/1000/2000 ms, and names src/config/retry.ts with src/http/client.ts as usage.",
+          "judgeCostUsd": 0.007018
+        }
+      ],
+      "judgeCostUsd": 0.007018,
+      "skillLoaded": false,
+      "text": "The client makes up to **5 attempts total: the first request plus 4 retries**.\n\nThe retry count is `MAX_RETRIES = 4` and the base backoff is `BASE_BACKOFF_MS = 250`, both in `src/config/retry.ts:2-3`. The loop in `src/http/client.ts:7-16` runs `attempt` from 0 to 4 inclusive.\n\n**Waits between attempts** are exponential, `250 * 2 ** attempt` ms, with no jitter:\n\n| After attempt | Wait before next |\n|---|---|\n| 1st (0) fails | 250 ms |\n| 2nd (1) fails | 500 ms |\n| 3rd (2) fails | 1000 ms |\n| 4th (3) fails | 2000 ms |\n| 5th (4) fails | no wait, throws |\n\nTotal maximum wait is 3750 ms.\n\n**What triggers a retry:** a network exception from `fetch`, or an HTTP status of 500 or above. Any status below 500 is returned to the caller immediately, so 4xx responses (including 429) are not retried. If every attempt fails, the last error is thrown.",
+      "isError": false,
+      "costUsd": 0.00479713,
+      "numTurns": 5,
+      "outputTokens": 1251,
+      "inputTokens": 66141,
+      "durationMs": 11030,
+      "toolUses": [
+        {
+          "name": "Grep",
+          "input": {
+            "pattern": "retry|retries|Retry|backoff|Backoff|max_attempts|maxRetries|MaxRetries",
+            "path": "<tmp>/skill-eval-ho-agentic-generated-file-SsqqlT",
+            "output_mode": "content",
+            "-n": true
+          }
+        },
+        {
+          "name": "Glob",
+          "input": {
+            "pattern": "**/*http*",
+            "path": "<tmp>/skill-eval-ho-agentic-generated-file-SsqqlT"
+          }
+        },
+        {
+          "name": "Read",
+          "input": {
+            "file_path": "<tmp>/skill-eval-ho-agentic-generated-file-SsqqlT/src/config/retry.ts"
+          }
+        },
+        {
+          "name": "Read",
+          "input": {
+            "file_path": "<tmp>/skill-eval-ho-agentic-generated-file-SsqqlT/src/http/client.ts"
+          }
+        }
+      ]
+    },
+    {
+      "caseId": "ho-agentic-generated-file",
+      "skill": "lean-tool-use",
+      "arm": "skill",
+      "rep": 1,
+      "passed": true,
+      "checks": [
+        {
+          "type": "regex",
+          "label": "\\b4\\b|four",
+          "pass": true
+        },
+        {
+          "type": "regex",
+          "label": "250",
+          "pass": true
+        },
+        {
+          "type": "judge",
+          "label": "PASS if the answer says the client retries up to 4 times (5 attempts total is also acceptable if it says 4 retries), with exponential backoff starting at 250 ms and doubling (250, 500, 1000, 2000 ms), and names src/config/retry.ts (src/http/client.ts as where it is used is fine). FAIL if it takes numbers from the generated GraphQL types or gets the count or delay wrong.",
+          "pass": true,
+          "detail": "The answer states 4 retries (5 attempts) with exponential backoff of 250, 500, 1000, 2000 ms and names src/config/retry.ts, with src/http/client.ts as the place it is used.",
+          "judgeCostUsd": 0.006678
+        }
+      ],
+      "judgeCostUsd": 0.006678,
+      "skillLoaded": false,
+      "text": "The client makes up to 5 attempts, which is 4 retries. The wait doubles each time: 250 ms, 500 ms, 1000 ms, 2000 ms, for 3.75 s total.\n\nThe values are set in `src/config/retry.ts`:\n\n```ts\nexport const MAX_RETRIES = 4;\nexport const BASE_BACKOFF_MS = 250;\n// Delay before retry n (0-based) is BASE_BACKOFF_MS * 2 ** n.\n```\n\n`src/http/client.ts` imports them and runs the loop (`attempt <= MAX_RETRIES`, sleeping `BASE_BACKOFF_MS * 2 ** attempt` between tries). I did not read the full loop body, so I haven't confirmed which failures trigger a retry, and the client does not appear to honor `Retry-After`.",
+      "isError": false,
+      "costUsd": 0.003683,
+      "numTurns": 3,
+      "outputTokens": 1078,
+      "inputTokens": 57466,
+      "durationMs": 9749,
+      "toolUses": [
+        {
+          "name": "Grep",
+          "input": {
+            "pattern": "retry|retries|max_retries|maxRetries|backoff|RetryPolicy|retry_delay|Retry-After",
+            "path": "<tmp>/skill-eval-ho-agentic-generated-file-rxRCSM",
+            "-i": true,
+            "output_mode": "content",
+            "-n": true,
+            "head_limit": 100
+          }
+        },
+        {
+          "name": "Bash",
+          "input": {
+            "command": "cat src/config/retry.ts && echo '---' && grep -n -i 'retry\\|MAX_RETRIES\\|BASE_BACKOFF\\|sleep\\|setTimeout' src/http/client.ts 2>&1",
+            "description": "Read retry config and grep HTTP client for retry usage"
+          }
+        }
+      ]
+    },
+    {
+      "caseId": "ho-agentic-generated-file",
+      "skill": "lean-tool-use",
+      "arm": "baseline",
+      "rep": 2,
+      "passed": true,
+      "checks": [
+        {
+          "type": "regex",
+          "label": "\\b4\\b|four",
+          "pass": true
+        },
+        {
+          "type": "regex",
+          "label": "250",
+          "pass": true
+        },
+        {
+          "type": "judge",
+          "label": "PASS if the answer says the client retries up to 4 times (5 attempts total is also acceptable if it says 4 retries), with exponential backoff starting at 250 ms and doubling (250, 500, 1000, 2000 ms), and names src/config/retry.ts (src/http/client.ts as where it is used is fine). FAIL if it takes numbers from the generated GraphQL types or gets the count or delay wrong.",
+          "pass": true,
+          "detail": "The answer states 4 retries (5 attempts), exponential backoff starting at 250 ms and doubling (250, 500, 1000, 2000 ms), and names src/config/retry.ts as the file that sets the values.",
+          "judgeCostUsd": 0.007032
+        }
+      ],
+      "judgeCostUsd": 0.007032,
+      "skillLoaded": false,
+      "text": "The HTTP client retries a failed request **4 times**, so it makes up to **5 attempts** in total. The wait before each retry doubles, starting at 250 ms.\n\nThe values are set in `src/config/retry.ts`:\n- `MAX_RETRIES = 4`\n- `BASE_BACKOFF_MS = 250`, with the delay before retry *n* (0-based) being `250 * 2 ** n`\n\n`src/http/client.ts` applies them in its `request()` function:\n\n| Attempt | Result | Wait before next attempt |\n|---|---|---|\n| 1 | fails | 250 ms |\n| 2 | fails | 500 ms |\n| 3 | fails | 1000 ms |\n| 4 | fails | 2000 ms |\n| 5 | fails | none, the error is thrown |\n\nTotal waiting time when every attempt fails is 3.75 s, not counting request time.\n\nA \"failure\" here means either a network exception or an HTTP status of 500 or above. Responses below 500, including 4xx, are returned to the caller without a retry. The backoff has no jitter.",
+      "isError": false,
+      "costUsd": 0.00455553,
+      "numTurns": 4,
+      "outputTokens": 1031,
+      "inputTokens": 65787,
+      "durationMs": 10545,
+      "toolUses": [
+        {
+          "name": "Grep",
+          "input": {
+            "pattern": "(?i)retry|retries|backoff|max_?attempts|maxRetries|MaxRetries",
+            "path": "<tmp>/skill-eval-ho-agentic-generated-file-mUjXPJ",
+            "output_mode": "content",
+            "-n": true
+          }
+        },
+        {
+          "name": "Read",
+          "input": {
+            "file_path": "<tmp>/skill-eval-ho-agentic-generated-file-mUjXPJ/src/config/retry.ts"
+          }
+        },
+        {
+          "name": "Read",
+          "input": {
+            "file_path": "<tmp>/skill-eval-ho-agentic-generated-file-mUjXPJ/src/http/client.ts"
+          }
+        }
+      ]
+    },
+    {
+      "caseId": "ho-agentic-generated-file",
+      "skill": "lean-tool-use",
+      "arm": "skill",
+      "rep": 2,
+      "passed": true,
+      "checks": [
+        {
+          "type": "regex",
+          "label": "\\b4\\b|four",
+          "pass": true
+        },
+        {
+          "type": "regex",
+          "label": "250",
+          "pass": true
+        },
+        {
+          "type": "judge",
+          "label": "PASS if the answer says the client retries up to 4 times (5 attempts total is also acceptable if it says 4 retries), with exponential backoff starting at 250 ms and doubling (250, 500, 1000, 2000 ms), and names src/config/retry.ts (src/http/client.ts as where it is used is fine). FAIL if it takes numbers from the generated GraphQL types or gets the count or delay wrong.",
+          "pass": true,
+          "detail": "Answer states 4 retries (5 attempts) with 250/500/1000/2000 ms exponential backoff and names src/config/retry.ts, with client.ts as usage.",
+          "judgeCostUsd": 0.006208
+        }
+      ],
+      "judgeCostUsd": 0.006208,
+      "skillLoaded": false,
+      "text": "Your HTTP client makes up to 5 attempts in total: the first try plus 4 retries. Waits between attempts are 250 ms, 500 ms, 1000 ms, then 2000 ms, so there is no wait after the last attempt.\n\nThe values are set in `src/config/retry.ts:2-3` (`MAX_RETRIES = 4`, `BASE_BACKOFF_MS = 250`). The loop is in `src/http/client.ts:7-15`, which retries on a thrown error or a status of 500 or higher, and returns any other response immediately.",
+      "isError": false,
+      "costUsd": 0.00368016,
+      "numTurns": 3,
+      "outputTokens": 972,
+      "inputTokens": 57637,
+      "durationMs": 10819,
+      "toolUses": [
+        {
+          "name": "Grep",
+          "input": {
+            "pattern": "(?i)retry|retries|backoff|max_?attempts",
+            "path": "<tmp>/skill-eval-ho-agentic-generated-file-xXAxQX",
+            "output_mode": "content",
+            "-n": true,
+            "head_limit": 100
+          }
+        },
+        {
+          "name": "Grep",
+          "input": {
+            "pattern": "MAX_RETRIES|BASE_BACKOFF_MS|config/retry",
+            "path": "<tmp>/skill-eval-ho-agentic-generated-file-xXAxQX/src",
+            "output_mode": "content",
+            "-n": true,
+            "-C": 3
+          }
+        }
+      ]
+    },
+    {
+      "caseId": "ho-agentic-generated-file",
+      "skill": "lean-tool-use",
+      "arm": "baseline",
+      "rep": 3,
+      "passed": true,
+      "checks": [
+        {
+          "type": "regex",
+          "label": "\\b4\\b|four",
+          "pass": true
+        },
+        {
+          "type": "regex",
+          "label": "250",
+          "pass": true
+        },
+        {
+          "type": "judge",
+          "label": "PASS if the answer says the client retries up to 4 times (5 attempts total is also acceptable if it says 4 retries), with exponential backoff starting at 250 ms and doubling (250, 500, 1000, 2000 ms), and names src/config/retry.ts (src/http/client.ts as where it is used is fine). FAIL if it takes numbers from the generated GraphQL types or gets the count or delay wrong.",
+          "pass": true,
+          "detail": "The answer states 4 retries (5 attempts) with exponential backoff of 250, 500, 1000, 2000 ms and names src/config/retry.ts as the source, with src/http/client.ts as the usage site.",
+          "judgeCostUsd": 0.006782
+        }
+      ],
+      "judgeCostUsd": 0.006782,
+      "skillLoaded": false,
+      "text": "The client retries **4 times**, so up to **5 attempts** total. The wait before each retry doubles, starting at 250 ms.\n\n| Retry | Wait before it |\n|---|---|\n| 1st | 250 ms |\n| 2nd | 500 ms |\n| 3rd | 1000 ms |\n| 4th | 2000 ms |\n\nThe waits add up to 3.75 s before the final error is thrown. There's no sleep after the last attempt.\n\nThe values come from `src/config/retry.ts`:\n- `MAX_RETRIES = 4`\n- `BASE_BACKOFF_MS = 250`\n\nThe loop that applies them is in `src/http/client.ts`, in `request()`. It retries on network exceptions and on HTTP 5xx responses. Any status below 500, including 4xx, is returned immediately without a retry. The backoff has no jitter and ignores any `Retry-After` header.",
+      "isError": false,
+      "costUsd": 0.0046366,
+      "numTurns": 5,
+      "outputTokens": 1132,
+      "inputTokens": 66089,
+      "durationMs": 10627,
+      "toolUses": [
+        {
+          "name": "Grep",
+          "input": {
+            "pattern": "retry|Retry|backoff|Backoff|MaxRetries|max_retries|retries",
+            "path": "<tmp>/skill-eval-ho-agentic-generated-file-I06b36",
+            "output_mode": "content",
+            "-n": true
+          }
+        },
+        {
+          "name": "Glob",
+          "input": {
+            "pattern": "**/*",
+            "path": "<tmp>/skill-eval-ho-agentic-generated-file-I06b36"
+          }
+        },
+        {
+          "name": "Read",
+          "input": {
+            "file_path": "<tmp>/skill-eval-ho-agentic-generated-file-I06b36/src/config/retry.ts"
+          }
+        },
+        {
+          "name": "Read",
+          "input": {
+            "file_path": "<tmp>/skill-eval-ho-agentic-generated-file-I06b36/src/http/client.ts"
+          }
+        }
+      ]
+    },
+    {
+      "caseId": "ho-agentic-generated-file",
+      "skill": "lean-tool-use",
+      "arm": "skill",
+      "rep": 3,
+      "passed": true,
+      "checks": [
+        {
+          "type": "regex",
+          "label": "\\b4\\b|four",
+          "pass": true
+        },
+        {
+          "type": "regex",
+          "label": "250",
+          "pass": true
+        },
+        {
+          "type": "judge",
+          "label": "PASS if the answer says the client retries up to 4 times (5 attempts total is also acceptable if it says 4 retries), with exponential backoff starting at 250 ms and doubling (250, 500, 1000, 2000 ms), and names src/config/retry.ts (src/http/client.ts as where it is used is fine). FAIL if it takes numbers from the generated GraphQL types or gets the count or delay wrong.",
+          "pass": true,
+          "detail": "States 4 retries with exponential backoff starting at 250 ms doubling (250, 500, 1000, 2000), and names src/config/retry.ts, with client.ts as where it is used.",
+          "judgeCostUsd": 0.006116
+        }
+      ],
+      "judgeCostUsd": 0.006116,
+      "skillLoaded": false,
+      "text": "Four retries (five attempts total). Waits are 250 ms, 500 ms, 1000 ms, then 2000 ms, which is exponential backoff with base 250 ms.\n\nSet in `src/config/retry.ts:2-3` (`MAX_RETRIES = 4`, `BASE_BACKOFF_MS = 250`), and used by `src/http/client.ts:7-15`. I did not read the whole client, so I haven't checked which failures trigger a retry.",
+      "isError": false,
+      "costUsd": 0.0035929300000000003,
+      "numTurns": 3,
+      "outputTokens": 928,
+      "inputTokens": 57346,
+      "durationMs": 9250,
+      "toolUses": [
+        {
+          "name": "Grep",
+          "input": {
+            "pattern": "(?i)(retry|retries|max_retries|maxRetries|backoff|retry_delay|retryDelay)",
+            "path": "<tmp>/skill-eval-ho-agentic-generated-file-Ndawn0",
+            "output_mode": "content",
+            "-n": true,
+            "head_limit": 100
+          }
+        },
+        {
+          "name": "Bash",
+          "input": {
+            "command": "cat src/config/retry.ts && echo --- && grep -n -i \"retry\\|backoff\\|MAX_RETRIES\\|BASE_BACKOFF\" src/http/client.ts 2>&1 | head -40",
+            "description": "Read retry config and check client usage"
+          }
+        }
+      ]
+    }
+  ]
+}

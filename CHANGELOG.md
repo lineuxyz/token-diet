@@ -16,3 +16,7 @@ First release.
 - Benchmarks on Claude Haiku and Sonnet: inject and installed modes, installed plus the snippet,
   and an "Answer concisely." control. Runner sandboxed (OS sandbox, `acceptEdits`, auto memory off)
   and result files scrubbed of local paths.
+- Before publishing, fixes from two independent reviews: failure-preserving filters and
+  security caveats in the command catalog, skipped-file and grouped findings in context-audit,
+  error trials excluded from scoring, installer backups moved out of the skills folder, and an
+  independent held-out benchmark.

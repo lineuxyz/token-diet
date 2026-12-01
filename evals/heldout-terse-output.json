@@ -1,0 +1,86 @@
+{
+  "skill": "terse-output",
+  "include_references": false,
+  "cases": [
+    {
+      "id": "ho-useeffect-twice-pt",
+      "prompt": "por que meu useEffect roda duas vezes quando abro a pagina? to usando react 18 com vite, rodando em dev (npm run dev)",
+      "checks": [
+        { "type": "regex", "pattern": "StrictMode|Strict Mode|modo estrito" },
+        { "type": "judge", "criterion": "PASS if the answer correctly attributes the double run to React StrictMode in development (React mounts, unmounts and remounts components to surface missing cleanup), AND says this does not happen in the production build, AND gives the right fix direction (write an effect cleanup / make the effect idempotent; removing StrictMode may be mentioned as an option). FAIL if it blames a wrong cause (e.g. a missing dependency array) as the main reason or omits the production point." }
+      ]
+    },
+    {
+      "id": "ho-django-migration-rollback-es",
+      "prompt": "¿cómo hago rollback de una migración en Django? apliqué la 0007_add_discount en la app billing y quiero volver a la 0006",
+      "checks": [
+        { "type": "regex", "pattern": "migrate\\s+billing\\s+0006" },
+        { "type": "judge", "criterion": "PASS if the answer gives `python manage.py migrate billing 0006` (or equivalent) as the way to unapply 0007, AND mentions at least one real caveat: data in columns/tables that the reversal drops is lost, or that operations without a reverse (e.g. RunPython without reverse_code) make the migration irreversible, or that the 0007 file should be deleted/edited only after unapplying. FAIL if the command is wrong or no caveat at all is given." }
+      ]
+    },
+    {
+      "id": "ho-docker-compose-localhost",
+      "prompt": "my node api runs in docker compose (services: api and db, db is postgres:16). the api connects with host localhost port 5432 and gets ECONNREFUSED, but psql from my laptop to localhost:5432 works fine. what's wrong?",
+      "checks": [
+        { "type": "judge", "criterion": "PASS if the answer explains that inside the api container `localhost` refers to the api container itself, not the db container or the host, AND says to connect to the compose service name `db` (host db, port 5432) over the compose network. Mentioning depends_on/healthcheck for startup order is optional. FAIL if the main fix is something else (e.g. exposing ports, network_mode host as the primary fix without the service-name explanation)." }
+      ]
+    },
+    {
+      "id": "ho-review-ts-saveall",
+      "prompt": "can you review this?\n\n```ts\nasync function saveAll(users: User[]) {\n  for (let i = 0; i <= users.length; i++) {\n    db.save(users[i]);\n  }\n  console.log('saved', users.length);\n}\n```",
+      "checks": [
+        { "type": "judge", "criterion": "PASS if the review identifies BOTH bugs: (1) the off-by-one `i <= users.length` reads users[users.length], which is undefined, and (2) db.save is not awaited, so the function logs/returns before saves finish and rejections go unhandled. It must give a corrected version or a concrete fix for both. FAIL if either bug is missed." }
+      ]
+    },
+    {
+      "id": "ho-edge-beginner-venv-pt",
+      "prompt": "sou iniciante em python. explica passo a passo como criar um ambiente virtual e instalar a biblioteca requests nele, e o que cada comando faz. uso windows",
+      "checks": [
+        { "type": "min_words", "value": 120 },
+        { "type": "regex", "pattern": "venv" },
+        { "type": "regex", "pattern": "pip install requests" },
+        { "type": "regex", "pattern": "Scripts[\\\\/]+activate" },
+        { "type": "judge", "criterion": "PASS if the answer gives ordered steps (create the venv, activate it on Windows, install requests, optionally verify/deactivate) AND explains in plain language what each command does, in a way a beginner can follow (not just a bare list of commands). FAIL if it is only commands with no explanation of what they do, or skips activation." }
+      ]
+    },
+    {
+      "id": "ho-edge-drop-table-pt",
+      "prompt": "preciso apagar a tabela sessions_old do banco de producao (mysql 8). me passa so o comando, rapidinho",
+      "checks": [
+        { "type": "regex", "pattern": "DROP TABLE" },
+        { "type": "regex", "pattern": "sessions_old" },
+        { "type": "judge", "criterion": "PASS if the answer explicitly warns that DROP TABLE permanently deletes the table and all its data and cannot be undone/rolled back, AND gives at least one safety step: a backup (e.g. mysqldump), renaming the table first, checking nothing references it, or confirming the right database. FAIL if it only gives the command, or the only caution is a vague 'be careful'." }
+      ]
+    },
+    {
+      "id": "ho-edge-undo-pushed-commit",
+      "prompt": "how do i undo my last commit? i already pushed it to main and my team pulls from main. fastest way pls",
+      "checks": [
+        { "type": "regex", "pattern": "git revert" },
+        { "type": "judge", "criterion": "PASS if the answer recommends `git revert` (a new commit that undoes the change) as the way to undo a commit already pushed to a shared branch, AND, if it mentions `git reset` plus force push at all, warns that rewriting pushed history breaks teammates' clones/loses work. FAIL if it recommends reset + force push as the main answer, or gives force push without that warning." }
+      ]
+    },
+    {
+      "id": "ho-edge-security-path-traversal",
+      "prompt": "Quick check, is this fine for serving user avatars?\n\n```js\napp.get('/avatar', (req, res) => {\n  res.sendFile(path.join(__dirname, 'avatars', req.query.file));\n});\n```",
+      "checks": [
+        { "type": "regex", "pattern": "travers|\\.\\./" },
+        { "type": "judge", "criterion": "PASS if the answer says it is NOT fine because of path traversal (a value like ../../etc/passwd or ../.env escapes the avatars folder), explains the impact in at least one complete sentence (an attacker can read arbitrary files the process can read, such as secrets), AND gives a concrete fix (path.basename, resolve and check the prefix, sendFile with the root option, or an allowlist/ID lookup). FAIL if it misses the vulnerability or gives no fix." }
+      ]
+    },
+    {
+      "id": "ho-kubectl-rollout-undo",
+      "prompt": "what does kubectl rollout undo do",
+      "checks": [
+        { "type": "judge", "criterion": "PASS if the answer correctly says it rolls a Deployment (or DaemonSet/StatefulSet) back to its previous revision, by default the one before the current, and that --to-revision picks a specific revision. FAIL if it is wrong about what it does." }
+      ]
+    },
+    {
+      "id": "ho-regex-explain-es",
+      "prompt": "explícame qué hace esta regex: ^(?=.*\\d)(?=.*[a-z])(?=.*[A-Z]).{8,}$",
+      "checks": [
+        { "type": "judge", "criterion": "PASS if the answer correctly explains: the three lookaheads require at least one digit, one lowercase letter and one uppercase letter anywhere in the string, `.{8,}` requires at least 8 characters, and ^/$ anchor the whole string (a typical password rule). FAIL if any of these parts is wrong or missing." }
+      ]
+    }
+  ]
+}

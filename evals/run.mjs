@@ -30,7 +30,8 @@ import { fileURLToPath } from 'node:url';
 const HERE = dirname(fileURLToPath(import.meta.url));
 const REPO = resolve(HERE, '..');
 // Recorded in every result file. 1.1 = sandbox settings, acceptEdits, auto memory off.
-const RUNNER_VERSION = 'token-diet-run 1.1 (sandboxed)';
+// 1.2 = error results from the CLI or the judge are counted as errors, not as scored trials.
+const RUNNER_VERSION = 'token-diet-run 1.2 (sandboxed, errors excluded)';
 const NEUTRAL_SYSTEM_PROMPT =
   'You are a capable AI assistant working for a software developer. Follow the user request.';
 const JUDGE_SYSTEM_PROMPT =
@@ -173,6 +174,8 @@ function parseStream(stdout, stderr, code, durationMs) {
     if (ev.type === 'result') final = ev;
   }
   if (!final) return { error: `no result event (exit ${code}): ${stderr.slice(0, 400)}`, durationMs, toolUses };
+  // An error result (usage limit, API error) is not an answer; never score it as one.
+  if (final.is_error) return { error: `claude error: ${String(final.result ?? '').slice(0, 300)}`, durationMs, toolUses };
   const u = final.usage ?? {};
   return {
     text: final.result ?? '',
@@ -233,7 +236,7 @@ async function judge(check, answer, casePrompt) {
     'Respond with JSON only: {"pass": true|false, "reason": "<one short sentence>"}',
   ].join('\n\n');
   const res = await runClaude({ prompt: rubricPrompt, model: JUDGE_MODEL, cwd: tmpdir(), systemPrompt: JUDGE_SYSTEM_PROMPT });
-  if (res.error) return { pass: false, detail: `judge error: ${res.error}`, judgeCostUsd: 0 };
+  if (res.error) return { pass: false, judgeError: true, detail: `judge error: ${res.error}`, judgeCostUsd: 0 };
   const match = res.text.match(/\{[\s\S]*\}/);
   try {
     const parsed = JSON.parse(match ? match[0] : res.text);
@@ -294,6 +297,9 @@ async function runTrial({ testCase, suite, arm, rep, args, injected }) {
       checks.push({ type: check.type, label: check.label ?? check.criterion ?? check.pattern ?? check.type, ...result });
     }
   }
+  // A judge that could not answer makes the trial unscoreable; report it as an error, not a fail.
+  const judgeFailure = checks.find((c) => c.judgeError);
+  if (judgeFailure && !run.error) run.error = judgeFailure.detail;
   const passed = !run.error && checks.every((c) => c.pass);
   const skillLoaded = (run.toolUses ?? []).some((t) => t.name === 'Skill' && JSON.stringify(t.input ?? {}).includes(caseSkill));
   return { caseId: testCase.id, skill: caseSkill, arm, rep, cwd, passed, checks, judgeCostUsd, skillLoaded, ...run };
@@ -342,7 +348,7 @@ function armStats(list) {
   const ok = list.filter((t) => !t.error);
   return {
     n: list.length,
-    passRate: list.length ? list.filter((t) => t.passed).length / list.length : 0,
+    passRate: ok.length ? ok.filter((t) => t.passed).length / ok.length : 0, // errors are reported apart
     outputTokensMedian: median(ok.map((t) => t.outputTokens)),
     inputTokensMedian: median(ok.map((t) => t.inputTokens)),
     skillLoadRate: ok.length ? ok.filter((t) => t.skillLoaded).length / ok.length : 0,

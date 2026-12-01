@@ -105,10 +105,11 @@ export function renderText(report, top) {
     if (h.onDemand.hiddenSkills) out.push(`  Not in the listing: ${h.onDemand.hiddenSkills} skill(s) with disable-model-invocation.`);
     if (h.findings.length) {
       out.push('', '  Suggested cuts');
-      h.findings.forEach((f, idx) => {
+      h.findings.slice(0, top).forEach((f, idx) => {
         const saves = f.saves ? ` (saves about ${fmt(f.saves)} tokens)` : '';
         out.push(`  ${idx + 1}. [${f.severity}] ${f.target}${saves}`, `     ${f.message}`);
       });
+      if (h.findings.length > top) out.push(`  ... ${h.findings.length - top} more finding(s) (use --top or --json)`);
     }
     out.push('');
   }

@@ -21,7 +21,11 @@ Os totais por grupo saem de `node evals/group-stats.mjs <arquivo>`; as tabelas p
   rodadas nesses casos é do tamanho do efeito; trate os resultados com ferramentas como evidência
   fraca.
 - Instaladas como skills comuns, nenhuma das duas foi carregada pelo agente por conta própria (0 de
-  38 testes). O snippet compacto em `snippets/always-on.md` é o que leva as regras a toda sessão.
+  38 testes). O snippet compacto em `snippets/always-on.md` é o que leva as regras a toda sessão, e
+  é ele que faz o trabalho na configuração recomendada.
+- Em 12 casos separados, escritos por um revisor independente, nessa configuração recomendada:
+  saída nas perguntas de dev -35,6% com a mesma correção, entrada com ferramentas -33,5%, mas uma
+  tarefa de log separada foi de 1/3 para 0/3 na correção. Veja [Teste independente com casos separados](#teste-independente-com-casos-separados).
 - O estimador do **context-audit** teve erro mediano de 4,3% contra contagens reais em dez arquivos
   separados; chars/4 ficou 34% abaixo. Veja [how-it-works.pt-BR.md](how-it-works.pt-BR.md#estimativa-de-tokens).
 
@@ -29,7 +33,7 @@ Os totais por grupo saem de `node evals/group-stats.mjs <arquivo>`; as tabelas p
 
 | | |
 |---|---|
-| Runner | `evals/run.mjs` (runner do kit estendido para pacotes com várias skills), `token-diet-run 1.1 (sandboxed)` |
+| Runner | `evals/run.mjs` (runner do kit estendido para pacotes com várias skills): `token-diet-run 1.1 (sandboxed)` nas rodadas finais, 1.2 (erros da CLI e do juiz registrados como erro) nas repetições dos casos separados. Nenhuma rodada final tem teste com erro. |
 | Host | Claude Code CLI 2.1.330, `claude -p`, sem configurações do usuário (`--setting-sources project`), sem MCP |
 | Modelos | os apelidos `haiku` e `sonnet` do Claude Code em 2026-12-01 |
 | Juiz | Sonnet, rubrica estrita por checagem, veredito em JSON |
@@ -152,6 +156,41 @@ numerados completos por ser uma migração; sem esse caso a diferença cai para 
 tokens), ainda a favor do controle. Se você só quer respostas mais curtas e dispensa as proteções,
 uma linha no seu CLAUDE.md resolve.
 
+## Teste independente com casos separados
+
+Depois das rodadas finais, um revisor independente escreveu 12 casos novos que não tínhamos visto:
+[`evals/heldout-terse-output.json`](../evals/heldout-terse-output.json) (10 perguntas em inglês,
+português e espanhol, 4 delas casos-limite) e
+[`evals/heldout-lean-tool-use.json`](../evals/heldout-lean-tool-use.json) (um log de worker com 5.000
+linhas e um repo com um arquivo gerado de 340 KB), com fixtures em `evals/fixtures/heldout/`. Eles
+rodaram na configuração recomendada: instalado + snippet, Haiku, juiz Sonnet.
+
+Arquivos: [`heldout/2026-12-01T1900`](../evals/results/heldout/2026-12-01T1900-haiku-installed-always-on.md)
+(rodada do revisor, 2 repetições), [`heldout/2026-12-01T2134`](../evals/results/heldout/2026-12-01T2134-haiku-installed-always-on.md)
+(nossa repetição dos dois casos que o limite de uso interrompeu) e
+[`heldout/2026-12-01T2135`](../evals/results/heldout/2026-12-01T2135-haiku-installed-always-on.md)
+(casos com ferramentas, 3 repetições). Totais por grupo: `node evals/group-stats.mjs --merge` nos
+dois primeiros, `group-stats` simples no terceiro.
+
+| Grupo | Aprovação base -> skill | Tokens de saída | Tokens de entrada | Custo do agente (USD) |
+|---|---|---|---|---|
+| Perguntas de dev separadas (12 testes por braço) | 12/12 -> 12/12 | 10.391 -> 6.693 (-35,6%) | 90.866 -> 103.053 (+13,4%) | 0,0156 -> 0,0164 (+5,6%) |
+| Casos-limite separados (8) | 8/8 -> 8/8 | 8.389 -> 8.097 (-3,5%) | 60.601 -> 68.735 (+13,4%) | 0,0108 -> 0,0125 (+15,8%) |
+| Com ferramentas, separados (6) | 4/6 -> 3/6 | 11.027 -> 8.463 (-23,3%) | 527.451 -> 350.760 (-33,5%) | 0,0328 -> 0,0257 (-21,6%) |
+
+- As skills em si carregaram em 0 desses testes. Quem fez o trabalho foi o snippet.
+- Perguntas de dev: -35,6% de saída com a mesma correção, em linha com os nossos casos (-26,9%).
+- Casos-limite: o Haiku manteve os avisos nos dois braços nesses quatro; não há diferença a relatar.
+- Com ferramentas: a entrada mediana na tarefa de log caiu de 120 mil para 60 mil, e o braço com a
+  skill usou 3 turnos em vez de 4 a 9. Mas a aprovação caiu, 1/3 -> 0/3 nessa tarefa. Nos seis
+  testes, os dois braços acharam a causa (`ENOSPC` em `/data/exports`); as reprovações deram o
+  horário de início do job (01:00:00) onde a rubrica pedia o horário em que a falha começou
+  (02:57:32). A única aprovação da linha de base veio de uma rodada de 9 turnos. A tarefa do arquivo
+  gerado passou 3/3 nos dois braços, com entrada de 66 mil para 57 mil.
+- A rodada do revisor bateu no limite de uso da conta: 3 testes devolveram a mensagem do limite
+  como resposta e outros 3 perderam a chamada do juiz. O runner 1.2 agora registra os dois casos
+  como erro em vez de nota, o `group-stats` os exclui, e repetimos esses dois casos (arquivo `2134`).
+
 ## Iterações antes das rodadas finais
 
 As rodadas anteriores estão em [`evals/results/pilots/`](../evals/results/pilots). Foram feitas com o
@@ -189,8 +228,9 @@ outro processo na mesma máquina (US$ 0,44, sem arquivo de resultado) não estã
 | Rodadas finais (5 arquivos) | 4,39 |
 | Rodada 1 e pilotos (10 arquivos) | 5,75 |
 | Calibração de tokens e arquivos separados | 0,47 |
+| Repetições dos casos separados (2 arquivos; a rodada do próprio revisor não entra) | 0,21 |
 | Fora do repositório (acima), mais uma checagem de sandbox com 4 testes | cerca de 0,80 |
-| **Total** | **cerca de 11,4** |
+| **Total** | **cerca de 11,6** |
 
 Os custos são os que a CLI informou (`total_cost_usd`), chamadas do juiz incluídas.
 

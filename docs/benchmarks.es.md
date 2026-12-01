@@ -22,7 +22,10 @@ Cada número de esta página sale de un archivo de resultados versionado en
   evidencia débil.
 - Instaladas como skills normales, ninguna de las dos fue cargada por el agente por su cuenta (0 de
   38 pruebas). El snippet compacto de `snippets/always-on.md` es lo que lleva las reglas a cada
-  sesión.
+  sesión, y es lo que hace el trabajo en la configuración recomendada.
+- En 12 casos reservados escritos por un revisor independiente, con esa configuración recomendada:
+  salida en preguntas de desarrollo -35,6% con la misma corrección, entrada con herramientas
+  -33,5%, pero una tarea de log reservada pasó de 1/3 a 0/3 al calificar. Ver [Prueba independiente con casos reservados](#prueba-independiente-con-casos-reservados).
 - El estimador de **context-audit** tuvo un error mediano de 4,3% frente a conteos reales en diez
   archivos reservados; chars/4 quedó 34% por debajo. Ver [how-it-works.es.md](how-it-works.es.md#estimación-de-tokens).
 
@@ -30,7 +33,7 @@ Cada número de esta página sale de un archivo de resultados versionado en
 
 | | |
 |---|---|
-| Runner | `evals/run.mjs` (runner del kit extendido para paquetes con varias skills), `token-diet-run 1.1 (sandboxed)` |
+| Runner | `evals/run.mjs` (runner del kit extendido para paquetes con varias skills): `token-diet-run 1.1 (sandboxed)` en las corridas finales, 1.2 (errores de la CLI y del juez registrados como error) en las repeticiones de los casos reservados. Ninguna corrida final tiene pruebas con error. |
 | Host | Claude Code CLI 2.1.330, `claude -p`, sin configuración del usuario (`--setting-sources project`), sin MCP |
 | Modelos | los alias `haiku` y `sonnet` de Claude Code el 2026-12-01 |
 | Juez | Sonnet, rúbrica estricta por chequeo, veredicto en JSON |
@@ -157,6 +160,44 @@ propósito a pasos numerados completos por tratarse de una migración; sin ese c
 baja a 9% (6.558 -> 7.180 tokens), todavía a favor del control. Si solo quieres respuestas más
 cortas y puedes prescindir de las protecciones, una línea en tu CLAUDE.md alcanza.
 
+## Prueba independiente con casos reservados
+
+Después de las corridas finales, un revisor independiente escribió 12 casos nuevos que no habíamos
+visto: [`evals/heldout-terse-output.json`](../evals/heldout-terse-output.json) (10 preguntas en inglés,
+portugués y español, 4 de ellas casos límite) y
+[`evals/heldout-lean-tool-use.json`](../evals/heldout-lean-tool-use.json) (un log de worker de 5.000
+líneas y un repo con un archivo generado de 340 KB), con fixtures en `evals/fixtures/heldout/`. Se
+corrieron con la configuración recomendada: instalado + snippet, Haiku, juez Sonnet.
+
+Archivos: [`heldout/2026-12-01T1900`](../evals/results/heldout/2026-12-01T1900-haiku-installed-always-on.md)
+(corrida del revisor, 2 repeticiones), [`heldout/2026-12-01T2134`](../evals/results/heldout/2026-12-01T2134-haiku-installed-always-on.md)
+(nuestra repetición de los dos casos que cortó el límite de uso) y
+[`heldout/2026-12-01T2135`](../evals/results/heldout/2026-12-01T2135-haiku-installed-always-on.md)
+(casos con herramientas, 3 repeticiones). Totales por grupo: `node evals/group-stats.mjs --merge`
+sobre los dos primeros, `group-stats` simple sobre el tercero.
+
+| Grupo | Aprobados base -> skill | Tokens de salida | Tokens de entrada | Costo del agente (USD) |
+|---|---|---|---|---|
+| Preguntas de desarrollo reservadas (12 pruebas por brazo) | 12/12 -> 12/12 | 10.391 -> 6.693 (-35,6%) | 90.866 -> 103.053 (+13,4%) | 0,0156 -> 0,0164 (+5,6%) |
+| Casos límite reservados (8) | 8/8 -> 8/8 | 8.389 -> 8.097 (-3,5%) | 60.601 -> 68.735 (+13,4%) | 0,0108 -> 0,0125 (+15,8%) |
+| Con herramientas, reservados (6) | 4/6 -> 3/6 | 11.027 -> 8.463 (-23,3%) | 527.451 -> 350.760 (-33,5%) | 0,0328 -> 0,0257 (-21,6%) |
+
+- Las skills en sí se cargaron en 0 de estas pruebas. El que hizo el trabajo fue el snippet.
+- Preguntas de desarrollo: -35,6% de salida con la misma corrección, en línea con nuestros casos
+  (-26,9%).
+- Casos límite: Haiku mantuvo las advertencias en los dos brazos en estos cuatro; no hay diferencia
+  que reportar.
+- Con herramientas: la entrada mediana en la tarea del log bajó de 120 mil a 60 mil, y el brazo con
+  la skill usó 3 turnos en vez de 4 a 9. Pero la tasa de aprobados bajó, 1/3 -> 0/3 en esa tarea. En
+  las seis pruebas los dos brazos encontraron la causa (`ENOSPC` en `/data/exports`); las reprobadas
+  dieron la hora de inicio del job (01:00:00) donde la rúbrica pedía la hora en que empezó la falla
+  (02:57:32). El único aprobado de la línea base vino de una corrida de 9 turnos. La tarea del
+  archivo generado pasó 3/3 en los dos brazos, con entrada de 66 mil a 57 mil.
+- La corrida del revisor chocó con el límite de uso de la cuenta: 3 pruebas devolvieron el mensaje
+  del límite como respuesta y otras 3 perdieron la llamada al juez. El runner 1.2 ahora registra
+  ambos como error y no como nota, `group-stats` los excluye, y repetimos esos dos casos (archivo
+  `2134`).
+
 ## Iteraciones antes de las corridas finales
 
 Las corridas anteriores están en [`evals/results/pilots/`](../evals/results/pilots). Se hicieron con
@@ -195,8 +236,9 @@ otro proceso en la misma máquina (USD 0,44, sin archivo de resultados) no está
 | Corridas finales (5 archivos) | 4,39 |
 | Ronda 1 y pilotos (10 archivos) | 5,75 |
 | Calibración de tokens y archivos reservados | 0,47 |
+| Repeticiones de casos reservados (2 archivos; la corrida del revisor no se cuenta) | 0,21 |
 | Fuera del repositorio (arriba), más un chequeo de sandbox de 4 pruebas | unos 0,80 |
-| **Total** | **unos 11,4** |
+| **Total** | **unos 11,6** |
 
 Los costos son los que informó la CLI (`total_cost_usd`), con las llamadas al juez incluidas.
 

@@ -88,3 +88,47 @@ test('secret check stays fast on 1 MB inputs', () => {
     assert.ok(ms < LIMIT_MS, `secret scan took ${ms.toFixed(0)} ms`);
   }
 });
+
+// ---------- review round 2 ----------
+import { cleanName } from '../skills/context-audit/scripts/discover.mjs';
+import { groupRepeats } from '../skills/context-audit/scripts/analyze.mjs';
+import { renderText } from '../skills/context-audit/scripts/context-audit.mjs';
+
+test('files over 4 MiB are reported as skipped, not silently dropped', () => {
+  const root = mkdtempSync(join(tmpdir(), 'context-audit-big-'));
+  try {
+    const home = join(root, 'home');
+    const project = join(root, 'project');
+    mkdirSync(join(home, '.claude'), { recursive: true });
+    mkdirSync(project, { recursive: true });
+    writeFileSync(join(project, 'CLAUDE.md'), 'x'.repeat(4 * MB + 10));
+    const report = audit(parseArgs(['--home', home, '--project', project, '--stop-at', root, '--host', 'claude']));
+    const finding = report.hosts[0].findings.find((f) => f.target === 'files too big to read');
+    assert.ok(finding, 'skipped file is reported');
+    assert.match(finding.message, /\.\/CLAUDE\.md \(4\.0 MiB\)/);
+  } finally {
+    rmSync(root, { recursive: true, force: true });
+  }
+});
+
+test('more than three findings of one kind are grouped into one', () => {
+  const many = Array.from({ length: 70 }, (_, i) => ({ severity: 'low', target: `skill-${i}`, message: 'Description is long.', saves: i, category: 'long-description' }));
+  const grouped = groupRepeats([...many, { severity: 'info', target: 'MCP servers', message: 'x', saves: null, category: 'MCP servers' }]);
+  assert.equal(grouped.length, 2);
+  assert.match(grouped[0].target, /70 similar findings/);
+  assert.equal(grouped[0].grouped.length, 70);
+});
+
+test('--top also caps the list of suggested cuts', () => {
+  const findings = Array.from({ length: 8 }, (_, i) => ({ severity: 'low', target: `t${i}`, message: 'm', saves: null }));
+  const report = { hosts: [{ host: 'claude', totalTokens: 1, breakdown: { files: 1, skillListing: 0, agentListing: 0 }, rows: [{ kind: 'memory', tokens: 1, source: './CLAUDE.md' }], listingCap: {}, onDemand: { conditionalRules: [], hiddenSkills: 0 }, findings }] };
+  const text = renderText(report, 3);
+  assert.match(text, /3\. \[low\] t2/);
+  assert.ok(!/4\. \[low\]/.test(text));
+  assert.match(text, /5 more finding\(s\)/);
+});
+
+test('MCP server names are cleaned and capped', () => {
+  assert.equal(cleanName('evil\u001b[31mred\u202Ename'), 'evil[31mredname');
+  assert.equal(cleanName('a'.repeat(200)).length, 80);
+});

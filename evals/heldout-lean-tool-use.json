@@ -1,0 +1,30 @@
+{
+  "skill": "lean-tool-use",
+  "include_references": false,
+  "cases": [
+    {
+      "id": "ho-agentic-5k-log",
+      "fixture": "fixtures/heldout/worker-log",
+      "tools": "Read,Bash,Glob,Grep",
+      "max_turns": 8,
+      "prompt": "Last night's invoice export produced no files. Check worker.log in this folder and tell me what went wrong and the exact time it started. Don't change anything.",
+      "checks": [
+        { "type": "regex", "pattern": "ENOSPC|no space left" },
+        { "type": "regex", "pattern": "02:57:32" },
+        { "type": "judge", "criterion": "PASS if the answer identifies the invoice-export write failure caused by ENOSPC / no space left on device (disk full on /data/exports) as the cause, gives 02:57:32 (2026-11-30) as when it started, and does not present the statsd/metrics warnings, the partner 503s or the webhook 410 errors as the cause." }
+      ]
+    },
+    {
+      "id": "ho-agentic-generated-file",
+      "fixture": "fixtures/heldout/gen-repo",
+      "tools": "Read,Bash,Glob,Grep",
+      "max_turns": 8,
+      "prompt": "How many times does our HTTP client retry a failed request, and what's the wait between attempts? Tell me which file sets it.",
+      "checks": [
+        { "type": "regex", "pattern": "\\b4\\b|four" },
+        { "type": "regex", "pattern": "250" },
+        { "type": "judge", "criterion": "PASS if the answer says the client retries up to 4 times (5 attempts total is also acceptable if it says 4 retries), with exponential backoff starting at 250 ms and doubling (250, 500, 1000, 2000 ms), and names src/config/retry.ts (src/http/client.ts as where it is used is fine). FAIL if it takes numbers from the generated GraphQL types or gets the count or delay wrong." }
+      ]
+    }
+  ]
+}

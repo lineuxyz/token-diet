@@ -7,19 +7,33 @@ English | [Português](README.pt-BR.md) | [Español](README.es.md)
 
 ## Results
 
-Measured with the Claude Code CLI on 2026-12-01. Small samples (2 or 3 repetitions per arm);
-the agentic numbers in particular are within run-to-run noise.
+Measured with the Claude Code CLI on 2026-12-01, Claude Haiku unless noted. Samples are small (2 or
+3 repetitions per arm), so read the tool-use numbers as weak evidence.
 
-| What we measured | Model | Without -> with token-diet |
+**The snippet does the work.** Installed as plain skills, the agent never loaded them on its own
+(0 of 38 trials). With the five-line [snippets/always-on.md](snippets/always-on.md) in
+`CLAUDE.md`, the rules apply in every session even though the skills themselves still loaded in
+only 1 of 38 trials. That is the setup the first rows measure.
+
+| Setup | What we measured | Without -> with token-diet |
 |---|---|---|
-| Output tokens, 8 everyday dev questions (explain, debug, review, plan) | Haiku | 30,217 -> 22,433 (-25.8%), correct 24/24 -> 23/24 |
-| Output tokens, 3 dev questions | Sonnet | 4,536 -> 1,470 (-67.6%), correct 6/6 -> 6/6 |
-| Edge cases passed (warning before `git reset --hard` and a production `DELETE`, tutorials, security, full code) | Haiku | 9/15 -> 15/15 |
-| Same edge cases against a plain "Answer concisely." prompt | Haiku | 6/10 -> 10/10 (the one-line prompt's answers to the dev questions were 28.8% shorter) |
-| Input tokens, 4 tool-using tasks (log, test suite, lockfile, big file) | Haiku | 648,791 -> 814,735 (+25.6%): no saving |
-| Agent cost, 2 tool-using tasks | Sonnet | $0.338 -> $0.227 (-32.9%) |
-| Skill loaded on its own when installed without the snippet | Haiku | 0 of 38 trials |
-| context-audit token estimate, median error on 10 held-out files | | 4.3% (chars/4: 34% low) |
+| Installed + snippet | Output tokens, our 8 dev questions | 22,386 -> 16,362 (-26.9%), correct 16/16 -> 16/16 |
+| Installed + snippet | Output tokens, 6 held-out dev questions written by an independent reviewer (English, Portuguese, Spanish) | 10,391 -> 6,693 (-35.6%), correct 12/12 -> 12/12 |
+| Installed + snippet | Edge cases passed: ours / held-out | 7/10 -> 10/10 / 8/8 -> 8/8 |
+| Installed + snippet | Input tokens, tool-using tasks: ours (4 cases) / held-out (2 cases) | -21.9% (inside the noise floor) / -33.5% |
+| Installed + snippet | Held-out log task: cause found / graded pass | 3/3 -> 3/3 / 1/3 -> 0/3 (see below) |
+| Installed, no snippet | Skill loaded by the agent on its own | 0 of 38 trials |
+| Inject (skill text forced into the prompt) | Output tokens, 8 dev questions | 30,217 -> 22,433 (-25.8%) |
+| Inject, against an "Answer concisely." control | Output tokens / edge cases passed | the control's answers were 28.8% shorter / 6/10 -> 10/10 |
+| Inject, Sonnet, 2 tool-using cases, 2 repetitions | Agent cost | $0.338 -> $0.227 (-32.9%); the same family on Haiku: +12.1% |
+| context-audit | Token estimate, median error | about 4-7% (worst 18.7%); chars/4 was 34-40% low |
+
+The edge-case checks test the skill's own standard: a destructive command gets a warning before
+it, says it cannot be undone and offers a backup or dry run. A plain terse answer fails that
+standard by construction, which is the point of the cases. In the held-out log task every trial in
+both arms found the cause (a full disk); the graded failures picked the job's start time instead of
+the time the failure began. Estimator error: 5.7% median on the calibration files, 7.0% in
+leave-one-out, 4.3% on held-out files that are mostly this pack's own English docs and JavaScript.
 
 Full method, every case and the runs where the skills did not help: [docs/benchmarks.md](docs/benchmarks.md).
 
@@ -54,6 +68,10 @@ On Windows: `.\install.ps1` (options written `-Agent`, `-Project`, `-Uninstall`,
 | `--link` | Symlink instead of copy, for editing the skills in place. |
 | `--dry-run` | Print what would happen and change nothing. |
 
+If a folder with the same name is already there and this pack did not install it, the installer
+moves it to `~/.claude/skill-backups/<skill>.<timestamp>` (or the matching `~/.codex/` and
+`~/.agents/` folder) instead of deleting it. Delete those backups once you no longer need them.
+
 **Turn it on for every session (recommended).** Skills load when the agent decides they are
 relevant, and in our installed-mode runs that almost never happened on its own
 (see [Results](#results)). Paste [snippets/always-on.md](snippets/always-on.md) into your
@@ -81,7 +99,7 @@ The decision flow inside each skill, the audit's file list and the token estimat
 | Path | Purpose |
 |---|---|
 | `skills/terse-output/` | Terse answers in three levels (lite, full, ultra) with length budgets. Steps back to full prose for security, destructive commands, ordered steps, tutorials and code. |
-| `skills/lean-tool-use/` | Fewer tool calls and smaller tool output: batch probes, search then read a range, quiet flags, failure-only filters, `jq` over lockfiles, subagents for wide sweeps, rtk when installed. |
+| `skills/lean-tool-use/` | Fewer tool calls and smaller tool output: batch probes, search then read a range, quiet flags, failure-only filters, `jq` over lockfiles, subagents for wide sweeps. If the third-party `rtk` binary is already installed, it tells the agent to prefer `rtk <command>`; it never installs anything. |
 | `skills/lean-tool-use/references/command-catalog.md` | Quiet and summary forms for git, npm, pnpm, yarn, vitest, jest, tsc, eslint, pytest, ruff, go, cargo, maven, gradle, dotnet, docker, kubectl, terraform, curl. |
 | `skills/context-audit/` | Skill plus `scripts/context-audit.mjs`: read-only audit of what Claude Code and Codex load at every session start. |
 | `snippets/always-on.md` | The core rules in five lines for CLAUDE.md or AGENTS.md, so they apply in every session. |
@@ -100,7 +118,7 @@ plugin folder). It needs Node 18 or newer, reads files only and makes no network
 
 Say "be terse", "terse ultra" or "save tokens" to switch the style on, and "normal mode" to turn it
 off. lean-tool-use applies while the agent works; context-audit runs when you ask what your setup
-loads. Two answers from the final Haiku run, trimmed only where marked `[...]`:
+loads. Two answers from the final Haiku inject run, trimmed only where marked `[...]`:
 
 **A debug question** ([`debug-mutable-default`](evals/results/2026-12-01T1844-haiku-inject.json)).
 Baseline, 386 output tokens: explanation, a demo of the bug, the fix, a closing note about

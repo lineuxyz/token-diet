@@ -8,19 +8,35 @@ advertencias ni los datos que importan.
 
 ## Resultados
 
-Medido con la CLI de Claude Code el 2026-12-01. Muestras chicas (2 o 3 repeticiones por brazo);
-los números con herramientas en particular están dentro del ruido entre corridas.
+Medido con la CLI de Claude Code el 2026-12-01, con Claude Haiku salvo que se indique otra cosa.
+Las muestras son chicas (2 o 3 repeticiones por brazo), así que toma los números de uso de
+herramientas como evidencia débil.
 
-| Qué medimos | Modelo | Sin -> con token-diet |
+**El que hace el trabajo es el snippet.** Instaladas como skills normales, el agente nunca las cargó
+por su cuenta (0 de 38 pruebas). Con las cinco líneas de [snippets/always-on.md](snippets/always-on.md)
+en `CLAUDE.md`, las reglas valen en cada sesión, aunque las skills en sí se cargaron en solo 1 de 38
+pruebas. Esa es la configuración que miden las primeras filas.
+
+| Configuración | Qué medimos | Sin -> con token-diet |
 |---|---|---|
-| Tokens de salida, 8 preguntas de desarrollo del día a día (explicar, depurar, revisar, planear) | Haiku | 30.217 -> 22.433 (-25,8%), correctas 24/24 -> 23/24 |
-| Tokens de salida, 3 preguntas de desarrollo | Sonnet | 4.536 -> 1.470 (-67,6%), correctas 6/6 -> 6/6 |
-| Casos límite aprobados (advertencia antes de `git reset --hard` y de un `DELETE` en producción, tutoriales, seguridad, código completo) | Haiku | 9/15 -> 15/15 |
-| Los mismos casos límite contra un simple "Answer concisely." | Haiku | 6/10 -> 10/10 (las respuestas del prompt de una línea a las preguntas de desarrollo fueron 28,8% más cortas) |
-| Tokens de entrada, 4 tareas con herramientas (log, suite de pruebas, lockfile, archivo grande) | Haiku | 648.791 -> 814.735 (+25,6%): sin ahorro |
-| Costo del agente, 2 tareas con herramientas | Sonnet | USD 0,338 -> USD 0,227 (-32,9%) |
-| Skill cargada por su cuenta al instalarla sin el snippet | Haiku | 0 de 38 pruebas |
-| Estimación de tokens de context-audit, error mediano en 10 archivos reservados | | 4,3% (chars/4: 34% por debajo) |
+| Instalado + snippet | Tokens de salida, nuestras 8 preguntas de desarrollo | 22.386 -> 16.362 (-26,9%), correctas 16/16 -> 16/16 |
+| Instalado + snippet | Tokens de salida, 6 preguntas de desarrollo reservadas, escritas por un revisor independiente (inglés, portugués, español) | 10.391 -> 6.693 (-35,6%), correctas 12/12 -> 12/12 |
+| Instalado + snippet | Casos límite aprobados: nuestros / reservados | 7/10 -> 10/10 / 8/8 -> 8/8 |
+| Instalado + snippet | Tokens de entrada en tareas con herramientas: nuestras (4 casos) / reservadas (2 casos) | -21,9% (dentro del piso de ruido) / -33,5% |
+| Instalado + snippet | Tarea de log reservada: causa encontrada / aprobada al calificar | 3/3 -> 3/3 / 1/3 -> 0/3 (ver abajo) |
+| Instalado, sin snippet | Skill cargada por el agente por su cuenta | 0 de 38 pruebas |
+| Inject (texto de la skill forzado en el prompt) | Tokens de salida, 8 preguntas de desarrollo | 30.217 -> 22.433 (-25,8%) |
+| Inject, contra un control "Answer concisely." | Tokens de salida / casos límite aprobados | las respuestas del control fueron 28,8% más cortas / 6/10 -> 10/10 |
+| Inject, Sonnet, 2 casos con herramientas, 2 repeticiones | Costo del agente | USD 0,338 -> USD 0,227 (-32,9%); la misma familia en Haiku: +12,1% |
+| context-audit | Estimación de tokens, error mediano | entre 4 y 7% (peor caso 18,7%); chars/4 quedó 34-40% por debajo |
+
+Los chequeos de casos límite prueban el estándar de la propia skill: un comando destructivo lleva una
+advertencia antes, dice que no se puede deshacer y ofrece un respaldo o una prueba en seco. Una
+respuesta corta cualquiera falla ese estándar por construcción, y eso es justo lo que verifican los
+casos. En la tarea de log reservada, todas las pruebas de los dos brazos encontraron la causa (disco
+lleno); las reprobadas tomaron la hora de inicio del job en lugar de la hora en que empezó la falla.
+Error del estimador: 5,7% de mediana en los archivos de calibración, 7,0% dejando uno fuera, 4,3% en
+archivos reservados que en su mayoría son docs en inglés y JavaScript de este mismo paquete.
 
 Método completo, todos los casos y las corridas en las que las skills no ayudaron:
 [docs/benchmarks.es.md](docs/benchmarks.es.md).
@@ -56,6 +72,10 @@ En Windows: `.\install.ps1` (las opciones se escriben `-Agent`, `-Project`, `-Un
 | `--link` | Usa enlaces simbólicos en vez de copiar, para editar las skills en su lugar. |
 | `--dry-run` | Muestra lo que haría y no cambia nada. |
 
+Si ya hay una carpeta con el mismo nombre que no instaló este paquete, el instalador la mueve a
+`~/.claude/skill-backups/<skill>.<timestamp>` (o la carpeta equivalente en `~/.codex/` y
+`~/.agents/`) en lugar de borrarla. Borra esos respaldos cuando ya no los necesites.
+
 **Actívalo en cada sesión (recomendado).** Una skill se carga cuando el agente decide que viene
 al caso, y en nuestras corridas en modo instalado eso casi nunca pasó por sí solo (mira
 [Resultados](#resultados)). Pega [snippets/always-on.md](snippets/always-on.md) en tu
@@ -83,7 +103,7 @@ de tokens están en [docs/how-it-works.es.md](docs/how-it-works.es.md).
 | Ruta | Para qué sirve |
 |---|---|
 | `skills/terse-output/` | Respuestas cortas en tres niveles (lite, full, ultra) con límite de largo. Vuelve a la prosa completa para seguridad, comandos destructivos, pasos en orden, tutoriales y código. |
-| `skills/lean-tool-use/` | Menos llamadas a herramientas y salidas más chicas: agrupa consultas, busca antes de leer un tramo, flags silenciosas, filtros que dejan solo las fallas, `jq` sobre lockfiles, subagentes para barridos amplios, rtk si está instalado. |
+| `skills/lean-tool-use/` | Menos llamadas a herramientas y salidas más chicas: agrupa consultas, busca antes de leer un tramo, flags silenciosas, filtros que dejan solo las fallas, `jq` sobre lockfiles, subagentes para barridos amplios. Si el binario de terceros `rtk` ya está instalado, la skill le indica al agente que prefiera `rtk <comando>`; nunca instala nada. |
 | `skills/lean-tool-use/references/command-catalog.md` | Formas silenciosas y resumidas para git, npm, pnpm, yarn, vitest, jest, tsc, eslint, pytest, ruff, go, cargo, maven, gradle, dotnet, docker, kubectl, terraform, curl. |
 | `skills/context-audit/` | Skill más `scripts/context-audit.mjs`: auditoría de solo lectura de lo que Claude Code y Codex cargan en cada sesión. |
 | `snippets/always-on.md` | Las reglas principales en cinco líneas para CLAUDE.md o AGENTS.md, válidas en cada sesión. |
@@ -102,7 +122,7 @@ carpeta del plugin). Necesita Node 18 o más nuevo, solo lee archivos y no usa l
 
 Di "sé breve", "terse ultra" o "ahorra tokens" para activar el estilo, y "normal mode" para
 apagarlo. lean-tool-use aplica mientras el agente trabaja; context-audit corre cuando preguntas qué
-carga tu configuración. Dos respuestas de la corrida final con Haiku, recortadas solo donde aparece
+carga tu configuración. Dos respuestas de la corrida final con Haiku en modo inject, recortadas solo donde aparece
 `[...]`:
 
 **Una pregunta de depuración** ([`debug-mutable-default`](evals/results/2026-12-01T1844-haiku-inject.json)).

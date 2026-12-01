@@ -15,6 +15,7 @@ Issues and pull requests are welcome. Two rules keep this pack honest.
 node tests/validate.mjs           # frontmatter, manifests, links, hidden Unicode, secrets (best-effort)
 node --test tests/*.test.mjs      # context-audit unit tests
 bash tests/test_install.sh        # installer, in a throwaway HOME
+shellcheck install.sh tests/*.sh
 claude plugin validate .
 node evals/run.mjs --dry-run      # benchmark suite is well-formed
 ```

@@ -137,22 +137,22 @@ const rank = (s) => ({ high: 0, medium: 1, low: 2, info: 3 })[s] ?? 4;
 
 function suggest({ found, always, listing, agents, contextWindow, display, cap }) {
   const out = [];
-  const add = (severity, target, message, saves = null) => out.push({ severity, target, message, saves });
+  const add = (severity, target, message, saves = null, category = target) => out.push({ severity, target, message, saves, category });
 
   for (const i of always) {
     const lines = i.text.split('\n').length;
     if (i.kind === 'import') {
-      add('medium', display(i.path), `Imported by ${display(i.via)}, so it loads in full at every start; imports do not defer anything. If it is reference material, replace the @-import with a plain sentence naming the path, so the agent reads it only when needed.`, i.tokens);
+      add('medium', display(i.path), `Imported by ${display(i.via)}, so it loads in full at every start; imports do not defer anything. If it is reference material, replace the @-import with a plain sentence naming the path, so the agent reads it only when needed.`, i.tokens, 'import');
     } else if (i.kind !== 'auto-memory' && (lines > THRESHOLDS.bigFileLines || i.tokens > THRESHOLDS.bigFileTokens)) {
-      add('medium', display(i.path), `${lines} lines, about ${fmt(i.tokens)} tokens at every session start. Keep the rules that change behavior in every session; move architecture notes, command lists and background into a file the agent reads on demand.`);
+      add('medium', display(i.path), `${lines} lines, about ${fmt(i.tokens)} tokens at every session start. Keep the rules that change behavior in every session; move architecture notes, command lists and background into a file the agent reads on demand.`, null, 'big-file');
     }
     const code = fencedCode(i.text);
     if (code.lines > THRESHOLDS.codeBlockLines) {
-      add('low', display(i.path), `${code.lines} lines of fenced code examples (about ${fmt(code.tokens)} tokens). Examples rarely need to be in every session; move them to a reference file.`, code.tokens);
+      add('low', display(i.path), `${code.lines} lines of fenced code examples (about ${fmt(code.tokens)} tokens). Examples rarely need to be in every session; move them to a reference file.`, code.tokens, 'code-examples');
     }
     if (i.kind === 'rule') {
       const glob = pathHint(i.rulePath ?? i.path);
-      if (glob) add('medium', display(i.path), `Loads in every session but looks language-specific. Add frontmatter \`paths: ["${glob}"]\` so it loads only when matching files are touched.`, i.tokens);
+      if (glob) add('medium', display(i.path), `Loads in every session but looks language-specific. Add frontmatter \`paths: ["${glob}"]\` so it loads only when matching files are touched.`, i.tokens, 'rule-paths');
     }
     if (i.kind === 'auto-memory' && i.truncated) {
       add('medium', display(i.path), `${fmt(i.totalLines)} lines; only the first ${LIMITS.memoryMaxLines} lines (or 25 KB) load at start, so the rest is invisible to the agent. Keep MEMORY.md as a short index and move details to topic files.`);
@@ -193,16 +193,43 @@ function suggest({ found, always, listing, agents, contextWindow, display, cap }
       const p = perPlugin.get(i.origin) ?? { count: 0, saves: 0 };
       perPlugin.set(i.origin, { count: p.count + 1, saves: p.saves + saves });
     } else {
-      add('low', display(i.path), `Description is ${i.descChars} characters and loads in every session. Say what it does and when to use it in about ${TARGET_DESCRIPTION_CHARS}.`, saves);
+      add('low', display(i.path), `Description is ${i.descChars} characters and loads in every session. Say what it does and when to use it in about ${TARGET_DESCRIPTION_CHARS}.`, saves, 'long-description');
     }
   }
   for (const [origin, p] of perPlugin) {
-    add('low', origin, `${p.count} description(s) over ${THRESHOLDS.longDescriptionChars} characters. Plugin files are replaced on update, so editing them does not stick; disable the plugin if you rarely use it, or report it upstream.`, p.saves);
+    add('low', origin, `${p.count} description(s) over ${THRESHOLDS.longDescriptionChars} characters. Plugin files are replaced on update, so editing them does not stick; disable the plugin if you rarely use it, or report it upstream.`, p.saves, 'plugin-descriptions');
+  }
+
+  if (found.skipped?.length) {
+    const list = found.skipped.slice(0, 5).map((f) => `${display(f.path)} (${(f.bytes / 1048576).toFixed(1)} MiB)`).join(', ');
+    add('medium', 'files too big to read', `${found.skipped.length} file(s) over 4 MiB were not read: ${list}${found.skipped.length > 5 ? ', ...' : ''}. Claude Code also skips memory files that large, so their content never loads. Check that this is intended.`);
   }
 
   if (found.mcp.length) {
     const names = found.mcp.map((m) => m.name).join(', ');
     add(found.mcp.length > THRESHOLDS.manyMcpServers ? 'medium' : 'info', 'MCP servers', `${found.mcp.length} configured (${names}). Their tool names and server instructions load at start; the size depends on each server and is not measured by this script. Disable servers a project does not use.`);
+  }
+  return groupRepeats(out);
+}
+
+// More than three findings of the same kind become one finding that names the first three.
+const GROUP_AFTER = 3;
+export function groupRepeats(findings) {
+  const byCategory = new Map();
+  for (const f of findings) byCategory.set(f.category, [...(byCategory.get(f.category) ?? []), f]);
+  const out = [];
+  for (const group of byCategory.values()) {
+    if (group.length <= GROUP_AFTER) { out.push(...group); continue; }
+    const sorted = [...group].sort((a, b) => (b.saves ?? 0) - (a.saves ?? 0));
+    const saves = sorted.reduce((a, f) => a + (f.saves ?? 0), 0);
+    const names = sorted.slice(0, GROUP_AFTER).map((f) => f.target).join(', ');
+    out.push({
+      ...sorted[0],
+      target: `${group.length} similar findings`,
+      message: `${sorted[0].message} Same finding for ${names} and ${group.length - GROUP_AFTER} more; --json lists all.`,
+      saves: saves || null,
+      grouped: sorted,
+    });
   }
   return out;
 }
