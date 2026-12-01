@@ -40,7 +40,7 @@ const DEFAULT_TIMEOUT_MS = 6 * 60 * 1000;
 const JUDGE_MODEL = process.env.SKILL_EVAL_JUDGE_MODEL || 'sonnet'; // token-diet: Haiku graded too erratically in our pilots
 // Every run is sandboxed: Bash runs in the OS sandbox (writes outside the temp cwd and $TMPDIR
 // fail), and auto memory is off so runs leave nothing under ~/.claude/projects.
-const SANDBOX_SETTINGS = { sandbox: { enabled: true, autoAllowBashIfSandboxed: true }, autoMemoryEnabled: false };
+const SANDBOX_SETTINGS = { sandbox: { enabled: true, autoAllowBashIfSandboxed: true, failIfUnavailable: true }, autoMemoryEnabled: false };
 
 // ---------- args ----------
 function parseArgs(argv) {

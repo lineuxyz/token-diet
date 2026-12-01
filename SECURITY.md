@@ -25,6 +25,9 @@
   run passes sandbox settings: Bash runs in the OS sandbox, file edits are accepted only inside
   a throwaway temp folder (`acceptEdits`), writes elsewhere are denied, and auto memory is off.
   Do not point it at real projects.
+  The sandbox is a guard, not a guarantee: reads are not restricted, it was tested on macOS only, and
+  `failIfUnavailable` makes the run stop where no sandbox is available. Run benchmarks on a machine
+  or container you trust.
 
 ## Reporting a problem
 
